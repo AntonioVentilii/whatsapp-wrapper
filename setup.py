@@ -2,7 +2,7 @@ from setuptools import find_packages, setup
 
 setup(
     name='whatsapp_wrapper',
-    version='0.1.7',
+    version='0.1.8',
     author='Antonio Ventilii',
     author_email='antonioventilii@gmail.com',
     license='MIT',
