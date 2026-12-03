@@ -16,6 +16,8 @@ covers a wide range of functionalities to enhance communication solutions.
 - **Database Integration**: Optional [Firestore](https://firebase.google.com/docs/firestore) database integration to
   save chats and messages.
 - **Custom Error Handling**: Implement custom error handling for robust application performance.
+- **Timeouts**: every call to the Graph API and every media download gives up after `REQUEST_TIMEOUT_SECONDS`
+  (30 s) without an answer, raising `requests.Timeout`, so a stalled call never holds a thread for good.
 - **Message Replies**: Reply to messages to maintain context in conversations.
 - **URL Previews**: Generate previews for URLs in text messages.
 - **Message Reactions**: Add emoji reactions to messages.

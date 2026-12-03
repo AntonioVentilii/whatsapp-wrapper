@@ -6,7 +6,7 @@ import warnings
 import requests
 from requests import Response
 
-from .configs import BASE_URL, LAST_API_VERSION
+from .configs import BASE_URL, LAST_API_VERSION, REQUEST_TIMEOUT_SECONDS
 from .exceptions import WhatsAppAPIWarning
 from .media_utilities import check_media_type_supported, save_media_to_temp_cache
 from .message_object import MessageObject
@@ -133,9 +133,9 @@ class WhatsAppAPI:
         headers = headers or self.headers
 
         if method == 'GET':
-            r = requests.request(method, url, headers=headers, params=params)
+            r = requests.request(method, url, headers=headers, params=params, timeout=REQUEST_TIMEOUT_SECONDS)
         else:
-            r = requests.request(method, url, headers=headers, json=data)
+            r = requests.request(method, url, headers=headers, json=data, timeout=REQUEST_TIMEOUT_SECONDS)
 
         if r.status_code != 200:
             r = self.error_handler(r, data)
@@ -154,7 +154,7 @@ class WhatsAppAPI:
         return ret
 
     def get_media_data(self, media_url: str) -> bytes:
-        r = requests.get(media_url, headers=self.headers)
+        r = requests.get(media_url, headers=self.headers, timeout=REQUEST_TIMEOUT_SECONDS)
         if r.status_code != 200:
             raise Exception(f"Failed to get media data! Status code: {r.status_code} - Reason: {r.reason}")
         ret = r.content
