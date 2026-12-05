@@ -25,7 +25,7 @@ Things that are not obvious from the code:
 - **Every network call has a timeout**, `REQUEST_TIMEOUT_SECONDS`
   ([`configs.py:10`](./whatsapp_wrapper/configs.py)). A new `requests` call passes it too.
 - **The error handler decides what a failed call does.** `request()` hands every non-200 answer to
-  `error_handler(api, response, data)` ([`core.py:140`](./whatsapp_wrapper/core.py)); the default
+  `error_handler(api, response, data)` ([`core.py:141`](./whatsapp_wrapper/core.py)); the default
   raises. A handler that does not raise makes `request()` return `None`.
 - **Downloaded media lands in a cache folder** under the system temp dir, `CACHE_DIR`
   ([`configs.py:12`](./whatsapp_wrapper/configs.py)); each save deletes the files older than a week

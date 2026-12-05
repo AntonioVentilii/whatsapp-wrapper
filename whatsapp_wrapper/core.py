@@ -90,7 +90,8 @@ class WhatsAppAPI:
     def ban_users(self, user_ids: list[str] | str, reason: str = "Manual ban"):
         if isinstance(user_ids, str):
             user_ids = [user_ids]
-        not_yet_banned = [x for x in user_ids if x not in self.banned_users]
+        banned = set(self.banned_users)
+        not_yet_banned = [x for x in user_ids if x not in banned]
         if self.db:
             for user_id in not_yet_banned:
                 data = {
