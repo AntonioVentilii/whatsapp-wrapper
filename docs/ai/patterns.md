@@ -77,8 +77,6 @@ deletes its line here.
 2. **Captions and filenames always go under `image`** in `_media`
    ([`message_object.py:124`](../../whatsapp_wrapper/message_object.py)), whatever the media type:
    a document or a video with a caption fails.
-3. **A link is told from an id by `'https' in`** the string
-   ([`message_object.py:118`](../../whatsapp_wrapper/message_object.py)), not by its scheme.
 4. **`request()` replaces a failed answer with `None`**
    ([`core.py:141`](../../whatsapp_wrapper/core.py)): it keeps the bound error handler's result,
    which is always `None`, so a handler that does not raise hands `None` to callers that call
