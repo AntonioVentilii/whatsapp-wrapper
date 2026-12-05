@@ -115,7 +115,7 @@ class MessageObject:
             dict: The payload for a media message.
         """
         data = self.base_data
-        handle_type = 'link' if 'https' in media_id_or_url else 'id'
+        handle_type = 'link' if media_id_or_url.startswith(('https://', 'http://')) else 'id'
         data['type'] = media_type
         data[media_type] = {
             handle_type: media_id_or_url
