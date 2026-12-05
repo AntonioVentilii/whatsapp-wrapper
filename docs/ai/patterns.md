@@ -54,7 +54,7 @@ passes `save_to_db=False`. Collection names are constants at the top of `whatsap
 
 `get_media(media_id)` ([`core.py:169`](../../whatsapp_wrapper/core.py)) asks Graph for the URL and
 MIME type, refuses a type WhatsApp does not support, downloads, and saves to the cache with a random
-name and the type's extension ([`media_utilities.py:52`](../../whatsapp_wrapper/media_utilities.py)).
+name and the type's extension ([`media_utilities.py:54`](../../whatsapp_wrapper/media_utilities.py)).
 It returns the file path. ffmpeg runs as a list of arguments, never through a shell, with
 `check=True` ([`audio_utilities.py:22`](../../whatsapp_wrapper/audio_utilities.py)).
 
@@ -87,11 +87,7 @@ deletes its line here.
    ([`core.py:39`](../../whatsapp_wrapper/core.py), [`core.py:159`](../../whatsapp_wrapper/core.py));
    the library has no exception type of its own.
 6. **`print()` instead of a warning or a log** ([`media_utilities.py:36`](../../whatsapp_wrapper/media_utilities.py),
-   49, [`whatsapp_db.py:115`](../../whatsapp_wrapper/whatsapp_db.py)).
-7. **Two cache cleanups can cross**: `delete_old_files_in_cache`
-   ([`media_utilities.py:32`](../../whatsapp_wrapper/media_utilities.py)) runs on every save, and two
-   saves at once can both try to stat or delete the same old file; the loser raises and its
-   download fails.
+   48, [`whatsapp_db.py:115`](../../whatsapp_wrapper/whatsapp_db.py)).
 8. **ffmpeg runs with no time limit** ([`audio_utilities.py:22`](../../whatsapp_wrapper/audio_utilities.py)):
    a stuck conversion holds its thread for good, and a failed one leaves a partial output file.
 9. **`get_banned_user` returns `['access_token']`** of the document

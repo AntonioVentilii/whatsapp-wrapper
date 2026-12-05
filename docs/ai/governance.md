@@ -23,6 +23,7 @@ Read freely; change only when the task asks for it.
 | `install_requires` in `setup.py`, `requirements.txt` | A new dependency needs Antonio's approval: every app that installs the library gets it. |
 | `python_requires` and the classifiers in `setup.py` | Which Pythons the library promises to run on. |
 | `.github/workflows/publish-to-pypi.yml` | It publishes to PyPI with the `PYPI_API_TOKEN` secret. |
+| `.github/workflows/ci.yml`, `.github/scripts/check-file-length.sh`, `ruff.toml`, `.jscpd.json`, `requirements-dev.txt` | The quality gate: its limits only get stricter ([`pr-and-ci.md`](./pr-and-ci.md)). |
 | `LICENSE` | MIT; never change it. |
 
 ## What an agent may do without asking
