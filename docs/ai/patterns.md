@@ -98,9 +98,8 @@ deletes its line here.
    ([`whatsapp_db.py:298`](../../whatsapp_wrapper/whatsapp_db.py)), a field banned users do not have.
 10. **`find_message_chain` checks `message_id is None`** where it means the next id
     ([`whatsapp_db.py:94`](../../whatsapp_wrapper/whatsapp_db.py)): the check can never fire.
-11. **Commented-out code and TODOs** ([`whatsapp_db.py:339`](../../whatsapp_wrapper/whatsapp_db.py),
-    341, [`message_object.py:222`](../../whatsapp_wrapper/message_object.py)), and three stub builders
-    that only raise `NotImplementedError` ([`message_object.py:221`](../../whatsapp_wrapper/message_object.py)).
+11. **Three stub builders that only raise `NotImplementedError`**, one with a TODO
+    ([`message_object.py:221`](../../whatsapp_wrapper/message_object.py)).
 12. **`get_filtered_chat` is one deep loop** of type juggling and six operator branches
     ([`whatsapp_db.py:217`](../../whatsapp_wrapper/whatsapp_db.py)).
 13. **The banned list is read from the database on every access**, and `ban_users` reads it once per
