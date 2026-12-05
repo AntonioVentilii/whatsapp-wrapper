@@ -44,8 +44,10 @@ passes `save_to_db=False`. Collection names are constants at the top of `whatsap
 
 - A failed Graph call goes to the error handler: the caller's function, called as
   `handler(api, response, data)` through `_custom_error_handler_factory`
-  ([`core.py:63`](../../whatsapp_wrapper/core.py)); the default raises
-  ([`core.py:33`](../../whatsapp_wrapper/core.py)).
+  ([`core.py:63`](../../whatsapp_wrapper/core.py)); the default raises `WhatsAppAPIError`
+  ([`core.py:33`](../../whatsapp_wrapper/core.py)), as does a failed media download.
+- A failure of the library's own is a `WhatsAppAPIError` ([`exceptions.py`](../../whatsapp_wrapper/exceptions.py)),
+  never a bare `Exception`; a new kind of failure subclasses it.
 - A wrong argument raises `ValueError` with what was wrong ([`core.py:121`](../../whatsapp_wrapper/core.py)).
 - Something the caller should know but that is not an error is a `warnings.warn(..., WhatsAppAPIWarning)`
   ([`core.py:57`](../../whatsapp_wrapper/core.py)).
@@ -83,9 +85,6 @@ deletes its line here.
    ([`core.py:141`](../../whatsapp_wrapper/core.py)): it keeps the bound error handler's result,
    which is always `None`, so a handler that does not raise hands `None` to callers that call
    `.json()` on it.
-5. **A bare `Exception` is raised** by the default error handler and the media download
-   ([`core.py:39`](../../whatsapp_wrapper/core.py), [`core.py:159`](../../whatsapp_wrapper/core.py));
-   the library has no exception type of its own.
 6. **`print()` instead of a warning or a log** ([`media_utilities.py:36`](../../whatsapp_wrapper/media_utilities.py),
    49, [`whatsapp_db.py:120`](../../whatsapp_wrapper/whatsapp_db.py)).
 7. **Two cache cleanups can cross**: `delete_old_files_in_cache`
