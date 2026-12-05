@@ -42,8 +42,8 @@ Set at today's code; it only gets stricter.
   boolean flag parameters, no commented-out code. The limits are in `ruff.toml`.
 - **jscpd** ([`.jscpd.json`](../../.jscpd.json)): no more duplicated Python than today (threshold
   1.62%, the `send_*` methods' bold and italic block).
-- **File length**: 300 lines per Python file; a file over it today has its own cap in `ci.yml`, its
-  length today.
+- **File length**: 300 lines per Python file; a file over it today has its own cap, its length today, in
+  [`check-file-length.sh`](../../.github/scripts/check-file-length.sh).
 
 A `noqa` on a line is that line's baseline: the code that was over a limit when the gate came in.
 The boolean flags of the public API keep theirs (apps call them); every other one goes in the pull
@@ -56,7 +56,8 @@ loosen a threshold to get to green (rule 11 of the standard): change the code.
 
 1. `python -m unittest discover -s tests -t .`
 2. `python -c "import whatsapp_wrapper"`
-3. The gate: `pip install -r requirements-dev.txt && ruff check .`, then `npx jscpd@5.4.2 .`.
+3. The gate: `pip install -r requirements-dev.txt && ruff check .`, then `npx jscpd@5.4.2 .`, then
+   `bash .github/scripts/check-file-length.sh`.
 4. `python setup.py sdist bdist_wheel` when `setup.py` changed.
 5. The docs pages the change makes stale ([`governance.md`](./governance.md#meta-update-map)).
 
