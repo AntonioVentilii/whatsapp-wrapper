@@ -1,0 +1,28 @@
+line-length = 120
+target-version = "py38"
+
+[lint]
+# The quality gate, set at today's code: it only gets stricter. A `noqa` on a line is that line's baseline,
+# removed by the pull request that fixes it; RUF100 fails on a `noqa` that is no longer needed. Never add a
+# `noqa` or raise a limit to get to green: change the code instead.
+# FBT001/FBT002: no boolean flag parameters. The ones in the public API carry a `noqa` and stay, since apps call
+# them; a new function takes none.
+# PLR1702 (nesting depth) is a preview rule, enabled alone.
+select = ["E", "W", "F", "C90", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR1702", "ERA", "FBT001", "FBT002",
+          "RUF100"]
+preview = true
+explicit-preview-rules = true
+
+[lint.per-file-ignores]
+# The package's public names are imported here to be re-exported.
+"whatsapp_wrapper/__init__.py" = ["F401"]
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.pylint]
+max-args = 5
+max-branches = 10
+max-returns = 5
+max-statements = 30
+max-nested-blocks = 3
