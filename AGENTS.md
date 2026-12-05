@@ -22,8 +22,9 @@ Things that are not obvious from the code:
 - **A `v*` tag is a release.** [`publish-to-pypi.yml`](./.github/workflows/publish-to-pypi.yml)
   builds and uploads to PyPI the commit a `v*` tag points to. The version lives only in
   [`setup.py`](./setup.py) and goes up in a pull request of its own; tagging is Antonio's call.
-- **Every network call has a timeout**, `REQUEST_TIMEOUT_SECONDS`
-  ([`configs.py:10`](./whatsapp_wrapper/configs.py)). A new `requests` call passes it too.
+- **Every Graph API call and media download has a timeout**, `REQUEST_TIMEOUT_SECONDS`
+  ([`configs.py:10`](./whatsapp_wrapper/configs.py)). A new `requests` call passes it too. Firestore
+  calls in `WhatsAppDB` go through `firestore-wrapper` and have no timeout of ours.
 - **The error handler decides what a failed call does.** `request()` hands every non-200 answer to
   `error_handler(api, response, data)` ([`core.py:140`](./whatsapp_wrapper/core.py)); the default
   raises. A handler that does not raise makes `request()` return `None`.
