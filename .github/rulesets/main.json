@@ -24,6 +24,10 @@
 			}
 		},
 		{
+			"type": "code_quality",
+			"parameters": { "severity": "errors" }
+		},
+		{
 			"type": "copilot_code_review",
 			"parameters": {
 				"review_draft_pull_requests": false,
