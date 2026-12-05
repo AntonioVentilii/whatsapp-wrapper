@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The job only reads the repository: the token GitHub gives it gets nothing more.
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the gate's tools
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint, complexity and size of functions
+        run: ruff check .
+
+      - name: No more duplicated code than today
+        run: npx --yes jscpd@5.4.2 .
+
+      - name: Keep files short
+        env:
+          MAX_LINES: 300
+        run: |
+          # A file over MAX_LINES today has its own cap, its line count today; it only goes down, and the
+          # line goes once the file is under MAX_LINES.
+          cap_for() {
+            case "$1" in
+              whatsapp_wrapper/whatsapp_db.py) echo 372 ;;
+              *) echo "$MAX_LINES" ;;
+            esac
+          }
+          status=0
+          for f in $(git ls-files '*.py'); do
+            lines=$(wc -l < "$f")
+            cap=$(cap_for "$f")
+            if [ "$lines" -gt "$cap" ]; then
+              echo "$f has $lines lines, over its limit of $cap"
+              status=1
+            fi
+          done
+          exit $status
