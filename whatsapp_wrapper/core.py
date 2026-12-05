@@ -138,7 +138,7 @@ class WhatsAppAPI:
             r = requests.request(method, url, headers=headers, json=data, timeout=REQUEST_TIMEOUT_SECONDS)
 
         if r.status_code != 200:
-            r = self.error_handler(r, data)
+            self.error_handler(r, data)
 
         return r
 
