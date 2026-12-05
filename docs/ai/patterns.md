@@ -107,7 +107,7 @@ deletes its line here.
     ([`whatsapp_db.py:217`](../../whatsapp_wrapper/whatsapp_db.py)).
 13. **The banned list is read from the database on every access**, and `ban_users` reads it once per
     user ([`core.py:84`](../../whatsapp_wrapper/core.py), 93).
-14. **Importing `configs` creates the cache folder** ([`configs.py:16`](../../whatsapp_wrapper/configs.py)),
+14. **Importing `configs` creates the cache folder** ([`configs.py:17`](../../whatsapp_wrapper/configs.py)),
     a side effect at import time.
 15. **The runtime dependencies are written twice**, in `install_requires` and `requirements.txt`,
     and `requirements.txt` mixes in the build tools (`wheel`, `twine`).

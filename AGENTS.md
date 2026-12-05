@@ -29,7 +29,7 @@ Things that are not obvious from the code:
   `error_handler(api, response, data)` ([`core.py:140`](./whatsapp_wrapper/core.py)); the default
   raises. A handler that does not raise makes `request()` return `None`.
 - **Downloaded media lands in a cache folder** under the system temp dir, `CACHE_DIR`
-  ([`configs.py:16`](./whatsapp_wrapper/configs.py)); each save deletes the files older than a week
+  ([`configs.py:17`](./whatsapp_wrapper/configs.py)); each save deletes the files older than a week
   ([`media_utilities.py:32`](./whatsapp_wrapper/media_utilities.py)). Callers delete what they are done with.
 - **Python 3.8 and later** (`python_requires` in `setup.py`): modules that use `X | Y` or `list[str]`
   in annotations start with `from __future__ import annotations`.

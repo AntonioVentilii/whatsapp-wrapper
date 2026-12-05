@@ -10,7 +10,8 @@ LAST_API_VERSION = 'v19.0'
 REQUEST_TIMEOUT_SECONDS = 30
 
 # How long one ffmpeg conversion may run before it is stopped. An hour of voice (13.5 MB of opus, under WhatsApp's
-# 16 MB audio limit) converts to mp3 in about 40 s on a laptop; without a limit a stuck ffmpeg holds its thread for good.
+# 16 MB audio limit) converts to mp3 in about 40 s on a laptop; without a limit a stuck ffmpeg holds its thread
+# for good.
 AUDIO_CONVERSION_TIMEOUT_SECONDS = 300
 
 CACHE_DIR = os.path.join(tempfile.gettempdir(), "whatsapp_wrapper_cache")

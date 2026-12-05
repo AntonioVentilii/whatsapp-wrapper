@@ -10,8 +10,8 @@ standard); add a line here when you add something others could use.
 | `BASE_URL` | [`configs.py:4`](../../whatsapp_wrapper/configs.py) | `https://graph.facebook.com` |
 | `LAST_API_VERSION` | [`configs.py:6`](../../whatsapp_wrapper/configs.py) | The Graph API version used unless the caller passes one |
 | `REQUEST_TIMEOUT_SECONDS` | [`configs.py:10`](../../whatsapp_wrapper/configs.py) | Timeout of every Graph call and media download |
-| `AUDIO_CONVERSION_TIMEOUT_SECONDS` | [`configs.py:14`](../../whatsapp_wrapper/configs.py) | Time limit of one ffmpeg conversion |
-| `CACHE_DIR` | [`configs.py:16`](../../whatsapp_wrapper/configs.py) | Where downloaded media and decoded credentials are written |
+| `AUDIO_CONVERSION_TIMEOUT_SECONDS` | [`configs.py:15`](../../whatsapp_wrapper/configs.py) | Time limit of one ffmpeg conversion |
+| `CACHE_DIR` | [`configs.py:17`](../../whatsapp_wrapper/configs.py) | Where downloaded media and decoded credentials are written |
 
 ## Sending: `core.py`
 
