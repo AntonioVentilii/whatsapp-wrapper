@@ -1,0 +1,102 @@
+# AGENTS.md
+
+The entry point for every coding agent working in this repository (Claude Code, Cursor, Codex,
+Copilot and the rest). It is short on purpose: the detail lives under [`docs/ai/`](./docs/ai/).
+
+## What this repository is
+
+`whatsapp_wrapper` is a small Python library, published on PyPI under that name
+([`setup.py`](./setup.py)), that wraps Meta's WhatsApp Cloud API: one class, `WhatsAppAPI`
+([`whatsapp_wrapper/core.py`](./whatsapp_wrapper/core.py)), sends texts, reactions and media, marks
+messages as read and downloads media; an optional Firestore database
+([`whatsapp_wrapper/whatsapp_db.py`](./whatsapp_wrapper/whatsapp_db.py), on top of `firestore-wrapper`)
+keeps chats and banned users; ffmpeg converts audio
+([`whatsapp_wrapper/audio_utilities.py`](./whatsapp_wrapper/audio_utilities.py)).
+
+Things that are not obvious from the code:
+
+- **Other projects install it from PyPI.** CHaDitt (`AntonioVentilii/CHaDitt`) pins a version and
+  calls `WhatsAppAPI.get_media`, `send_text`, `send_reaction`, `mark_as_read`, `post_request` and
+  `mobile_url`, `MessageObject`, `get_ffmpeg_path` and `convert_audio_to_mp3`. A change to a public
+  name or signature breaks them: keep the old one working, or say so in the pull request.
+- **A `v*` tag is a release.** [`publish-to-pypi.yml`](./.github/workflows/publish-to-pypi.yml)
+  builds and uploads to PyPI the commit a `v*` tag points to. The version lives only in
+  [`setup.py`](./setup.py) and goes up in a pull request of its own; tagging is Antonio's call.
+- **Every Graph API call and media download has a timeout**, `REQUEST_TIMEOUT_SECONDS`
+  ([`configs.py:10`](./whatsapp_wrapper/configs.py)). A new `requests` call passes it too. Firestore
+  calls in `WhatsAppDB` go through `firestore-wrapper` and have no timeout of ours.
+- **The error handler decides what a failed call does.** `request()` hands every non-200 answer to
+  `error_handler(api, response, data)` ([`core.py:140`](./whatsapp_wrapper/core.py)); the default
+  raises. A handler that does not raise makes `request()` return `None`.
+- **Downloaded media lands in a cache folder** under the system temp dir, `CACHE_DIR`
+  ([`configs.py:12`](./whatsapp_wrapper/configs.py)); each save deletes the files older than a week
+  ([`media_utilities.py:32`](./whatsapp_wrapper/media_utilities.py)). Callers delete what they are done with.
+- **Python 3.8 and later** (`python_requires` in `setup.py`): modules that use `X | Y` or `list[str]`
+  in annotations start with `from __future__ import annotations`.
+
+## Commands
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt                    # runtime deps plus wheel and twine
+python -m unittest discover -s tests -t .          # the unit tests, all mocked, no network
+python -c "import whatsapp_wrapper"                # the package imports
+python setup.py sdist bdist_wheel                  # what the publish workflow builds
+```
+
+Audio conversion needs ffmpeg, on `PATH` or installed with `ffdl install` (from `ffmpeg-downloader`).
+
+## Layout
+
+| Path | What it holds |
+| ---- | ------------- |
+| [`whatsapp_wrapper/core.py`](./whatsapp_wrapper/core.py) | `WhatsAppAPI`: requests, sends, media, bans; `to_bold`, `to_italic` |
+| [`whatsapp_wrapper/message_object.py`](./whatsapp_wrapper/message_object.py) | `MessageObject`: the JSON payload of each message type |
+| [`whatsapp_wrapper/media_utilities.py`](./whatsapp_wrapper/media_utilities.py) | Supported MIME types, the media cache |
+| [`whatsapp_wrapper/audio_utilities.py`](./whatsapp_wrapper/audio_utilities.py) | Finding ffmpeg, converting audio |
+| [`whatsapp_wrapper/whatsapp_db.py`](./whatsapp_wrapper/whatsapp_db.py) | `WhatsAppDB` on Firestore: chats, banned users, conversations |
+| [`whatsapp_wrapper/configs.py`](./whatsapp_wrapper/configs.py) | Graph API URL and version, the timeout, `CACHE_DIR` |
+| [`whatsapp_wrapper/exceptions.py`](./whatsapp_wrapper/exceptions.py) | `WhatsAppAPIWarning` |
+| [`tests/`](./tests/) | Unit tests, `unittest`, network mocked |
+| [`.github/workflows/publish-to-pypi.yml`](./.github/workflows/publish-to-pypi.yml) | Build and upload to PyPI on a `v*` tag |
+
+More in [`docs/ai/structure.md`](./docs/ai/structure.md).
+
+## The standard
+
+Every change follows the universal code standard:
+https://github.com/AntonioVentilii/officina/blob/main/standards/code.md. It is not repeated here;
+cite its rules by number and name ("rule 5, one value, one place"). This repository adds only:
+
+- **Graph API facts live in [`configs.py`](./whatsapp_wrapper/configs.py)**: the base URL, the
+  version, the timeout. Never a bare `graph.facebook.com`, `v19.0` or `30` elsewhere.
+- **A payload is built by `MessageObject`**, a request is sent by `WhatsAppAPI`: a new message type
+  gets a builder in `message_object.py` and a `send_*` method in `core.py` that calls it.
+- **The public API only grows.** A rename or a changed signature keeps the old name working, since
+  apps on PyPI call it.
+- **The repository is public.** A security problem goes to Antonio privately, never into a pull
+  request, issue or comment ([`docs/ai/governance.md`](./docs/ai/governance.md)).
+
+## Before you change something, read
+
+| You are about to | Read first |
+| ---------------- | ---------- |
+| change anything | [`docs/ai/governance.md`](./docs/ai/governance.md) |
+| add a module or move code | [`docs/ai/structure.md`](./docs/ai/structure.md) |
+| write a helper, a constant or a type | [`docs/ai/reusability.md`](./docs/ai/reusability.md) |
+| send a request, build a payload, handle an error | [`docs/ai/patterns.md`](./docs/ai/patterns.md) |
+| add a message type or a `send_*` method | [`docs/ai/workflows/add-message-type.md`](./docs/ai/workflows/add-message-type.md) |
+| release a new version to PyPI | [`docs/ai/workflows/release.md`](./docs/ai/workflows/release.md) |
+| test or verify a change | [`docs/ai/testing.md`](./docs/ai/testing.md) |
+| open a pull request | [`docs/ai/pr-and-ci.md`](./docs/ai/pr-and-ci.md) |
+
+## Truth hierarchy
+
+Highest wins: the code on `main`, then CI, then `CODEOWNERS` (none yet), then `docs/ai/**`, then this
+file, then tool layers ([`CLAUDE.md`](./CLAUDE.md) and the like). On a contradiction, stop and ask.
+
+## Keep these docs true
+
+A pull request that adds a pattern, a shared helper, a convention or a workflow updates the matching
+page in the same pull request; [`docs/ai/governance.md`](./docs/ai/governance.md#meta-update-map)
+says which page covers which change. Docs that no longer match the code are a bug.

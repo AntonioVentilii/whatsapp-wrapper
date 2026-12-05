@@ -1,0 +1,34 @@
+# Testing
+
+## The unit tests
+
+`unittest`, in [`tests/`](../../tests/), one file per topic (`tests/test_<topic>.py`). They never
+touch the network or Firestore: they patch `requests` where `core.py` imports it and check what the
+library would send.
+
+```bash
+python -m unittest discover -s tests -t .
+```
+
+The example to follow is [`tests/test_timeouts.py`](../../tests/test_timeouts.py): build a
+`WhatsAppAPI` without a database (silencing its warning), patch `core.requests`, call the public
+method, assert on the call.
+
+CI does not run them yet: the only workflow publishes to PyPI. Run them before every pull request.
+
+## What to test
+
+- A payload builder in `message_object.py`: the exact dict it returns. It is pure, no mock needed.
+- A `send_*` method or a Graph call: patch `core.requests` and assert on the URL, the JSON body,
+  the headers and the timeout.
+- Media and audio helpers: a temporary folder (`tempfile.TemporaryDirectory`) instead of `CACHE_DIR`;
+  a real ffmpeg run only for a conversion, on a few seconds of generated audio.
+- Firestore: mock `FirestoreDB`'s methods; never a real project.
+
+## By hand
+
+A change to how a message is sent is worth one real send to a test number before release, with a
+real token Antonio provides: never with production credentials found elsewhere.
+
+An app that depends on the library (CHaDitt) can try a branch before a release with
+`pip install git+https://github.com/AntonioVentilii/whatsapp-wrapper@<branch>`.
