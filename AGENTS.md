@@ -43,6 +43,8 @@ pip install -r requirements.txt                    # runtime deps plus wheel and
 python -m unittest discover -s tests -t .          # the unit tests, all mocked, no network
 python -c "import whatsapp_wrapper"                # the package imports
 python setup.py sdist bdist_wheel                  # what the publish workflow builds
+pip install -r requirements-dev.txt && ruff check . && npx --yes jscpd@5.4.2 . \
+  && bash .github/scripts/check-file-length.sh    # the quality gate
 ```
 
 Audio conversion needs ffmpeg, on `PATH` or installed with `ffdl install` (from `ffmpeg-downloader`).
@@ -59,6 +61,8 @@ Audio conversion needs ffmpeg, on `PATH` or installed with `ffdl install` (from 
 | [`whatsapp_wrapper/configs.py`](./whatsapp_wrapper/configs.py) | Graph API URL and version, the timeouts, `CACHE_DIR` |
 | [`whatsapp_wrapper/exceptions.py`](./whatsapp_wrapper/exceptions.py) | `WhatsAppAPIWarning` |
 | [`tests/`](./tests/) | Unit tests, `unittest`, network mocked |
+| [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) | The quality gate on every pull request |
+| [`.github/scripts/check-file-length.sh`](./.github/scripts/check-file-length.sh) | The file-length check and its per-file caps |
 | [`.github/workflows/publish-to-pypi.yml`](./.github/workflows/publish-to-pypi.yml) | Build and upload to PyPI on a `v*` tag |
 
 More in [`docs/ai/structure.md`](./docs/ai/structure.md).
