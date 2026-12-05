@@ -214,7 +214,7 @@ class WhatsAppDB(FirestoreDB):
         """
         return self.get_document_data(CHAT_COLLECTION, wa_id)
 
-    def get_filtered_chat(self, wa_id: str, filters: list[tuple[str, str, str | float]]) -> dict:
+    def get_filtered_chat(self, wa_id: str, filters: list[tuple[str, str, str | float]]) -> dict:  # noqa: C901, PLR0912
         """
         Retrieves and filters a chat document based on specified filters.
 
@@ -228,7 +228,7 @@ class WhatsAppDB(FirestoreDB):
         """
         chat = self.get_chat(wa_id)
         filtered_chat = {}
-        for message_id, message in chat.items():
+        for message_id, message in chat.items():  # noqa: PLR1702
             for field, operator, value in filters:
                 if field not in message:
                     continue
@@ -266,7 +266,7 @@ class WhatsAppDB(FirestoreDB):
         """
         return self.get_document_names(BANNED_USERS_COLLECTION)
 
-    def list_banned_users(self, with_id: bool = False, as_dict: bool = False) -> list[dict] | dict[str, dict]:
+    def list_banned_users(self, with_id: bool = False, as_dict: bool = False) -> list[dict] | dict[str, dict]:  # noqa: FBT001, FBT002
         """
         Retrieves a list or dictionary of all banned users.
 
@@ -284,7 +284,7 @@ class WhatsAppDB(FirestoreDB):
             ret = {x['id']: x for x in ret}
         return ret
 
-    def get_banned_user(self, user_id: str, with_id: bool = False) -> dict:
+    def get_banned_user(self, user_id: str, with_id: bool = False) -> dict:  # noqa: FBT001, FBT002
         """
         Retrieves the data for a banned user based on the specified user ID.
 
@@ -342,7 +342,7 @@ class WhatsAppDB(FirestoreDB):
         sorted_chat = sorted(chat_as_list, key=lambda x: int(x['timestamp']))
         return sorted_chat
 
-    def get_conversation(self, wa_id: str, since_seconds_ago: int = None, chain_mode: bool = False,
+    def get_conversation(self, wa_id: str, since_seconds_ago: int = None, chain_mode: bool = False,  # noqa: FBT001, FBT002
                          message_id: str = None) -> list[dict]:
         """
         Retrieves a conversation for a given WhatsApp ID. Can operate in two modes: retrieving all messages since a
