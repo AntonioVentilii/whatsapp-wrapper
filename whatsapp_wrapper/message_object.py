@@ -58,7 +58,7 @@ class MessageObject:
             }
         return data
 
-    def text(self, text: str, preview_url: bool = True) -> dict:
+    def text(self, text: str, preview_url: bool = True) -> dict:  # noqa: FBT001, FBT002
         """
         Constructs a payload for sending a text message.
 
