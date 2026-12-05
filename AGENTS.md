@@ -22,9 +22,10 @@ Things that are not obvious from the code:
 - **A `v*` tag is a release.** [`publish-to-pypi.yml`](./.github/workflows/publish-to-pypi.yml)
   builds and uploads to PyPI the commit a `v*` tag points to. The version lives only in
   [`setup.py`](./setup.py) and goes up in a pull request of its own; tagging is Antonio's call.
-- **Every network call and every ffmpeg run has a time limit**, `REQUEST_TIMEOUT_SECONDS` and
-  `AUDIO_CONVERSION_TIMEOUT_SECONDS` ([`configs.py`](./whatsapp_wrapper/configs.py)). A new call passes
-  the one that fits.
+- **Every Graph API call, media download and ffmpeg run has a time limit**, `REQUEST_TIMEOUT_SECONDS`
+  and `AUDIO_CONVERSION_TIMEOUT_SECONDS` ([`configs.py`](./whatsapp_wrapper/configs.py)). A new call
+  passes the one that fits. Firestore calls in `WhatsAppDB` go through `firestore-wrapper` and have no
+  timeout of ours.
 - **The error handler decides what a failed call does.** `request()` hands every non-200 answer to
   `error_handler(api, response, data)` ([`core.py:140`](./whatsapp_wrapper/core.py)); the default
   raises. A handler that does not raise makes `request()` return `None`.
