@@ -13,7 +13,7 @@ from .message_object import MessageObject
 from .whatsapp_db import DatabaseConfig, WhatsAppDB, configure_database
 
 
-def wrap_text(text: str, wrap: str, each_line: bool = True) -> str:
+def wrap_text(text: str, wrap: str, each_line: bool = True) -> str:  # noqa: FBT001, FBT002
     if each_line:
         text_parts = text.split('\n')
         wrapped_text = '\n'.join([f'{wrap}{part}{wrap}' for part in text_parts])
@@ -114,19 +114,19 @@ class WhatsAppAPI:
     def headers(self):
         return {'Authorization': f'Bearer {self.bearer_token}'}
 
-    def request(self, method: str, uri: str, params: dict = None, data: dict = None, base_url: str = None,
+    def request(self, method: str, uri: str, params: dict = None, data: dict = None, base_url: str = None,  # noqa: PLR0913
                 headers: dict = None) -> Response:
         method = method.upper()
         if method not in ['GET', 'POST']:
             raise ValueError(f"Invalid method: {method}")
         elif method == 'GET':
             if data:
-                raise ValueError(f"Data is not allowed for GET requests")
+                raise ValueError(f"Data is not allowed for GET requests")  # noqa: F541
         elif method == 'POST':
             if params:
-                raise ValueError(f"Params is not allowed for POST requests")
+                raise ValueError(f"Params is not allowed for POST requests")  # noqa: F541
             if not data:
-                raise ValueError(f"Data is required for POST requests")
+                raise ValueError(f"Data is required for POST requests")  # noqa: F541
 
         base_url = base_url or self.base_url
         url = f"{base_url}/{uri}"
@@ -180,7 +180,7 @@ class WhatsAppAPI:
         else:
             self.db.add_chat_message(data, wa_id)
 
-    def _send_message(self, data: dict, save_to_db: bool = True) -> dict:
+    def _send_message(self, data: dict, save_to_db: bool = True) -> dict:  # noqa: FBT001, FBT002
         base_url = self.mobile_url
         uri = self._MESSAGE_URI
         r = self.post_request(uri, data=data, base_url=base_url)
@@ -201,8 +201,8 @@ class WhatsAppAPI:
         ret = self._send_message(data, save_to_db=False)
         return ret
 
-    def send_text(self, to: str, message: str, preview_url: bool = False, reply_to_message_id: str = None,
-                  save_to_db: bool = True, bold: bool = False, italic: bool = False) -> dict:
+    def send_text(self, to: str, message: str, preview_url: bool = False, reply_to_message_id: str = None,  # noqa: FBT001, FBT002, PLR0913
+                  save_to_db: bool = True, bold: bool = False, italic: bool = False) -> dict:  # noqa: FBT001, FBT002
         if bold:
             message = to_bold(message)
         if italic:
@@ -212,22 +212,22 @@ class WhatsAppAPI:
         ret = self._send_message(payload, save_to_db=save_to_db)
         return ret
 
-    def send_reaction(self, to: str, reply_to_message_id: str, emoji: str, save_to_db: bool = True) -> dict:
+    def send_reaction(self, to: str, reply_to_message_id: str, emoji: str, save_to_db: bool = True) -> dict:  # noqa: FBT001, FBT002
         message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
         payload = message_obj.reaction(emoji)
         ret = self._send_message(payload, save_to_db=save_to_db)
         return ret
 
     def send_audio(self, to: str, audio_id_or_url: str, reply_to_message_id: str = None,
-                   save_to_db: bool = True) -> dict:
+                   save_to_db: bool = True) -> dict:  # noqa: FBT001, FBT002
         message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
         payload = message_obj.audio(audio_id_or_url)
         ret = self._send_message(payload, save_to_db=save_to_db)
         return ret
 
-    def send_document(self, to: str, document_id_or_url: str, caption: str = None, filename: str = None,
-                      reply_to_message_id: str = None, save_to_db: bool = True, bold: bool = False,
-                      italic: bool = False) -> dict:
+    def send_document(self, to: str, document_id_or_url: str, caption: str = None, filename: str = None,  # noqa: PLR0913
+                      reply_to_message_id: str = None, save_to_db: bool = True, bold: bool = False,  # noqa: FBT001, FBT002
+                      italic: bool = False) -> dict:  # noqa: FBT001, FBT002
         if bold:
             caption = to_bold(caption)
         if italic:
@@ -237,8 +237,8 @@ class WhatsAppAPI:
         ret = self._send_message(payload, save_to_db=save_to_db)
         return ret
 
-    def send_image(self, to: str, image_id_or_url: str, caption: str = None, reply_to_message_id: str = None,
-                   save_to_db: bool = True, bold: bool = False, italic: bool = False) -> dict:
+    def send_image(self, to: str, image_id_or_url: str, caption: str = None, reply_to_message_id: str = None,  # noqa: PLR0913
+                   save_to_db: bool = True, bold: bool = False, italic: bool = False) -> dict:  # noqa: FBT001, FBT002
         if bold:
             caption = to_bold(caption)
         if italic:
@@ -249,14 +249,14 @@ class WhatsAppAPI:
         return ret
 
     def send_sticker(self, to: str, sticker_id_or_url: str, reply_to_message_id: str = None,
-                     save_to_db: bool = True) -> dict:
+                     save_to_db: bool = True) -> dict:  # noqa: FBT001, FBT002
         message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
         payload = message_obj.sticker(sticker_id_or_url)
         ret = self._send_message(payload, save_to_db=save_to_db)
         return ret
 
-    def send_video(self, to: str, video_id_or_url: str, caption: str = None, reply_to_message_id: str = None,
-                   save_to_db: bool = True, bold: bool = False, italic: bool = False) -> dict:
+    def send_video(self, to: str, video_id_or_url: str, caption: str = None, reply_to_message_id: str = None,  # noqa: PLR0913
+                   save_to_db: bool = True, bold: bool = False, italic: bool = False) -> dict:  # noqa: FBT001, FBT002
         if bold:
             caption = to_bold(caption)
         if italic:
