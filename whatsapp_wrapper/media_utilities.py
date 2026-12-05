@@ -41,12 +41,14 @@ def delete_old_files_in_cache(cache_dir: str = None):
     for filename in os.listdir(cache_dir):
         file_path = os.path.join(cache_dir, filename)
 
-        mod_time = os.path.getmtime(file_path)
-        file_date = datetime.fromtimestamp(mod_time)
-
-        if file_date < threshold_date:
-            os.remove(file_path)
-            print(f"Deleted old file: {filename}")
+        try:
+            file_date = datetime.fromtimestamp(os.path.getmtime(file_path))
+            if file_date < threshold_date:
+                os.remove(file_path)
+                print(f"Deleted old file: {filename}")
+        except FileNotFoundError:
+            # Another save, cleaning the cache at the same time, got to this file first.
+            continue
 
 
 def save_media_to_temp_cache(mime_type: str, binary_data: bytes) -> str:

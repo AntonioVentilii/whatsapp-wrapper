@@ -88,10 +88,6 @@ deletes its line here.
    the library has no exception type of its own.
 6. **`print()` instead of a warning or a log** ([`media_utilities.py:36`](../../whatsapp_wrapper/media_utilities.py),
    49, [`whatsapp_db.py:120`](../../whatsapp_wrapper/whatsapp_db.py)).
-7. **Two cache cleanups can cross**: `delete_old_files_in_cache`
-   ([`media_utilities.py:32`](../../whatsapp_wrapper/media_utilities.py)) runs on every save, and two
-   saves at once can both try to stat or delete the same old file; the loser raises and its
-   download fails.
 8. **ffmpeg runs with no time limit** ([`audio_utilities.py:22`](../../whatsapp_wrapper/audio_utilities.py)):
    a stuck conversion holds its thread for good, and a failed one leaves a partial output file.
 9. **`get_banned_user` returns `['access_token']`** of the document
