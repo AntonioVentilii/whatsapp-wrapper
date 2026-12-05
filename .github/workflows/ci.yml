@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The job only reads the repository: the token GitHub gives it gets nothing more.
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the gate's tools
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint, complexity and size of functions
+        run: ruff check .
+
+      - name: No more duplicated code than today
+        run: npx --yes jscpd@5.4.2 .
+
+      - name: Keep files short
+        run: bash .github/scripts/check-file-length.sh
