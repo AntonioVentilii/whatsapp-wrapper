@@ -11,11 +11,12 @@
 	"rules": [
 		{ "type": "deletion" },
 		{ "type": "non_fast_forward" },
+		{ "type": "creation" },
 		{
 			"type": "pull_request",
 			"parameters": {
 				"required_approving_review_count": 0,
-				"dismiss_stale_reviews_on_push": true,
+				"dismiss_stale_reviews_on_push": false,
 				"require_code_owner_review": false,
 				"require_last_push_approval": false,
 				"required_review_thread_resolution": true,
@@ -23,11 +24,18 @@
 			}
 		},
 		{
+			"type": "copilot_code_review",
+			"parameters": {
+				"review_draft_pull_requests": false,
+				"review_on_push": false
+			}
+		},
+		{
 			"type": "required_status_checks",
 			"parameters": {
 				"strict_required_status_checks_policy": true,
 				"do_not_enforce_on_create": false,
-				"required_status_checks": [{ "context": "quality-gate" }]
+				"required_status_checks": [{ "context": "quality-gate", "integration_id": 15368 }]
 			}
 		}
 	],
