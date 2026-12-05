@@ -27,7 +27,7 @@ Things that are not obvious from the code:
   passes the one that fits. Firestore calls in `WhatsAppDB` go through `firestore-wrapper` and have no
   timeout of ours.
 - **The error handler decides what a failed call does.** `request()` hands every non-200 answer to
-  `error_handler(api, response, data)` ([`core.py:140`](./whatsapp_wrapper/core.py)); the default
+  `error_handler(api, response, data)` ([`core.py:141`](./whatsapp_wrapper/core.py)); the default
   raises. A handler that does not raise makes `request()` return `None`.
 - **Downloaded media lands in a cache folder** under the system temp dir, `CACHE_DIR`
   ([`configs.py:17`](./whatsapp_wrapper/configs.py)); each save deletes the files older than a week
