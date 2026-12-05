@@ -1,0 +1,2 @@
+# Tools for the quality gate only; not a dependency of the library.
+ruff==0.17.4
