@@ -97,7 +97,7 @@ deletes its line here.
 9. **`get_banned_user` returns `['access_token']`** of the document
    ([`whatsapp_db.py:293`](../../whatsapp_wrapper/whatsapp_db.py)), a field banned users do not have.
 11. **Commented-out code and TODOs** ([`whatsapp_db.py:334`](../../whatsapp_wrapper/whatsapp_db.py),
-    341, [`message_object.py:222`](../../whatsapp_wrapper/message_object.py)), and three stub builders
+    336, [`message_object.py:222`](../../whatsapp_wrapper/message_object.py)), and three stub builders
     that only raise `NotImplementedError` ([`message_object.py:221`](../../whatsapp_wrapper/message_object.py)).
 12. **`get_filtered_chat` is one deep loop** of type juggling and six operator branches
     ([`whatsapp_db.py:212`](../../whatsapp_wrapper/whatsapp_db.py)).
