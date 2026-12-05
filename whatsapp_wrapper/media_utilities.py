@@ -22,7 +22,7 @@ type_to_extension = {
 }
 
 
-def check_media_type_supported(mime_type: str, raise_error: bool = False) -> bool:
+def check_media_type_supported(mime_type: str, raise_error: bool = False) -> bool:  # noqa: FBT001, FBT002
     check = mime_type in flat_supported_types
     if not check and raise_error:
         raise ValueError(f"MIME type '{mime_type}' is not supported.")
