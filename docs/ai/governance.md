@@ -23,6 +23,7 @@ Read freely; change only when the task asks for it.
 | `install_requires` in `setup.py`, `requirements.txt` | A new dependency needs Antonio's approval: every app that installs the library gets it. |
 | `python_requires` and the classifiers in `setup.py` | Which Pythons the library promises to run on. |
 | `.github/workflows/publish-to-pypi.yml` | It publishes to PyPI with the `PYPI_API_TOKEN` secret. |
+| [`.github/rulesets/`](../../.github/rulesets/) | The rules of `main` and of the `v*` tags. GitHub does not read these files: a change is applied with the API (`gh api -X PUT repos/AntonioVentilii/whatsapp-wrapper/rulesets/<id> --input <file>`), only with Antonio's yes, so the file and the live rules stay the same. |
 | `LICENSE` | MIT; never change it. |
 
 ## What an agent may do without asking
