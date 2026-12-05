@@ -43,7 +43,7 @@ standard); add a line here when you add something others could use.
 | `type_to_extension` | [`media_utilities.py:20`](../../whatsapp_wrapper/media_utilities.py) | Extensions `mimetypes` gets wrong (`audio/ogg` is `.ogg`) |
 | `check_media_type_supported` | [`media_utilities.py:25`](../../whatsapp_wrapper/media_utilities.py) | Is a MIME type supported (or raise) |
 | `delete_old_files_in_cache` | [`media_utilities.py:32`](../../whatsapp_wrapper/media_utilities.py) | Deletes cache files older than a week |
-| `save_media_to_temp_cache` | [`media_utilities.py:52`](../../whatsapp_wrapper/media_utilities.py) | Writes bytes to a new file in the cache, returns its path |
+| `save_media_to_temp_cache` | [`media_utilities.py:54`](../../whatsapp_wrapper/media_utilities.py) | Writes bytes to a new file in the cache, returns its path |
 | `get_ffmpeg_path` | [`audio_utilities.py:8`](../../whatsapp_wrapper/audio_utilities.py) | ffmpeg on `PATH`, else the one `ffdl install` put down |
 | `convert_audio(input, output)` | [`audio_utilities.py:16`](../../whatsapp_wrapper/audio_utilities.py) | Any audio to the format of the output's extension |
 | `convert_audio_to_mp3`, `convert_ogg_to_mp3` | [`audio_utilities.py:28`](../../whatsapp_wrapper/audio_utilities.py) | To mp3 next to the input; the second is an old name kept for callers |
@@ -56,8 +56,8 @@ standard); add a line here when you add something others could use.
 | `CHAT_COLLECTION`, `BANNED_USERS_COLLECTION`, `COLLECTIONS` | [`whatsapp_db.py:20`](../../whatsapp_wrapper/whatsapp_db.py) | Firestore collection names |
 | `encoded_credentials_to_json`, `json_to_encoded_credentials` | [`whatsapp_db.py:28`](../../whatsapp_wrapper/whatsapp_db.py) | Base64 credentials to a file and back |
 | `clean_chat_data`, `find_message_chain` | [`whatsapp_db.py:46`](../../whatsapp_wrapper/whatsapp_db.py) | A chat's text messages; the reply chain that ends at a message |
-| `configure_database` | [`whatsapp_db.py:102`](../../whatsapp_wrapper/whatsapp_db.py) | `DatabaseConfig` to a `WhatsAppDB` |
-| `WhatsAppDB` | [`whatsapp_db.py:128`](../../whatsapp_wrapper/whatsapp_db.py) | Chats and banned users on `firestore_wrapper.FirestoreDB`; `get_conversation` reads a history or a chain |
+| `configure_database` | [`whatsapp_db.py:97`](../../whatsapp_wrapper/whatsapp_db.py) | `DatabaseConfig` to a `WhatsAppDB` |
+| `WhatsAppDB` | [`whatsapp_db.py:123`](../../whatsapp_wrapper/whatsapp_db.py) | Chats and banned users on `firestore_wrapper.FirestoreDB`; `get_conversation` reads a history or a chain |
 
 ## Types
 
