@@ -94,8 +94,6 @@ deletes its line here.
    download fails.
 8. **ffmpeg runs with no time limit** ([`audio_utilities.py:22`](../../whatsapp_wrapper/audio_utilities.py)):
    a stuck conversion holds its thread for good, and a failed one leaves a partial output file.
-9. **`get_banned_user` returns `['access_token']`** of the document
-   ([`whatsapp_db.py:298`](../../whatsapp_wrapper/whatsapp_db.py)), a field banned users do not have.
 10. **`find_message_chain` checks `message_id is None`** where it means the next id
     ([`whatsapp_db.py:94`](../../whatsapp_wrapper/whatsapp_db.py)): the check can never fire.
 11. **Commented-out code and TODOs** ([`whatsapp_db.py:339`](../../whatsapp_wrapper/whatsapp_db.py),
