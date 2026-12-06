@@ -23,5 +23,17 @@ class MediaPayloadTest(unittest.TestCase):
         self.assertNotIn('image', payload)
 
 
+class ReactionPayloadTest(unittest.TestCase):
+    def test_a_reaction_points_at_the_message_it_reacts_to(self):
+        payload = MessageObject('39123', reply_to_message_id='wamid.1').reaction('👍')
+        self.assertEqual(payload['reaction'], {'message_id': 'wamid.1', 'emoji': '👍'})
+        self.assertNotIn('context', payload)
+
+    def test_a_reaction_without_a_message_to_react_to_is_refused(self):
+        for missing in (None, ''):
+            with self.subTest(reply_to_message_id=missing), self.assertRaises(ValueError):
+                MessageObject('39123', reply_to_message_id=missing).reaction('👍')
+
+
 if __name__ == '__main__':
     unittest.main()
