@@ -1,3 +1,4 @@
+import contextlib
 import os
 import shutil
 import subprocess
@@ -21,11 +22,17 @@ def convert_audio(input_file_path: str, output_file_path: str):
     if os.path.splitext(input_file_path)[1].lower() == os.path.splitext(output_file_path)[1].lower():
         raise ValueError("Input and output formats are the same")
 
-    subprocess.run(
-        [get_ffmpeg_path(), '-y', '-loglevel', 'error', '-i', input_file_path, '-vn', output_file_path],
-        check=True,
-        timeout=AUDIO_CONVERSION_TIMEOUT_SECONDS,
-    )
+    try:
+        subprocess.run(
+            [get_ffmpeg_path(), '-y', '-loglevel', 'error', '-i', input_file_path, '-vn', output_file_path],
+            check=True,
+            timeout=AUDIO_CONVERSION_TIMEOUT_SECONDS,
+        )
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        # What a failed or stopped ffmpeg wrote is not a playable file: nobody should find it.
+        with contextlib.suppress(FileNotFoundError):
+            os.remove(output_file_path)
+        raise
 
 
 def convert_audio_to_mp3(input_file_path: str) -> str:
