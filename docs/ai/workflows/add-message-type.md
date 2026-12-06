@@ -5,7 +5,7 @@ As `send_reaction` and the media senders were added ([`core.py:185`](../../../wh
 1. Read Meta's payload for the type in the
    [messages reference](https://developers.facebook.com/docs/whatsapp/cloud-api/reference/messages).
 2. Add a builder to `MessageObject` ([`message_object.py`](../../../whatsapp_wrapper/message_object.py)):
-   start from `self.base_data`, set `type` and the type's block, return the dict; a media type goes
+   return `self._typed(self.base_data, '<type>', block)` with the type's block; a media type goes
    through `_media`. Docstring in the module's `Parameters:` style.
 3. Add `send_<type>` to `WhatsAppAPI` ([`core.py`](../../../whatsapp_wrapper/core.py)) with the same
    shape as its neighbours: `to`, the content, `reply_to_message_id: str | None = None`,

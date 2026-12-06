@@ -27,11 +27,12 @@ payload = message_obj.text(message, preview_url=preview_url)
 return self._send_message(payload, save_to_db=save_to_db)
 ```
 
-`MessageObject.base_data` ([`message_object.py:52`](../../whatsapp_wrapper/message_object.py)) is
+`MessageObject.base_data` ([`message_object.py:59`](../../whatsapp_wrapper/message_object.py)) is
 the part every payload shares (`to`, `messaging_product`, `recipient_type`, the reply `context`);
-each builder adds `type` and its own block. A reaction starts from `_recipient`, the same without the
+each builder hands it, its type and its block to `_typed`, which writes the block under the key named
+after the type. A reaction starts from `_recipient`, the same without the
 `context`, since its own block names the message it reacts to. Media builders share `_media`
-([`message_object.py:108`](../../whatsapp_wrapper/message_object.py)).
+([`message_object.py:103`](../../whatsapp_wrapper/message_object.py)).
 
 ## Saving to the database
 
@@ -83,7 +84,7 @@ Found in the code today. Do not copy them; each one is removed in its own pull r
 deletes its line here.
 
 11. **Three stub builders that only raise `NotImplementedError`**, one with a TODO
-    ([`message_object.py:220`](../../whatsapp_wrapper/message_object.py)).
+    ([`message_object.py:204`](../../whatsapp_wrapper/message_object.py)).
 13. **The banned list is read from the database on every access** of `banned_users`
     ([`core.py:79`](../../whatsapp_wrapper/core.py)).
 14. **Importing `configs` creates the cache folder** ([`configs.py:39`](../../whatsapp_wrapper/configs.py)),

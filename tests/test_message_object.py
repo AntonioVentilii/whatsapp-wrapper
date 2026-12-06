@@ -23,6 +23,24 @@ class MediaPayloadTest(unittest.TestCase):
         self.assertNotIn('image', payload)
 
 
+class PayloadShapeTest(unittest.TestCase):
+    # Each payload is the recipient fields, the reply context when there is one, then the type and its block.
+    def test_each_message_type_carries_its_block_under_its_type(self):
+        message = MessageObject('39123', reply_to_message_id='wamid.1')
+        head = [('to', '39123'), ('messaging_product', 'whatsapp'), ('recipient_type', 'individual'),
+                ('context', {'message_id': 'wamid.1'})]
+        cases = {
+            'text': (message.text('hi', preview_url=False), {'preview_url': False, 'body': 'hi'}),
+            'audio': (message.audio('m1'), {'id': 'm1'}),
+            'sticker': (message.sticker('https://s.example/a.webp'), {'link': 'https://s.example/a.webp'}),
+            'location': (message.location(1.5, 2.5, 'Home', 'Via Roma 1'),
+                         {'latitude': 1.5, 'longitude': 2.5, 'name': 'Home', 'address': 'Via Roma 1'}),
+        }
+        for message_type, (payload, block) in cases.items():
+            with self.subTest(message_type=message_type):
+                self.assertEqual(list(payload.items()), [*head, ('type', message_type), (message_type, block)])
+
+
 class ReactionPayloadTest(unittest.TestCase):
     def test_a_reaction_points_at_the_message_it_reacts_to(self):
         payload = MessageObject('39123', reply_to_message_id='wamid.1').reaction('👍')
