@@ -52,7 +52,7 @@ class WhatsAppAPI:
 
     _MESSAGE_URI = 'messages'
 
-    def __init__(self, mobile_id: str, api_token: str, version: str = LAST_API_VERSION,
+    def __init__(self, mobile_id: str, api_token: str, version: str = None,
                  database_config: DatabaseConfig = None, error_handler=None):
         self.mobile_id = mobile_id
         self.bearer_token = api_token
