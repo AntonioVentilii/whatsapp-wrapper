@@ -117,29 +117,21 @@ class WhatsAppAPI:
     def request(self, method: str, uri: str, params: dict = None, data: dict = None, base_url: str = None,  # noqa: PLR0913
                 headers: dict = None) -> Response:
         method = method.upper()
-        if method not in ['GET', 'POST']:
+        if method not in ('GET', 'POST'):
             raise ValueError(f"Invalid method: {method}")
-        elif method == 'GET':
-            if data:
-                raise ValueError("Data is not allowed for GET requests")
-        elif method == 'POST':
+        if method == 'GET' and data:
+            raise ValueError("Data is not allowed for GET requests")
+        if method == 'POST':
             if params:
                 raise ValueError("Params is not allowed for POST requests")
             if not data:
                 raise ValueError("Data is required for POST requests")
-
-        base_url = base_url or self.base_url
-        url = f"{base_url}/{uri}"
-        headers = headers or self.headers
-
-        if method == 'GET':
-            r = requests.request(method, url, headers=headers, params=params, timeout=REQUEST_TIMEOUT_SECONDS)
-        else:
-            r = requests.request(method, url, headers=headers, json=data, timeout=REQUEST_TIMEOUT_SECONDS)
-
+        # A GET has no data and a POST no params (checked above), and an empty one sends nothing: one call serves
+        # both. `or None` keeps an empty dict of a GET from going out as a JSON body.
+        r = requests.request(method, f"{base_url or self.base_url}/{uri}", headers=headers or self.headers,
+                             params=params, json=data or None, timeout=REQUEST_TIMEOUT_SECONDS)
         if r.status_code != 200:
             self.error_handler(r, data)
-
         return r
 
     def get_request(self, uri: str, params: dict = None, base_url: str = None, headers: dict = None):
