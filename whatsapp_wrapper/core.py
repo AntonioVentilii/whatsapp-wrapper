@@ -7,7 +7,7 @@ import requests
 from requests import Response
 
 from .configs import BASE_URL, LAST_API_VERSION, REQUEST_TIMEOUT_SECONDS
-from .exceptions import WhatsAppAPIWarning
+from .exceptions import WhatsAppAPIError, WhatsAppAPIWarning
 from .media_utilities import check_media_type_supported, save_media_to_temp_cache
 from .message_object import MessageObject
 from .whatsapp_db import DatabaseConfig, WhatsAppDB, configure_database
@@ -36,7 +36,7 @@ def _default_error_handler(_, response: Response, data: dict):
         f"Request was failed with status code: {status_code}."
         f" Data: {data}"
     )
-    raise Exception(error_message)
+    raise WhatsAppAPIError(error_message)
 
 
 class WhatsAppAPI:
@@ -157,7 +157,7 @@ class WhatsAppAPI:
     def get_media_data(self, media_url: str) -> bytes:
         r = requests.get(media_url, headers=self.headers, timeout=REQUEST_TIMEOUT_SECONDS)
         if r.status_code != 200:
-            raise Exception(f"Failed to get media data! Status code: {r.status_code} - Reason: {r.reason}")
+            raise WhatsAppAPIError(f"Failed to get media data! Status code: {r.status_code} - Reason: {r.reason}")
         ret = r.content
         return ret
 

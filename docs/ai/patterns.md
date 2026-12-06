@@ -44,8 +44,10 @@ passes `save_to_db=False`. Collection names are constants at the top of `whatsap
 
 - A failed Graph call goes to the error handler: the caller's function, called as
   `handler(api, response, data)` through `_custom_error_handler_factory`
-  ([`core.py:63`](../../whatsapp_wrapper/core.py)); the default raises
-  ([`core.py:33`](../../whatsapp_wrapper/core.py)).
+  ([`core.py:63`](../../whatsapp_wrapper/core.py)); the default raises `WhatsAppAPIError`
+  ([`core.py:33`](../../whatsapp_wrapper/core.py)), as does a failed media download.
+- A failure of the library's own is a `WhatsAppAPIError` ([`exceptions.py`](../../whatsapp_wrapper/exceptions.py)),
+  never a bare `Exception`; a new kind of failure subclasses it.
 - A wrong argument raises `ValueError` with what was wrong ([`core.py:122`](../../whatsapp_wrapper/core.py)).
 - Something the caller should know but that is not an error is a `warnings.warn(..., WhatsAppAPIWarning)`
   ([`core.py:57`](../../whatsapp_wrapper/core.py)).
@@ -77,16 +79,12 @@ deletes its line here.
 2. **Captions and filenames always go under `image`** in `_media`
    ([`message_object.py:124`](../../whatsapp_wrapper/message_object.py)), whatever the media type:
    a document or a video with a caption fails.
-5. **A bare `Exception` is raised** by the default error handler and the media download
-   ([`core.py:39`](../../whatsapp_wrapper/core.py), [`core.py:160`](../../whatsapp_wrapper/core.py));
-   the library has no exception type of its own.
 6. **`print()` instead of a warning or a log** ([`media_utilities.py:36`](../../whatsapp_wrapper/media_utilities.py),
    48, [`whatsapp_db.py:115`](../../whatsapp_wrapper/whatsapp_db.py)).
 8. **ffmpeg runs with no time limit** ([`audio_utilities.py:22`](../../whatsapp_wrapper/audio_utilities.py)):
    a stuck conversion holds its thread for good, and a failed one leaves a partial output file.
-11. **Commented-out code and TODOs** ([`whatsapp_db.py:334`](../../whatsapp_wrapper/whatsapp_db.py),
-    336, [`message_object.py:222`](../../whatsapp_wrapper/message_object.py)), and three stub builders
-    that only raise `NotImplementedError` ([`message_object.py:221`](../../whatsapp_wrapper/message_object.py)).
+11. **Three stub builders that only raise `NotImplementedError`**, one with a TODO
+    ([`message_object.py:221`](../../whatsapp_wrapper/message_object.py)).
 12. **`get_filtered_chat` is one deep loop** of type juggling and six operator branches
     ([`whatsapp_db.py:212`](../../whatsapp_wrapper/whatsapp_db.py)).
 13. **The banned list is read from the database on every access** of `banned_users`
