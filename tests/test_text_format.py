@@ -1,8 +1,8 @@
 import unittest
-import warnings
 from unittest import mock
 
 from whatsapp_wrapper import core
+from tests.support import client
 
 
 def sent_payload(send, *args, **kwargs) -> dict:
@@ -14,9 +14,7 @@ def sent_payload(send, *args, **kwargs) -> dict:
 
 class TextFormatTest(unittest.TestCase):
     def setUp(self):
-        with warnings.catch_warnings():
-            warnings.simplefilter('ignore')
-            self.api = core.WhatsAppAPI(mobile_id='123', api_token='token')
+        self.api = client()
 
     def test_a_text_is_made_bold_then_italic_line_by_line(self):
         payload = sent_payload(self.api.send_text, '39123', 'one\ntwo', bold=True, italic=True)

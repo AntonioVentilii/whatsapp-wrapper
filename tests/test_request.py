@@ -1,10 +1,10 @@
 import unittest
-import warnings
 from unittest import mock
 
 import requests
 
 from whatsapp_wrapper import core
+from tests.support import client
 
 
 def prepared(call: mock.call) -> requests.PreparedRequest:
@@ -16,9 +16,7 @@ def prepared(call: mock.call) -> requests.PreparedRequest:
 
 class RequestTest(unittest.TestCase):
     def setUp(self):
-        with warnings.catch_warnings():
-            warnings.simplefilter('ignore')
-            self.api = core.WhatsAppAPI(mobile_id='123', api_token='token')
+        self.api = client()
 
     def send(self, *args, **kwargs) -> requests.PreparedRequest:
         answer = mock.Mock(status_code=200)

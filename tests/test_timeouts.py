@@ -1,9 +1,9 @@
 import unittest
-import warnings
 from unittest import mock
 
 from whatsapp_wrapper import core
 from whatsapp_wrapper.configs import REQUEST_TIMEOUT_SECONDS
+from tests.support import client
 
 
 def answer(status_code: int = 200) -> mock.Mock:
@@ -12,9 +12,7 @@ def answer(status_code: int = 200) -> mock.Mock:
 
 class RequestTimeoutTest(unittest.TestCase):
     def setUp(self):
-        with warnings.catch_warnings():
-            warnings.simplefilter('ignore')
-            self.api = core.WhatsAppAPI(mobile_id='123', api_token='token')
+        self.api = client()
 
     def test_a_graph_get_has_a_timeout(self):
         with mock.patch.object(core.requests, 'request', return_value=answer()) as request:

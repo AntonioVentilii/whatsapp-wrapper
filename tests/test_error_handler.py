@@ -1,8 +1,8 @@
 import unittest
-import warnings
 from unittest import mock
 
 from whatsapp_wrapper import core
+from tests.support import client
 
 
 def answer(status_code: int) -> mock.Mock:
@@ -11,9 +11,7 @@ def answer(status_code: int) -> mock.Mock:
 
 class ErrorHandlerTest(unittest.TestCase):
     def api(self, error_handler=None) -> core.WhatsAppAPI:
-        with warnings.catch_warnings():
-            warnings.simplefilter('ignore')
-            return core.WhatsAppAPI(mobile_id='123', api_token='token', error_handler=error_handler)
+        return client(error_handler=error_handler)
 
     def test_a_handler_hears_of_a_failed_call_with_the_api_and_the_data(self):
         seen = []

@@ -1,16 +1,14 @@
 import unittest
-import warnings
 from unittest import mock
 
 from whatsapp_wrapper import core
 from whatsapp_wrapper.exceptions import WhatsAppAPIError
+from tests.support import client
 
 
 class LibraryErrorTest(unittest.TestCase):
     def setUp(self):
-        with warnings.catch_warnings():
-            warnings.simplefilter('ignore')
-            self.api = core.WhatsAppAPI(mobile_id='123', api_token='token')
+        self.api = client()
 
     def test_a_failed_graph_call_raises_the_librarys_error(self):
         failed = mock.Mock(status_code=400)

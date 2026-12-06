@@ -11,8 +11,10 @@ python -m unittest discover -s tests -t .
 ```
 
 The example to follow is [`tests/test_timeouts.py`](../../tests/test_timeouts.py): build a
-`WhatsAppAPI` without a database (silencing its warning), patch `core.requests`, call the public
-method, assert on the call.
+`WhatsAppAPI` without a database, patch `core.requests`, call the public method, assert on the call.
+[`tests/support.py`](../../tests/support.py) builds what several tests need the same way: `client()`,
+a `WhatsAppAPI` without a database whose warning is silenced, and `database()`, a `WhatsAppDB` that
+never reaches Firestore.
 
 CI runs them on every pull request and push to `main`, on Python 3.8 and 3.14 (the job `unit-tests`
 in [`ci.yml`](../../.github/workflows/ci.yml)). Run them before every pull request too.

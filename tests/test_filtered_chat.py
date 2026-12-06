@@ -3,7 +3,7 @@ from __future__ import annotations
 import unittest
 from unittest import mock
 
-from whatsapp_wrapper import whatsapp_db
+from tests.support import database
 
 CHAT = {
     'a': {'timestamp': '10', 'type': 'text'},
@@ -15,7 +15,7 @@ CHAT = {
 
 
 def filtered(filters) -> list[str]:
-    db = whatsapp_db.WhatsAppDB.__new__(whatsapp_db.WhatsAppDB)
+    db = database()
     with mock.patch.object(db, 'get_chat', return_value=CHAT):
         return list(db.get_filtered_chat('39123', filters))
 

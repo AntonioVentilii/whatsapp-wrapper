@@ -3,11 +3,7 @@ from unittest import mock
 
 from whatsapp_wrapper import chat, whatsapp_db
 from whatsapp_wrapper.exceptions import WhatsAppAPIWarning
-
-
-def database() -> whatsapp_db.WhatsAppDB:
-    # Firestore is never reached: the instance is built without __init__ and its reads are mocked.
-    return whatsapp_db.WhatsAppDB.__new__(whatsapp_db.WhatsAppDB)
+from tests.support import database
 
 
 class BannedUserTest(unittest.TestCase):
