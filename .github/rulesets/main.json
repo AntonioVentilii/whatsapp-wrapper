@@ -41,7 +41,9 @@
 				"do_not_enforce_on_create": false,
 				"required_status_checks": [
 					{ "context": "quality-gate", "integration_id": 15368 },
-					{ "context": "Conventional PR title", "integration_id": 15368 }
+					{ "context": "Conventional PR title", "integration_id": 15368 },
+					{ "context": "unit-tests (3.8)", "integration_id": 15368 },
+					{ "context": "unit-tests (3.14)", "integration_id": 15368 }
 				]
 			}
 		}

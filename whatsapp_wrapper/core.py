@@ -129,12 +129,12 @@ class WhatsAppAPI:
             raise ValueError(f"Invalid method: {method}")
         elif method == 'GET':
             if data:
-                raise ValueError(f"Data is not allowed for GET requests")  # noqa: F541
+                raise ValueError("Data is not allowed for GET requests")
         elif method == 'POST':
             if params:
-                raise ValueError(f"Params is not allowed for POST requests")  # noqa: F541
+                raise ValueError("Params is not allowed for POST requests")
             if not data:
-                raise ValueError(f"Data is required for POST requests")  # noqa: F541
+                raise ValueError("Data is required for POST requests")
 
         base_url = base_url or self.base_url
         url = f"{base_url}/{uri}"
