@@ -24,10 +24,10 @@ standard); add a line here when you add something others could use.
 | `WhatsAppAPI` | [`core.py:48`](../../whatsapp_wrapper/core.py) | The client: `mobile_id`, token, Graph version, optional database and error handler |
 | `.request`, `.get_request`, `.post_request` | [`core.py:117`](../../whatsapp_wrapper/core.py) | Any Graph call, with token, timeout and error handler |
 | `.base_url`, `.mobile_url`, `.headers` | [`core.py:106`](../../whatsapp_wrapper/core.py) | The Graph URL with version, the phone number's URL, the bearer header |
-| `.get_media`, `.get_media_details`, `.get_media_data`, `.get_media_file` | [`core.py:151`](../../whatsapp_wrapper/core.py) | Media by id: metadata, bytes, a file in the cache |
-| `.mark_as_read` | [`core.py:185`](../../whatsapp_wrapper/core.py) | Blue ticks on a received message |
-| `.send_text`, `.send_reaction`, `.send_audio`, `.send_document`, `.send_image`, `.send_sticker`, `.send_video` | [`core.py:193`](../../whatsapp_wrapper/core.py) | One per message type; each returns Graph's answer with the payload under `data` |
-| `.save_message_to_db` | [`core.py:168`](../../whatsapp_wrapper/core.py) | Stores a message, or warns without a database |
+| `.get_media`, `.get_media_details`, `.get_media_data`, `.get_media_file` | [`core.py:143`](../../whatsapp_wrapper/core.py) | Media by id: metadata, bytes, a file in the cache |
+| `.mark_as_read` | [`core.py:177`](../../whatsapp_wrapper/core.py) | Blue ticks on a received message |
+| `.send_text`, `.send_reaction`, `.send_audio`, `.send_document`, `.send_image`, `.send_sticker`, `.send_video` | [`core.py:185`](../../whatsapp_wrapper/core.py) | One per message type; each returns Graph's answer with the payload under `data` |
+| `.save_message_to_db` | [`core.py:160`](../../whatsapp_wrapper/core.py) | Stores a message, or warns without a database |
 | `.ban_users`, `.banned_users`, `.get_db_banned_users` | [`core.py:82`](../../whatsapp_wrapper/core.py) | Banned users, in memory or in the database |
 
 ## Payloads: `message_object.py`
