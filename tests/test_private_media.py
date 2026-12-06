@@ -9,7 +9,7 @@ from unittest import mock
 from whatsapp_wrapper import media_utilities
 
 
-@unittest.skipUnless(hasattr(os, 'getuid'), "POSIX modes")
+@unittest.skipUnless(hasattr(os, 'getuid'), 'POSIX modes')
 class PrivateMediaFileTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
@@ -26,12 +26,12 @@ class PrivateMediaFileTest(unittest.TestCase):
 
     def test_never_writes_into_a_file_that_already_exists(self):
         taken, free = uuid.UUID(int=1), uuid.UUID(int=2)
-        existing = os.path.join(self.dir, f"{taken}.ogg")
+        existing = os.path.join(self.dir, f'{taken}.ogg')
         with open(existing, 'wb') as f:
             f.write(b'someone else')
         with mock.patch('uuid.uuid4', side_effect=[taken, free]):
             path = media_utilities.save_media_to_temp_cache('audio/ogg', b'voice')
-        self.assertEqual(path, os.path.join(self.dir, f"{free}.ogg"))
+        self.assertEqual(path, os.path.join(self.dir, f'{free}.ogg'))
         with open(existing, 'rb') as f:
             self.assertEqual(f.read(), b'someone else')
 

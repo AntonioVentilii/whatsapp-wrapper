@@ -48,6 +48,13 @@ class MessageObject:
             'recipient_type': self.recipient_type,
         }
 
+    @staticmethod
+    def _typed(data: dict, message_type: str, block: dict) -> dict:
+        # Graph reads a message's content from the block named after its type.
+        data['type'] = message_type
+        data[message_type] = block
+        return data
+
     @property
     def base_data(self):
         """
@@ -74,13 +81,7 @@ class MessageObject:
         Returns:
             dict: The payload for a text message.
         """
-        data = self.base_data
-        data['type'] = 'text'
-        data['text'] = {
-            'preview_url': preview_url,
-            'body': text
-        }
-        return data
+        return self._typed(self.base_data, 'text', {'preview_url': preview_url, 'body': text})
 
     def reaction(self, emoji: str) -> dict:
         """
@@ -97,13 +98,7 @@ class MessageObject:
         """
         if not self.reply_to_message_id:
             raise ValueError('reply_to_message_id is required for reaction message type.')
-        data = self._recipient
-        data['type'] = 'reaction'
-        data['reaction'] = {
-            'message_id': self.reply_to_message_id,
-            'emoji': emoji
-        }
-        return data
+        return self._typed(self._recipient, 'reaction', {'message_id': self.reply_to_message_id, 'emoji': emoji})
 
     def _media(self, media_type: str, media_id_or_url: str, caption: str = None, filename: str = None) -> dict:
         """
@@ -118,17 +113,13 @@ class MessageObject:
         Returns:
             dict: The payload for a media message.
         """
-        data = self.base_data
         handle_type = 'link' if media_id_or_url.startswith(('https://', 'http://')) else 'id'
-        data['type'] = media_type
-        data[media_type] = {
-            handle_type: media_id_or_url
-        }
+        block = {handle_type: media_id_or_url}
         if caption:
-            data[media_type]['caption'] = caption
+            block['caption'] = caption
         if filename:
-            data[media_type]['filename'] = filename
-        return data
+            block['filename'] = filename
+        return self._typed(self.base_data, media_type, block)
 
     def audio(self, audio_id_or_url: str) -> dict:
         """
@@ -207,15 +198,8 @@ class MessageObject:
         Returns:
             dict: The payload for a location message.
         """
-        data = self.base_data
-        data['type'] = 'location'
-        data['location'] = {
-            'latitude': latitude,
-            'longitude': longitude,
-            'name': name,
-            'address': address
-        }
-        return data
+        block = {'latitude': latitude, 'longitude': longitude, 'name': name, 'address': address}
+        return self._typed(self.base_data, 'location', block)
 
     def contacts(self, contacts: list[dict]) -> dict:
         # TODO: match the contacts format with schema

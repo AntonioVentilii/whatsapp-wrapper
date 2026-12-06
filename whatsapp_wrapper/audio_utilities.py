@@ -13,7 +13,7 @@ def get_ffmpeg_path() -> str:
     # Prefer an ffmpeg on PATH, then one installed with `ffdl install`.
     path = shutil.which('ffmpeg') or ffdl.ffmpeg_path
     if not path:
-        raise RuntimeError("ffmpeg not found. Install it on the system or run `ffdl install`.")
+        raise RuntimeError('ffmpeg not found. Install it on the system or run `ffdl install`.')
     return path
 
 
@@ -21,7 +21,7 @@ def convert_audio(input_file_path: str, output_file_path: str):
     # ffmpeg detects the input format from the content, so any audio WhatsApp sends (ogg/opus, aac, amr, mp4,
     # mpeg) is supported, and the output format is taken from the output file extension.
     if os.path.splitext(input_file_path)[1].lower() == os.path.splitext(output_file_path)[1].lower():
-        raise ValueError("Input and output formats are the same")
+        raise ValueError('Input and output formats are the same')
 
     # ffmpeg writes into a new file next to the output, which replaces the output only once the run succeeded: a
     # failed or stopped run leaves neither a partial file nor a damaged earlier output, and its own error goes up.

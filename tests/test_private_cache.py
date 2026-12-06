@@ -13,7 +13,7 @@ def mode(path: str) -> int:
     return stat.S_IMODE(os.lstat(path).st_mode)
 
 
-@unittest.skipUnless(hasattr(os, 'getuid'), "POSIX owners and modes")
+@unittest.skipUnless(hasattr(os, 'getuid'), 'POSIX owners and modes')
 class PrivateCacheDirTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
@@ -49,7 +49,7 @@ class PrivateCacheDirTest(unittest.TestCase):
         self.assertEqual(mode(used) & 0o077, 0)
 
 
-@unittest.skipUnless(hasattr(os, 'getuid'), "POSIX owners and modes")
+@unittest.skipUnless(hasattr(os, 'getuid'), 'POSIX owners and modes')
 class CredentialsFileTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()

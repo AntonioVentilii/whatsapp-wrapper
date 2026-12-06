@@ -8,14 +8,18 @@ target-version = "py38"
 # FBT001/FBT002: no boolean flag parameters. The ones in the public API carry a `noqa` and stay, since apps call
 # them; a new function takes none.
 # PLR1702 (nesting depth) is a preview rule, enabled alone.
+# Q: quotes, as set in [lint.flake8-quotes] below.
 select = ["E", "W", "F", "C90", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR1702", "ERA", "FBT001", "FBT002",
-          "RUF100"]
+          "RUF100", "Q"]
 preview = true
 explicit-preview-rules = true
 
 [lint.per-file-ignores]
 # The package's public names are imported here to be re-exported.
 "whatsapp_wrapper/__init__.py" = ["F401"]
+
+[lint.flake8-quotes]
+inline-quotes = "single"
 
 [lint.mccabe]
 max-complexity = 10
