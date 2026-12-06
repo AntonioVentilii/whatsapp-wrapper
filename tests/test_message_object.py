@@ -29,6 +29,17 @@ class ReactionPayloadTest(unittest.TestCase):
         self.assertEqual(payload['reaction'], {'message_id': 'wamid.1', 'emoji': '👍'})
         self.assertNotIn('context', payload)
 
+    def test_a_reaction_payload_is_the_recipient_and_the_reaction(self):
+        payload = MessageObject('39123', reply_to_message_id='wamid.1').reaction('👍')
+        self.assertEqual(list(payload.items()), [
+            ('to', '39123'), ('messaging_product', 'whatsapp'), ('recipient_type', 'individual'),
+            ('type', 'reaction'), ('reaction', {'message_id': 'wamid.1', 'emoji': '👍'}),
+        ])
+
+    def test_a_reply_carries_the_context_of_the_message_it_answers(self):
+        payload = MessageObject('39123', reply_to_message_id='wamid.1').text('ok')
+        self.assertEqual(payload['context'], {'message_id': 'wamid.1'})
+
     def test_a_reaction_without_a_message_to_react_to_is_refused(self):
         for missing in (None, ''):
             with self.subTest(reply_to_message_id=missing), self.assertRaises(ValueError):

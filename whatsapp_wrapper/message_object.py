@@ -40,6 +40,15 @@ class MessageObject:
         self.recipient_type = 'individual'
 
     @property
+    def _recipient(self) -> dict:
+        # Who the message goes to, without the reply context: a reaction names its message in its own block.
+        return {
+            'to': str(self.to),
+            'messaging_product': self.messaging_product,
+            'recipient_type': self.recipient_type,
+        }
+
+    @property
     def base_data(self):
         """
         Constructs the base data structure common to all messages.
@@ -47,11 +56,7 @@ class MessageObject:
         Returns:
             dict: The base data structure for a message.
         """
-        data = {
-            'to': str(self.to),
-            'messaging_product': self.messaging_product,
-            'recipient_type': self.recipient_type,
-        }
+        data = self._recipient
         if self.reply_to_message_id:
             data['context'] = {
                 'message_id': self.reply_to_message_id
@@ -92,8 +97,7 @@ class MessageObject:
         """
         if not self.reply_to_message_id:
             raise ValueError('reply_to_message_id is required for reaction message type.')
-        data = self.base_data
-        data.pop('context')
+        data = self._recipient
         data['type'] = 'reaction'
         data['reaction'] = {
             'message_id': self.reply_to_message_id,
