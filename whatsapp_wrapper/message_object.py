@@ -88,9 +88,9 @@ class MessageObject:
             dict: The payload for a reaction message.
 
         Raises:
-            ValueError: If `reply_to_message_id` is None, as it's required for reaction messages.
+            ValueError: If `reply_to_message_id` is None or empty, as it's required for reaction messages.
         """
-        if self.reply_to_message_id is None:
+        if not self.reply_to_message_id:
             raise ValueError('reply_to_message_id is required for reaction message type.')
         data = self.base_data
         data.pop('context')
