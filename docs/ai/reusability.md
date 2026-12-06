@@ -51,17 +51,25 @@ standard); add a line here when you add something others could use.
 | `convert_audio(input, output)` | [`audio_utilities.py:20`](../../whatsapp_wrapper/audio_utilities.py) | Any audio to the format of the output's extension |
 | `convert_audio_to_mp3`, `convert_ogg_to_mp3` | [`audio_utilities.py:43`](../../whatsapp_wrapper/audio_utilities.py) | To mp3 next to the input; the second is an old name kept for callers |
 
+## Chats: `chat.py`
+
+Pure functions on a chat's messages (a dict of message id to message), no Firestore. `whatsapp_db.py`
+imports them, and they are still importable from there for apps that did before.
+
+| Name | Line | What |
+| ---- | ---- | ---- |
+| `clean_chat_data`, `find_message_chain` | [`chat.py:6`](../../whatsapp_wrapper/chat.py) | A chat's text messages; the reply chain that ends at a message |
+| `COMPARISONS`, `message_matches` | [`chat.py:52`](../../whatsapp_wrapper/chat.py) | The operators a chat filter takes; whether a message matches one filter (numbers compared as floats) |
+
 ## Database: `whatsapp_db.py`
 
 | Name | Line | What |
 | ---- | ---- | ---- |
-| `DatabaseConfig` | [`whatsapp_db.py:14`](../../whatsapp_wrapper/whatsapp_db.py) | Credentials (path or base64 JSON), database name, backup folder |
-| `CHAT_COLLECTION`, `BANNED_USERS_COLLECTION`, `COLLECTIONS` | [`whatsapp_db.py:21`](../../whatsapp_wrapper/whatsapp_db.py) | Firestore collection names |
-| `encoded_credentials_to_json`, `json_to_encoded_credentials` | [`whatsapp_db.py:29`](../../whatsapp_wrapper/whatsapp_db.py) | Base64 credentials to a file and back |
-| `clean_chat_data`, `find_message_chain` | [`whatsapp_db.py:47`](../../whatsapp_wrapper/whatsapp_db.py) | A chat's text messages; the reply chain that ends at a message |
-| `COMPARISONS`, `message_matches` | [`whatsapp_db.py:93`](../../whatsapp_wrapper/whatsapp_db.py) | The operators a chat filter takes; whether a message matches one filter (numbers compared as floats) |
-| `configure_database` | [`whatsapp_db.py:114`](../../whatsapp_wrapper/whatsapp_db.py) | `DatabaseConfig` to a `WhatsAppDB` |
-| `WhatsAppDB` | [`whatsapp_db.py:140`](../../whatsapp_wrapper/whatsapp_db.py) | Chats and banned users on `firestore_wrapper.FirestoreDB`; `get_conversation` reads a history or a chain |
+| `DatabaseConfig` | [`whatsapp_db.py:17`](../../whatsapp_wrapper/whatsapp_db.py) | Credentials (path or base64 JSON), database name, backup folder |
+| `CHAT_COLLECTION`, `BANNED_USERS_COLLECTION`, `COLLECTIONS` | [`whatsapp_db.py:24`](../../whatsapp_wrapper/whatsapp_db.py) | Firestore collection names |
+| `encoded_credentials_to_json`, `json_to_encoded_credentials` | [`whatsapp_db.py:32`](../../whatsapp_wrapper/whatsapp_db.py) | Base64 credentials to a file and back |
+| `configure_database` | [`whatsapp_db.py:50`](../../whatsapp_wrapper/whatsapp_db.py) | `DatabaseConfig` to a `WhatsAppDB` |
+| `WhatsAppDB` | [`whatsapp_db.py:76`](../../whatsapp_wrapper/whatsapp_db.py) | Chats and banned users on `firestore_wrapper.FirestoreDB`; `get_conversation` reads a history or a chain |
 
 ## Types
 
