@@ -34,6 +34,16 @@ class MessageChainTest(unittest.TestCase):
         messages = {'a': {'type': 'audio', 'timestamp': 1}, 'b': text('two', 2, {'id': 'a'})}
         self.assertEqual([m['body'] for m in find_message_chain(messages, 'b')], ['two'])
 
+    def test_a_reply_loop_stops_where_it_comes_back(self):
+        messages = {'a': text('one', 1, {'id': 'b'}), 'b': text('two', 2, {'id': 'a'})}
+        self.assertEqual([m['body'] for m in find_message_chain(messages, 'b')], ['one', 'two'])
+
+    def test_a_long_chain_is_followed_to_its_start(self):
+        messages = {'0': text('0', 0)}
+        messages.update({str(i): text(str(i), i, {'id': str(i - 1)}) for i in range(1, 5000)})
+        chain = find_message_chain(messages, '4999')
+        self.assertEqual((len(chain), chain[0]['body'], chain[-1]['body']), (5000, '0', '4999'))
+
 
 if __name__ == '__main__':
     unittest.main()

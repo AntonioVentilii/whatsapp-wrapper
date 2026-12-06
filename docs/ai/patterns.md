@@ -77,7 +77,7 @@ Found in the code today. Do not copy them; each one is removed in its own pull r
 deletes its line here.
 
 6. **`print()` instead of a warning or a log** ([`media_utilities.py:36`](../../whatsapp_wrapper/media_utilities.py),
-   48, [`whatsapp_db.py:137`](../../whatsapp_wrapper/whatsapp_db.py)).
+   48, [`whatsapp_db.py:132`](../../whatsapp_wrapper/whatsapp_db.py)).
 11. **Three stub builders that only raise `NotImplementedError`**, one with a TODO
     ([`message_object.py:221`](../../whatsapp_wrapper/message_object.py)).
 13. **The banned list is read from the database on every access** of `banned_users`
