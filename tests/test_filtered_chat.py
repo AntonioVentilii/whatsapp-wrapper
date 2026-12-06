@@ -10,6 +10,7 @@ CHAT = {
     'b': {'timestamp': 20.0, 'type': 'audio'},
     'c': {'timestamp': 'yesterday', 'type': 'text'},
     'd': {'type': 'text'},
+    'e': {'timestamp': None, 'type': 'reaction'},
 }
 
 
@@ -39,6 +40,9 @@ class FilteredChatTest(unittest.TestCase):
 
     def test_a_message_matching_any_filter_is_kept(self):
         self.assertEqual(filtered([('type', '==', 'audio'), ('timestamp', '==', 10.0)]), ['a', 'b'])
+
+    def test_a_value_that_cannot_be_a_number_at_all_is_skipped(self):
+        self.assertEqual(filtered([('timestamp', '>=', 0.0)]), ['a', 'b'])
 
     def test_an_unknown_operator_keeps_nothing(self):
         self.assertEqual(filtered([('type', '~', 'text')]), [])

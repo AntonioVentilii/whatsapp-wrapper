@@ -96,8 +96,8 @@ COMPARISONS = {
 
 
 def message_matches(message: dict, field: str, comparison: str, value: str | float) -> bool:
-    # A float on either side makes the other a float too. A missing field, or text that is not a number, does not
-    # match; a value float() cannot take at all, such as None, raises TypeError, as it always has.
+    # A float on either side makes the other a float too. A missing field, or a value that is not a number when it
+    # has to be one (text that is not a number, or None), does not match.
     if field not in message:
         return False
     message_value = message[field]
@@ -106,7 +106,7 @@ def message_matches(message: dict, field: str, comparison: str, value: str | flo
             message_value = float(message_value)
         if isinstance(message_value, float) and not isinstance(value, float):
             value = float(value)
-    except ValueError:
+    except (ValueError, TypeError):
         return False
     return comparison in COMPARISONS and COMPARISONS[comparison](message_value, value)
 
