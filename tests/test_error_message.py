@@ -2,11 +2,12 @@ import unittest
 from unittest import mock
 
 from whatsapp_wrapper import core
+from tests.support import client
 
 
 class DefaultErrorMessageTest(unittest.TestCase):
     def test_a_failed_call_names_its_status_without_the_payload(self):
-        api = core.WhatsAppAPI('mobile-id', 'token')
+        api = client()
         payload = {'to': '+15550001111', 'text': {'body': 'a private message'}}
         answer = mock.Mock(status_code=400)
         with mock.patch.object(core.requests, 'request', return_value=answer):

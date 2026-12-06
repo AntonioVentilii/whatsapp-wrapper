@@ -1,7 +1,7 @@
 import unittest
 from unittest import mock
 
-from whatsapp_wrapper import whatsapp_db
+from tests.support import database
 
 
 class ConversationHistoryTest(unittest.TestCase):
@@ -11,7 +11,7 @@ class ConversationHistoryTest(unittest.TestCase):
             'c': {'type': 'audio', 'audio': {'id': 'm1'}, 'timestamp': '15'},
             'a': {'type': 'text', 'text': {'body': 'one'}, 'to': '39123', 'timestamp': 10},
         }
-        db = whatsapp_db.WhatsAppDB.__new__(whatsapp_db.WhatsAppDB)
+        db = database()
         with mock.patch.object(db, 'get_chat', return_value=chat):
             history = db.get_conversation_history('39123')
         self.assertEqual(history, [
