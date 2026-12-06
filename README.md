@@ -24,10 +24,10 @@ covers a wide range of functionalities to enhance communication solutions.
 
 ## Installation
 
-To install WhatsAppAPI, use pip:
+To install the package from [PyPI](https://pypi.org/project/whatsapp-wrapper/), use pip:
 
 ```bash
-pip install whatsappapi
+pip install whatsapp-wrapper
 ```
 
 ## Quick Start

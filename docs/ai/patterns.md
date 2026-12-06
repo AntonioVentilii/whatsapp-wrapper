@@ -107,5 +107,3 @@ deletes its line here.
     `each_line`, `raise_error`, `chain_mode`, ...). They are public API and stay; do not add new ones
     (rule 9 of the standard).
 17. **f-strings with nothing to fill** ([`core.py:125`](../../whatsapp_wrapper/core.py), 128, 130).
-18. **The README's install line names another package** (`pip install whatsappapi`,
-    [`README.md:30`](../../README.md)).
