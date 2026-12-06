@@ -38,6 +38,9 @@ Four workflows:
 - [`publish-to-pypi.yml`](../../.github/workflows/publish-to-pypi.yml): on a `v*` tag it builds the
   package with Python 3.11 and uploads it to PyPI.
 
+`quality-gate` and "Conventional PR title" are the required checks of `main`
+([`main.json`](../../.github/rulesets/main.json)): a pull request merges only when both pass.
+
 ## The quality gate
 
 Set at today's code; it only gets stricter.
