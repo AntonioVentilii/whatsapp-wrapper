@@ -9,10 +9,11 @@ standard); add a line here when you add something others could use.
 | ---- | ---- | ---- |
 | `BASE_URL` | [`configs.py:6`](../../whatsapp_wrapper/configs.py) | `https://graph.facebook.com` |
 | `LAST_API_VERSION` | [`configs.py:8`](../../whatsapp_wrapper/configs.py) | The Graph API version used unless the caller passes one |
-| `REQUEST_TIMEOUT_SECONDS` | [`configs.py:12`](../../whatsapp_wrapper/configs.py) | Timeout of every Graph call and media download |
-| `AUDIO_CONVERSION_TIMEOUT_SECONDS` | [`configs.py:17`](../../whatsapp_wrapper/configs.py) | Time limit of one ffmpeg conversion |
-| `CACHE_DIR` | [`configs.py:38`](../../whatsapp_wrapper/configs.py) | Where downloaded media and decoded credentials are written |
-| `open_private_for_writing(path)` | [`configs.py:41`](../../whatsapp_wrapper/configs.py) | Opens a file for writing that only this user can read (0600, never through a link) |
+| `MESSAGING_PRODUCT` | [`configs.py:11`](../../whatsapp_wrapper/configs.py) | The product every message call names |
+| `REQUEST_TIMEOUT_SECONDS` | [`configs.py:15`](../../whatsapp_wrapper/configs.py) | Timeout of every Graph call and media download |
+| `AUDIO_CONVERSION_TIMEOUT_SECONDS` | [`configs.py:20`](../../whatsapp_wrapper/configs.py) | Time limit of one ffmpeg conversion |
+| `CACHE_DIR` | [`configs.py:41`](../../whatsapp_wrapper/configs.py) | Where downloaded media and decoded credentials are written |
+| `open_private_for_writing(path)` | [`configs.py:44`](../../whatsapp_wrapper/configs.py) | Opens a file for writing that only this user can read (0600, never through a link) |
 
 ## Sending: `core.py`
 
@@ -34,9 +35,9 @@ standard); add a line here when you add something others could use.
 
 | Name | Line | What |
 | ---- | ---- | ---- |
-| `MessageObject(to, reply_to_message_id)` | [`message_object.py:4`](../../whatsapp_wrapper/message_object.py) | The payload builder |
-| `.base_data` | [`message_object.py:59`](../../whatsapp_wrapper/message_object.py) | Fields every payload shares, with the reply context |
-| `.text`, `.reaction`, `.audio`, `.document`, `.image`, `.sticker`, `.video`, `.location` | [`message_object.py:73`](../../whatsapp_wrapper/message_object.py) | One builder per message type |
+| `MessageObject(to, reply_to_message_id)` | [`message_object.py:6`](../../whatsapp_wrapper/message_object.py) | The payload builder |
+| `.base_data` | [`message_object.py:61`](../../whatsapp_wrapper/message_object.py) | Fields every payload shares, with the reply context |
+| `.text`, `.reaction`, `.audio`, `.document`, `.image`, `.sticker`, `.video`, `.location` | [`message_object.py:75`](../../whatsapp_wrapper/message_object.py) | One builder per message type |
 
 ## Media and audio
 

@@ -7,7 +7,7 @@ import warnings
 import requests
 from requests import Response
 
-from .configs import BASE_URL, LAST_API_VERSION, REQUEST_TIMEOUT_SECONDS
+from .configs import BASE_URL, LAST_API_VERSION, MESSAGING_PRODUCT, REQUEST_TIMEOUT_SECONDS
 from .exceptions import WhatsAppAPIError, WhatsAppAPIWarning
 from .media_utilities import check_media_type_supported, save_media_to_temp_cache
 from .message_object import MessageObject
@@ -163,7 +163,7 @@ class WhatsAppAPI:
 
     def mark_as_read(self, message_id: str) -> dict:
         data = {
-            'messaging_product': 'whatsapp',
+            'messaging_product': MESSAGING_PRODUCT,
             'status': 'read',
             'message_id': message_id,
         }

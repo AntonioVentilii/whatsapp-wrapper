@@ -7,6 +7,9 @@ BASE_URL = 'https://graph.facebook.com'
 
 LAST_API_VERSION = 'v19.0'
 
+# Every message call to the Cloud API names its product.
+MESSAGING_PRODUCT = 'whatsapp'
+
 # How long a call to the Graph API or a media download may wait for the server (to connect, or between two pieces
 # of the answer). requests waits forever by default, so one stalled call would hold its thread for good.
 REQUEST_TIMEOUT_SECONDS = 30
