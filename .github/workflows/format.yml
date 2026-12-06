@@ -1,0 +1,98 @@
+name: Format
+
+# On a pull request from a branch of this repository, ruff format lays out the code and commits the result to the
+# branch, so nobody formats by hand. A pull request from a fork gets no bot token: there the job fails when the code
+# is not laid out, and the author runs `ruff format .`.
+on:
+  pull_request:
+
+permissions: {}
+
+# A newer push to the branch replaces a run still going.
+concurrency:
+  group: format-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # Runs the pull request's own tools (requirements-dev.txt), so it never holds the bot's token: it only hands the
+  # formatter's changes to the next job as a patch.
+  format:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      # The pull request's branch, not the merge commit GitHub tests, so the patch applies on top of it.
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.ref }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install ruff
+        run: pip install -r requirements-dev.txt
+
+      - name: Lay out the code
+        run: ruff format .
+
+      - name: Keep what the formatter changed
+        id: diff
+        run: |
+          git diff > layout.patch
+          if [ -s layout.patch ]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fail when a fork's code is not laid out
+        if: github.event.pull_request.head.repo.full_name != github.repository
+        run: git diff --exit-code
+
+      - if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-patch
+          path: layout.patch
+
+  # Holds the bot's token and runs nothing from the pull request: a fresh checkout, the patch, a commit and a push.
+  commit:
+    needs: format
+    if: needs.format.outputs.changed == 'true' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: layout-patch
+          path: ${{ runner.temp }}
+
+      # The bot's token, not the job's: a push made with the job's token would not start CI on the new commit.
+      - name: Generate bot token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+
+      - name: Commit the layout to the branch
+        env:
+          TOKEN: ${{ steps.app-token.outputs.token }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git apply "$RUNNER_TEMP/layout.patch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --all --message 'style: lay out the code with ruff format'
+          git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${BRANCH}"

@@ -25,6 +25,7 @@ Read freely; change only when the task asks for it.
 | `.github/workflows/publish-to-pypi.yml` | It publishes to PyPI with the `PYPI_API_TOKEN` secret. |
 | `.github/workflows/release-please.yml`, `release-please-config.json`, `.github/workflows/pr-title.yml` | They make releases: the release-please app's token tags `v*`, and the config's `changelog-sections` are the allowed title types. |
 | `.github/workflows/ci.yml`, `.github/scripts/check-file-length.sh`, `ruff.toml`, `.jscpd.json`, `requirements-dev.txt` | The quality gate: its limits only get stricter ([`pr-and-ci.md`](./pr-and-ci.md)). |
+| `.github/workflows/format.yml` | It pushes to pull request branches with the release bot's token. |
 | [`.github/rulesets/`](../../.github/rulesets/) | The rules of `main` and of the `v*` tags. GitHub does not read these files: a change is applied with the API (`gh api -X PUT repos/AntonioVentilii/whatsapp-wrapper/rulesets/<id> --input <file>`), only with Antonio's yes, so the file and the live rules stay the same. |
 | `LICENSE` | MIT; never change it. |
 

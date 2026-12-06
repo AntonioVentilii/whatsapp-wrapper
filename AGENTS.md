@@ -66,6 +66,7 @@ Audio conversion needs ffmpeg, on `PATH` or installed with `ffdl install` (from 
 | [`whatsapp_wrapper/exceptions.py`](./whatsapp_wrapper/exceptions.py) | `WhatsAppAPIWarning`, `WhatsAppAPIError` |
 | [`tests/`](./tests/) | Unit tests, `unittest`, network mocked |
 | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) | The quality gate on every pull request |
+| [`.github/workflows/format.yml`](./.github/workflows/format.yml) | `ruff format` on every pull request, committed to its branch |
 | [`.github/scripts/check-file-length.sh`](./.github/scripts/check-file-length.sh) | The file-length check and its per-file caps |
 | [`.github/workflows/publish-to-pypi.yml`](./.github/workflows/publish-to-pypi.yml) | Build and upload to PyPI on a `v*` tag |
 | [`.github/workflows/release-please.yml`](./.github/workflows/release-please.yml), [`release-please-config.json`](./release-please-config.json) | The release pull request, the tag and the changelog |
