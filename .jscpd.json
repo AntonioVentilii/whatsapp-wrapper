@@ -2,6 +2,6 @@
   "format": ["python"],
   "gitignore": true,
   "ignore": ["**/.venv/**", "**/__pycache__/**", "**/build/**", "**/dist/**"],
-  "threshold": 1.62,
+  "threshold": 0,
   "reporters": ["console"]
 }

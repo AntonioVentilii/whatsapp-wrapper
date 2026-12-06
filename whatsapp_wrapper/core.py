@@ -30,6 +30,15 @@ def to_italic(text: str) -> str:
     return wrap_text(text, '_')
 
 
+def format_text(text: str, *, bold: bool, italic: bool) -> str:
+    # The send_* methods' bold and italic: bold first, so both give _*text*_.
+    if bold:
+        text = to_bold(text)
+    if italic:
+        text = to_italic(text)
+    return text
+
+
 def _default_error_handler(_, response: Response, data: dict):
     # The payload holds the recipient's number and the message text, and apps log exception messages: it stays
     # out. A handler of the caller's own gets it, with the response.
@@ -201,10 +210,7 @@ class WhatsAppAPI:
 
     def send_text(self, to: str, message: str, preview_url: bool = False, reply_to_message_id: str = None,  # noqa: FBT001, FBT002, PLR0913
                   save_to_db: bool = True, bold: bool = False, italic: bool = False) -> dict:  # noqa: FBT001, FBT002
-        if bold:
-            message = to_bold(message)
-        if italic:
-            message = to_italic(message)
+        message = format_text(message, bold=bold, italic=italic)
         message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
         payload = message_obj.text(message, preview_url=preview_url)
         ret = self._send_message(payload, save_to_db=save_to_db)
@@ -226,10 +232,7 @@ class WhatsAppAPI:
     def send_document(self, to: str, document_id_or_url: str, caption: str = None, filename: str = None,  # noqa: PLR0913
                       reply_to_message_id: str = None, save_to_db: bool = True, bold: bool = False,  # noqa: FBT001, FBT002
                       italic: bool = False) -> dict:  # noqa: FBT001, FBT002
-        if bold:
-            caption = to_bold(caption)
-        if italic:
-            caption = to_italic(caption)
+        caption = format_text(caption, bold=bold, italic=italic)
         message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
         payload = message_obj.document(document_id_or_url, caption=caption, filename=filename)
         ret = self._send_message(payload, save_to_db=save_to_db)
@@ -237,10 +240,7 @@ class WhatsAppAPI:
 
     def send_image(self, to: str, image_id_or_url: str, caption: str = None, reply_to_message_id: str = None,  # noqa: PLR0913
                    save_to_db: bool = True, bold: bool = False, italic: bool = False) -> dict:  # noqa: FBT001, FBT002
-        if bold:
-            caption = to_bold(caption)
-        if italic:
-            caption = to_italic(caption)
+        caption = format_text(caption, bold=bold, italic=italic)
         message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
         payload = message_obj.image(image_id_or_url, caption=caption)
         ret = self._send_message(payload, save_to_db=save_to_db)
@@ -255,10 +255,7 @@ class WhatsAppAPI:
 
     def send_video(self, to: str, video_id_or_url: str, caption: str = None, reply_to_message_id: str = None,  # noqa: PLR0913
                    save_to_db: bool = True, bold: bool = False, italic: bool = False) -> dict:  # noqa: FBT001, FBT002
-        if bold:
-            caption = to_bold(caption)
-        if italic:
-            caption = to_italic(caption)
+        caption = format_text(caption, bold=bold, italic=italic)
         message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
         payload = message_obj.video(video_id_or_url, caption=caption)
         ret = self._send_message(payload, save_to_db=save_to_db)
