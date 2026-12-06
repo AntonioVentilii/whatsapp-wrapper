@@ -136,8 +136,7 @@ class MessageObject:
         Returns:
             dict: The payload for an audio message.
         """
-        data = self._media('audio', audio_id_or_url)
-        return data
+        return self._media('audio', audio_id_or_url)
 
     def document(self, document_id_or_url: str, caption: str = None, filename: str = None) -> dict:
         """
@@ -151,8 +150,7 @@ class MessageObject:
         Returns:
             dict: The payload for a document message.
         """
-        data = self._media('document', document_id_or_url, caption, filename)
-        return data
+        return self._media('document', document_id_or_url, caption, filename)
 
     def image(self, image_id_or_url: str, caption: str = None) -> dict:
         """
@@ -165,8 +163,7 @@ class MessageObject:
         Returns:
             dict: The payload for an image message.
         """
-        data = self._media('image', image_id_or_url, caption)
-        return data
+        return self._media('image', image_id_or_url, caption)
 
     def sticker(self, sticker_id_or_url: str) -> dict:
         """
@@ -178,8 +175,7 @@ class MessageObject:
         Returns:
             dict: The payload for a sticker message.
         """
-        data = self._media('sticker', sticker_id_or_url)
-        return data
+        return self._media('sticker', sticker_id_or_url)
 
     def video(self, video_id_or_url: str, caption: str = None) -> dict:
         """
@@ -192,8 +188,7 @@ class MessageObject:
         Returns:
             dict: The payload for a video message.
         """
-        data = self._media('video', video_id_or_url, caption)
-        return data
+        return self._media('video', video_id_or_url, caption)
 
     def location(self, latitude: float, longitude: float, name: str, address: str) -> dict:
         """
