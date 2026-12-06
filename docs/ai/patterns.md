@@ -38,7 +38,7 @@ The database is optional. Without a `DatabaseConfig`, `WhatsAppAPI` warns once a
 every save warns, without the message, and does nothing ([`core.py:184`](../../whatsapp_wrapper/core.py)). With one,
 `_send_message` stores each sent message under its Graph id with a timestamp, unless the caller
 passes `save_to_db=False`. Collection names are constants at the top of `whatsapp_db.py`
-([`whatsapp_db.py:20`](../../whatsapp_wrapper/whatsapp_db.py)).
+([`whatsapp_db.py:21`](../../whatsapp_wrapper/whatsapp_db.py)).
 
 ## Errors and warnings
 
@@ -59,8 +59,9 @@ MIME type, refuses a type WhatsApp does not support, downloads, and saves to the
 name and the type's extension ([`media_utilities.py:54`](../../whatsapp_wrapper/media_utilities.py)).
 It returns the file path. ffmpeg runs as a list of arguments, never through a shell, with
 `check=True` and a time limit, `AUDIO_CONVERSION_TIMEOUT_SECONDS`
-([`audio_utilities.py:24`](../../whatsapp_wrapper/audio_utilities.py)); a run over it is stopped
-and raises `subprocess.TimeoutExpired`.
+([`audio_utilities.py:32`](../../whatsapp_wrapper/audio_utilities.py)); a run over it is stopped
+and raises `subprocess.TimeoutExpired`. A run that fails or is stopped deletes what it wrote before
+the error goes up.
 
 ## Style
 
@@ -76,13 +77,9 @@ Found in the code today. Do not copy them; each one is removed in its own pull r
 deletes its line here.
 
 6. **`print()` instead of a warning or a log** ([`media_utilities.py:36`](../../whatsapp_wrapper/media_utilities.py),
-   48, [`whatsapp_db.py:115`](../../whatsapp_wrapper/whatsapp_db.py)).
-8. **A failed ffmpeg run leaves its partial output file**
-   ([`audio_utilities.py:24`](../../whatsapp_wrapper/audio_utilities.py)).
+   48, [`whatsapp_db.py:137`](../../whatsapp_wrapper/whatsapp_db.py)).
 11. **Three stub builders that only raise `NotImplementedError`**, one with a TODO
     ([`message_object.py:221`](../../whatsapp_wrapper/message_object.py)).
-12. **`get_filtered_chat` is one deep loop** of type juggling and six operator branches
-    ([`whatsapp_db.py:212`](../../whatsapp_wrapper/whatsapp_db.py)).
 13. **The banned list is read from the database on every access** of `banned_users`
     ([`core.py:91`](../../whatsapp_wrapper/core.py)).
 14. **Importing `configs` creates the cache folder** ([`configs.py:39`](../../whatsapp_wrapper/configs.py)),
