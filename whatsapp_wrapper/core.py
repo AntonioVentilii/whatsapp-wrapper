@@ -160,6 +160,12 @@ class WhatsAppAPI:
         answer['data'] = data
         return answer
 
+    def _send_media(self, media_type: str, to: str, media_id_or_url: str, reply_to_message_id: str | None, *,
+                    save_to_db: bool, **block) -> dict:
+        # The media senders differ only in their type and their block's fields: one body builds and sends them all.
+        message = MessageObject(to, reply_to_message_id=reply_to_message_id)
+        return self._send_message(message.media(media_type, media_id_or_url, **block), save_to_db=save_to_db)
+
     def mark_as_read(self, message_id: str) -> dict:
         data = {
             'messaging_product': MESSAGING_PRODUCT,
@@ -182,34 +188,24 @@ class WhatsAppAPI:
 
     def send_audio(self, to: str, audio_id_or_url: str, reply_to_message_id: str = None,
                    save_to_db: bool = True) -> dict:  # noqa: FBT001, FBT002
-        message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
-        payload = message_obj.audio(audio_id_or_url)
-        return self._send_message(payload, save_to_db=save_to_db)
+        return self._send_media('audio', to, audio_id_or_url, reply_to_message_id, save_to_db=save_to_db)
 
     def send_document(self, to: str, document_id_or_url: str, caption: str = None, filename: str = None,  # noqa: PLR0913
                       reply_to_message_id: str = None, save_to_db: bool = True, bold: bool = False,  # noqa: FBT001, FBT002
                       italic: bool = False) -> dict:  # noqa: FBT001, FBT002
-        caption = _format_text(caption, bold=bold, italic=italic)
-        message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
-        payload = message_obj.document(document_id_or_url, caption=caption, filename=filename)
-        return self._send_message(payload, save_to_db=save_to_db)
+        return self._send_media('document', to, document_id_or_url, reply_to_message_id, save_to_db=save_to_db,
+                                caption=_format_text(caption, bold=bold, italic=italic), filename=filename)
 
     def send_image(self, to: str, image_id_or_url: str, caption: str = None, reply_to_message_id: str = None,  # noqa: PLR0913
                    save_to_db: bool = True, bold: bool = False, italic: bool = False) -> dict:  # noqa: FBT001, FBT002
-        caption = _format_text(caption, bold=bold, italic=italic)
-        message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
-        payload = message_obj.image(image_id_or_url, caption=caption)
-        return self._send_message(payload, save_to_db=save_to_db)
+        return self._send_media('image', to, image_id_or_url, reply_to_message_id, save_to_db=save_to_db,
+                                caption=_format_text(caption, bold=bold, italic=italic))
 
     def send_sticker(self, to: str, sticker_id_or_url: str, reply_to_message_id: str = None,
                      save_to_db: bool = True) -> dict:  # noqa: FBT001, FBT002
-        message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
-        payload = message_obj.sticker(sticker_id_or_url)
-        return self._send_message(payload, save_to_db=save_to_db)
+        return self._send_media('sticker', to, sticker_id_or_url, reply_to_message_id, save_to_db=save_to_db)
 
     def send_video(self, to: str, video_id_or_url: str, caption: str = None, reply_to_message_id: str = None,  # noqa: PLR0913
                    save_to_db: bool = True, bold: bool = False, italic: bool = False) -> dict:  # noqa: FBT001, FBT002
-        caption = _format_text(caption, bold=bold, italic=italic)
-        message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
-        payload = message_obj.video(video_id_or_url, caption=caption)
-        return self._send_message(payload, save_to_db=save_to_db)
+        return self._send_media('video', to, video_id_or_url, reply_to_message_id, save_to_db=save_to_db,
+                                caption=_format_text(caption, bold=bold, italic=italic))

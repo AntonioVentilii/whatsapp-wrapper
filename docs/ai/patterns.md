@@ -19,7 +19,7 @@ It still passes the bearer token and the timeout.
 ## A message
 
 A `send_*` method builds the payload with `MessageObject`, sends it and returns Graph's answer with
-the payload under `data` ([`core.py:171`](../../whatsapp_wrapper/core.py)):
+the payload under `data` ([`core.py:177`](../../whatsapp_wrapper/core.py)):
 
 ```python
 message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
@@ -27,12 +27,13 @@ payload = message_obj.text(message, preview_url=preview_url)
 return self._send_message(payload, save_to_db=save_to_db)
 ```
 
-`MessageObject.base_data` ([`message_object.py:61`](../../whatsapp_wrapper/message_object.py)) is
+`MessageObject.base_data` ([`message_object.py:62`](../../whatsapp_wrapper/message_object.py)) is
 the part every payload shares (`to`, `messaging_product`, `recipient_type`, the reply `context`);
 each builder hands it, its type and its block to `_typed`, which writes the block under the key named
 after the type. A reaction starts from `_recipient`, the same without the
-`context`, since its own block names the message it reacts to. Media builders share `_media`
-([`message_object.py:103`](../../whatsapp_wrapper/message_object.py)).
+`context`, since its own block names the message it reacts to. Media builders share `media`
+([`message_object.py:104`](../../whatsapp_wrapper/message_object.py)), and the media senders
+`_send_media`, which builds a media payload with it and sends it.
 
 ## Saving to the database
 
@@ -84,7 +85,7 @@ Found in the code today. Do not copy them; each one is removed in its own pull r
 deletes its line here.
 
 11. **Three stub builders that only raise `NotImplementedError`**, one with a TODO
-    ([`message_object.py:204`](../../whatsapp_wrapper/message_object.py)).
+    ([`message_object.py:205`](../../whatsapp_wrapper/message_object.py)).
 13. **The banned list is read from the database on every access** of `banned_users`
     ([`core.py:77`](../../whatsapp_wrapper/core.py)).
 16. **Boolean flag parameters** switch what a function does (`bold`, `italic`, `save_to_db`,

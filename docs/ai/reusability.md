@@ -26,8 +26,8 @@ standard); add a line here when you add something others could use.
 | `.request`, `.get_request`, `.post_request` | [`core.py:103`](../../whatsapp_wrapper/core.py) | Any Graph call, with token, timeout and error handler |
 | `.base_url`, `.mobile_url`, `.headers` | [`core.py:92`](../../whatsapp_wrapper/core.py) | The Graph URL with version, the phone number's URL, the bearer header |
 | `.get_media`, `.get_media_details`, `.get_media_data`, `.get_media_file` | [`core.py:129`](../../whatsapp_wrapper/core.py) | Media by id: metadata, bytes, a file in the cache |
-| `.mark_as_read` | [`core.py:163`](../../whatsapp_wrapper/core.py) | Blue ticks on a received message |
-| `.send_text`, `.send_reaction`, `.send_audio`, `.send_document`, `.send_image`, `.send_sticker`, `.send_video` | [`core.py:171`](../../whatsapp_wrapper/core.py) | One per message type; each returns Graph's answer with the payload under `data` |
+| `.mark_as_read` | [`core.py:169`](../../whatsapp_wrapper/core.py) | Blue ticks on a received message |
+| `.send_text`, `.send_reaction`, `.send_audio`, `.send_document`, `.send_image`, `.send_sticker`, `.send_video` | [`core.py:177`](../../whatsapp_wrapper/core.py) | One per message type; each returns Graph's answer with the payload under `data` |
 | `.save_message_to_db` | [`core.py:146`](../../whatsapp_wrapper/core.py) | Stores a message, or warns without a database |
 | `.ban_users`, `.banned_users`, `.get_db_banned_users` | [`core.py:73`](../../whatsapp_wrapper/core.py) | Banned users, in memory or in the database |
 
@@ -36,8 +36,9 @@ standard); add a line here when you add something others could use.
 | Name | Line | What |
 | ---- | ---- | ---- |
 | `MessageObject(to, reply_to_message_id)` | [`message_object.py:6`](../../whatsapp_wrapper/message_object.py) | The payload builder |
-| `.base_data` | [`message_object.py:61`](../../whatsapp_wrapper/message_object.py) | Fields every payload shares, with the reply context |
-| `.text`, `.reaction`, `.audio`, `.document`, `.image`, `.sticker`, `.video`, `.location` | [`message_object.py:73`](../../whatsapp_wrapper/message_object.py) | One builder per message type |
+| `.base_data` | [`message_object.py:62`](../../whatsapp_wrapper/message_object.py) | Fields every payload shares, with the reply context |
+| `.media(media_type, media_id_or_url, caption, filename)` | [`message_object.py:104`](../../whatsapp_wrapper/message_object.py) | Any media payload, by its type; `audio`, `document`, `image`, `sticker` and `video` call it |
+| `.text`, `.reaction`, `.audio`, `.document`, `.image`, `.sticker`, `.video`, `.location` | [`message_object.py:74`](../../whatsapp_wrapper/message_object.py) | One builder per message type |
 
 ## Media and audio
 
