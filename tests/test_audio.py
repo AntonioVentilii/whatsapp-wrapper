@@ -25,8 +25,9 @@ def convert(error=None, earlier_output=None):
             return kwargs
 
         raised = None
-        with mock.patch.object(audio_utilities, 'get_ffmpeg_path', return_value='ffmpeg'), \
-                mock.patch.object(audio_utilities.subprocess, 'run', side_effect=run) as ffmpeg:
+        with mock.patch.object(audio_utilities, 'get_ffmpeg_path', return_value='ffmpeg'), mock.patch.object(
+            audio_utilities.subprocess, 'run', side_effect=run
+        ) as ffmpeg:
             try:
                 audio_utilities.convert_audio(os.path.join(folder, 'voice.ogg'), output)
             except Exception as e:
@@ -58,8 +59,9 @@ class FailedConversionTest(unittest.TestCase):
 
     def test_a_failed_run_keeps_an_earlier_output(self):
         error = subprocess.CalledProcessError(1, 'ffmpeg')
-        self.assertEqual(convert(error, earlier_output=b'the earlier mp3')[:3],
-                         (error, b'the earlier mp3', ['voice.mp3']))
+        self.assertEqual(
+            convert(error, earlier_output=b'the earlier mp3')[:3], (error, b'the earlier mp3', ['voice.mp3'])
+        )
 
     def test_a_cleanup_that_fails_does_not_hide_the_error(self):
         error = subprocess.CalledProcessError(1, 'ffmpeg')

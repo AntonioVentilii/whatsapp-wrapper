@@ -67,8 +67,9 @@ def configure_database(config: DatabaseConfig) -> WhatsAppDB:
     if credential_path and credential_encoded_json:
         warnings.warn('Both credential path and encoded JSON are provided. Using credential path.', WhatsAppAPIWarning)
     credential_path = credential_path or encoded_credentials_to_json(credential_encoded_json)
-    return WhatsAppDB(credentials_path=credential_path, database=config.get('database'),
-                      backup_folder=config.get('backup_folder'))
+    return WhatsAppDB(
+        credentials_path=credential_path, database=config.get('database'), backup_folder=config.get('backup_folder')
+    )
 
 
 class WhatsAppDB(FirestoreDB):
@@ -169,8 +170,11 @@ class WhatsAppDB(FirestoreDB):
         Returns:
             dict: The filtered chat document data.
         """
-        return {message_id: message for message_id, message in self.get_chat(wa_id).items()
-                if any(message_matches(message, *chat_filter) for chat_filter in filters)}
+        return {
+            message_id: message
+            for message_id, message in self.get_chat(wa_id).items()
+            if any(message_matches(message, *chat_filter) for chat_filter in filters)
+        }
 
     def list_banned_user_names(self) -> list[str]:
         """
@@ -251,8 +255,13 @@ class WhatsAppDB(FirestoreDB):
             chat = self.get_chat(wa_id)
         return sorted(clean_chat_data(chat), key=lambda message: int(message['timestamp']))
 
-    def get_conversation(self, wa_id: str, since_seconds_ago: int = None, chain_mode: bool = False,  # noqa: FBT001, FBT002
-                         message_id: str = None) -> list[dict]:
+    def get_conversation(
+        self,
+        wa_id: str,
+        since_seconds_ago: int = None,
+        chain_mode: bool = False,  # noqa: FBT001, FBT002
+        message_id: str = None,
+    ) -> list[dict]:
         """
         Retrieves a conversation for a given WhatsApp ID. Can operate in two modes: retrieving all messages since a
         given time, or retrieving a specific conversation chain starting from a given message ID.

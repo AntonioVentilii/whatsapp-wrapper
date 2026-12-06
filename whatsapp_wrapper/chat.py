@@ -13,8 +13,11 @@ def _text_summary(message: dict) -> dict:
 
 
 def clean_chat_data(messages: dict) -> list[dict]:
-    return [_text_summary(message) for message in messages.values()
-            if message.get('type') is not None and message.get('text') is not None]
+    return [
+        _text_summary(message)
+        for message in messages.values()
+        if message.get('type') is not None and message.get('text') is not None
+    ]
 
 
 def find_message_chain(messages: dict, message_id: str) -> list[dict]:
@@ -46,7 +49,12 @@ def find_message_chain(messages: dict, message_id: str) -> list[dict]:
 
 
 COMPARISONS = {
-    '==': operator.eq, '!=': operator.ne, '>': operator.gt, '<': operator.lt, '>=': operator.ge, '<=': operator.le,
+    '==': operator.eq,
+    '!=': operator.ne,
+    '>': operator.gt,
+    '<': operator.lt,
+    '>=': operator.ge,
+    '<=': operator.le,
 }
 
 

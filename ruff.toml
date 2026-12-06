@@ -30,3 +30,8 @@ max-branches = 10
 max-returns = 5
 max-statements = 30
 max-nested-blocks = 3
+
+[format]
+# `ruff format --check .` in CI: the layout is the formatter's, not a reviewer's. Strings in single quotes, as the
+# `Q` rules above check.
+quote-style = "single"

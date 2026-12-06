@@ -11,10 +11,16 @@ logger = logging.getLogger(__name__)
 
 supported_types = {
     'audio': ['audio/aac', 'audio/mp4', 'audio/mpeg', 'audio/amr', 'audio/ogg'],
-    'document': ['text/plain', 'application/pdf', 'application/vnd.ms-powerpoint', 'application/msword',
-                 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-                 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'],
+    'document': [
+        'text/plain',
+        'application/pdf',
+        'application/vnd.ms-powerpoint',
+        'application/msword',
+        'application/vnd.ms-excel',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    ],
     'image': ['image/jpeg', 'image/png'],
     'video': ['video/mp4', 'video/3gp'],
     'sticker': ['image/webp'],

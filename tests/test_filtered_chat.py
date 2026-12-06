@@ -23,7 +23,12 @@ def filtered(filters) -> list[str]:
 class FilteredChatTest(unittest.TestCase):
     def test_each_operator_compares_numbers_as_floats(self):
         cases = {
-            '==': ['b'], '!=': ['a'], '>': [], '<': ['a'], '>=': ['b'], '<=': ['a', 'b'],
+            '==': ['b'],
+            '!=': ['a'],
+            '>': [],
+            '<': ['a'],
+            '>=': ['b'],
+            '<=': ['a', 'b'],
         }
         for operator, kept in cases.items():
             with self.subTest(operator=operator):

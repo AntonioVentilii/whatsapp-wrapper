@@ -8,12 +8,14 @@ class MediaHandleTest(unittest.TestCase):
         self.message = MessageObject('39123')
 
     def test_an_https_url_is_a_link(self):
-        self.assertEqual(self.message.audio('https://media.example/a.ogg')['audio'],
-                         {'link': 'https://media.example/a.ogg'})
+        self.assertEqual(
+            self.message.audio('https://media.example/a.ogg')['audio'], {'link': 'https://media.example/a.ogg'}
+        )
 
     def test_an_http_url_is_a_link(self):
-        self.assertEqual(self.message.audio('http://media.example/a.ogg')['audio'],
-                         {'link': 'http://media.example/a.ogg'})
+        self.assertEqual(
+            self.message.audio('http://media.example/a.ogg')['audio'], {'link': 'http://media.example/a.ogg'}
+        )
 
     def test_a_media_id_is_an_id(self):
         self.assertEqual(self.message.audio('1234567890')['audio'], {'id': '1234567890'})

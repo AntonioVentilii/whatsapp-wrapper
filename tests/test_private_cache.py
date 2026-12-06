@@ -78,8 +78,9 @@ class LazyCacheDirTest(unittest.TestCase):
             time.sleep(0.05)
             return next(made)
 
-        with mock.patch.object(configs, 'private_cache_dir', side_effect=slow_make), \
-                concurrent.futures.ThreadPoolExecutor(4) as pool:
+        with mock.patch.object(
+            configs, 'private_cache_dir', side_effect=slow_make
+        ), concurrent.futures.ThreadPoolExecutor(4) as pool:
             folders = set(pool.map(lambda _: configs.cache_dir(), range(4)))
         self.assertEqual(folders, {'/cache-1'})
 

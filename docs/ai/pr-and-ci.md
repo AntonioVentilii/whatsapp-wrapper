@@ -52,6 +52,10 @@ Set at today's code; it only gets stricter.
   and for every function: complexity, branches, returns, statements, arguments, nesting depth, no
   boolean flag parameters, no commented-out code; strings in single quotes. The limits are in
   `ruff.toml`.
+- **ruff format**: the layout (line breaks, indents, blank lines, trailing commas) is the formatter's,
+  set in `ruff.toml` under `[format]`. `ruff format .` writes it; CI runs `ruff format --check .`.
+  When it breaks a long signature one parameter per line, a baseline `noqa` goes on the line ruff
+  reports.
 - **jscpd** ([`.jscpd.json`](../../.jscpd.json)): no duplicated Python (threshold 0%).
 - **File length**: 300 lines per Python file; a file over it today has its own cap, its length today, in
   [`check-file-length.sh`](../../.github/scripts/check-file-length.sh).
@@ -67,8 +71,8 @@ loosen a threshold to get to green (rule 11 of the standard): change the code.
 
 1. `python -m unittest discover -s tests -t .`
 2. `python -c "import whatsapp_wrapper"`
-3. The gate: `pip install -r requirements-dev.txt && ruff check .`, then `npx jscpd@5.4.2 .`, then
-   `bash .github/scripts/check-file-length.sh`.
+3. The gate: `pip install -r requirements-dev.txt && ruff check . && ruff format --check .`, then
+   `npx jscpd@5.4.2 .`, then `bash .github/scripts/check-file-length.sh`.
 4. `python setup.py sdist bdist_wheel` when `setup.py` changed.
 5. The docs pages the change makes stale ([`governance.md`](./governance.md#meta-update-map)).
 

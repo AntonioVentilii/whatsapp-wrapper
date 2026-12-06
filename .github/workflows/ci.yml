@@ -25,6 +25,9 @@ jobs:
       - name: Lint, complexity and size of functions
         run: ruff check .
 
+      - name: Laid out by the formatter
+        run: ruff format --check .
+
       - name: No more duplicated code than today
         run: npx --yes jscpd@5.4.2 .
 

@@ -19,8 +19,9 @@ class SendMessageTest(unittest.TestCase):
             answer = self.api.send_text('39123', 'hello')
         sent = answer['data']
         self.assertEqual(answer['messages'], [{'id': 'wamid.1'}])
-        self.assertEqual((sent['to'], sent['text']['body'], sent['id'], sent['timestamp']),
-                         ('39123', 'hello', 'wamid.1', 1.5))
+        self.assertEqual(
+            (sent['to'], sent['text']['body'], sent['id'], sent['timestamp']), ('39123', 'hello', 'wamid.1', 1.5)
+        )
         self.api.db.add_chat_message.assert_called_once_with(sent, '39123')
 
     def test_a_message_not_saved_comes_back_without_id_or_time(self):

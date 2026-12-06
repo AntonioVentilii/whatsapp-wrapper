@@ -35,8 +35,12 @@ class RequestTest(unittest.TestCase):
         self.assertEqual(sent.headers['Authorization'], 'Bearer token')
 
     def test_an_unknown_method_or_a_wrong_argument_for_the_method_is_refused(self):
-        for args, kwargs in [(('put', 'x'), {}), (('get', 'x'), {'data': {'a': 1}}),
-                             (('post', 'x'), {'params': {'a': 1}, 'data': {'a': 1}}), (('post', 'x'), {})]:
+        for args, kwargs in [
+            (('put', 'x'), {}),
+            (('get', 'x'), {'data': {'a': 1}}),
+            (('post', 'x'), {'params': {'a': 1}, 'data': {'a': 1}}),
+            (('post', 'x'), {}),
+        ]:
             with self.subTest(args=args, kwargs=kwargs), self.assertRaises(ValueError):
                 self.api.request(*args, **kwargs)
 
