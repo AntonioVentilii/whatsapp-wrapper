@@ -2,7 +2,7 @@
 
 One purpose per pull request, whatever its size, and pull requests that start in parallel from
 `main` rather than stacked: rules 2 (scoped) and 3 (parallel, not stacked) of the
-[standard](https://github.com/AntonioVentilii/officina/blob/main/standards/code.md).
+[standard](./code-standard.md).
 
 ## Title
 
