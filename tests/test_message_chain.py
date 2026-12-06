@@ -19,6 +19,15 @@ class MessageChainTest(unittest.TestCase):
         }
         self.assertEqual([m['body'] for m in find_message_chain(messages, 'c')], ['one', 'two', 'three'])
 
+    def test_a_chain_message_is_its_body_sender_recipient_and_time(self):
+        messages = {'a': {**text('one', 1), 'to': '39456'}}
+        self.assertEqual(find_message_chain(messages, 'a'),
+                         [{'body': 'one', 'from': '39123', 'to': '39456', 'timestamp': 1}])
+
+    def test_a_text_without_a_body_is_kept_with_none_as_in_the_history(self):
+        messages = {'a': {'type': 'text', 'text': {}, 'timestamp': 1}}
+        self.assertEqual(find_message_chain(messages, 'a'), [{'body': None, 'from': None, 'to': None, 'timestamp': 1}])
+
     def test_a_missing_message_is_an_empty_chain(self):
         self.assertEqual(find_message_chain({}, 'a'), [])
 

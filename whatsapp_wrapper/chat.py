@@ -3,17 +3,18 @@ from __future__ import annotations
 import operator
 
 
+def _text_summary(message: dict) -> dict:
+    return {
+        'body': message['text'].get('body'),
+        'from': message.get('from'),
+        'to': message.get('to'),
+        'timestamp': message['timestamp'],
+    }
+
+
 def clean_chat_data(messages: dict) -> list[dict]:
-    cleaned_messages = [
-        {
-            'body': message.get('text', {}).get('body'),
-            'from': message.get('from'),
-            'to': message.get('to'),
-            'timestamp': message['timestamp'],
-        } for message in messages.values()
-        if message.get('type') is not None and message.get('text') is not None
-    ]
-    return cleaned_messages
+    return [_text_summary(message) for message in messages.values()
+            if message.get('type') is not None and message.get('text') is not None]
 
 
 def find_message_chain(messages: dict, message_id: str) -> list[dict]:
@@ -36,12 +37,7 @@ def find_message_chain(messages: dict, message_id: str) -> list[dict]:
         message = messages[message_id]
         if message.get('type') != 'text':
             break
-        chain.append({
-            'body': message['text']['body'],
-            'from': message.get('from'),
-            'to': message.get('to'),
-            'timestamp': message['timestamp'],
-        })
+        chain.append(_text_summary(message))
         if 'context' not in message:
             break
         context = message['context']
