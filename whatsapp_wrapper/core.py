@@ -84,12 +84,8 @@ class WhatsAppAPI:
         not_yet_banned = [x for x in user_ids if x not in banned]
         if self.db:
             for user_id in not_yet_banned:
-                data = {
-                    'phone_number_id': user_id,
-                    'reason': reason,
-                    'timestamp': time.time(),
-                }
-                self.db.add_banned_user(data, user_id)
+                self.db.add_banned_user({'phone_number_id': user_id, 'reason': reason, 'timestamp': time.time()},
+                                        user_id)
         else:
             self._banned_users += not_yet_banned
 
