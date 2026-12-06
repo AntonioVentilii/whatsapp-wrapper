@@ -5,7 +5,7 @@ import uuid
 from datetime import datetime, timedelta
 from mimetypes import guess_extension
 
-from .configs import CACHE_DIR
+from . import configs
 
 logger = logging.getLogger(__name__)
 
@@ -34,7 +34,7 @@ def check_media_type_supported(mime_type: str, raise_error: bool = False) -> boo
 
 
 def delete_old_files_in_cache(cache_dir: str = None):
-    cache_dir = cache_dir or CACHE_DIR
+    cache_dir = cache_dir or configs.cache_dir()
     if not os.path.exists(cache_dir):
         logger.warning('Cache directory does not exist.')
         return
@@ -49,11 +49,12 @@ def delete_old_files_in_cache(cache_dir: str = None):
 
 
 def save_media_to_temp_cache(mime_type: str, binary_data: bytes) -> str:
-    delete_old_files_in_cache(CACHE_DIR)
+    folder = configs.cache_dir()
+    delete_old_files_in_cache(folder)
     file_extension = type_to_extension.get(mime_type, guess_extension(mime_type) or '.bin')
     # A user's media is readable by this user only, and a new file never opens one that already exists.
     while True:
-        file_path = os.path.join(CACHE_DIR, f'{uuid.uuid4()}{file_extension}')
+        file_path = os.path.join(folder, f'{uuid.uuid4()}{file_extension}')
         with contextlib.suppress(FileExistsError):
             fd = os.open(file_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
             break

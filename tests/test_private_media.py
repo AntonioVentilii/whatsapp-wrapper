@@ -1,22 +1,17 @@
 import os
-import shutil
 import stat
-import tempfile
 import unittest
 import uuid
 from unittest import mock
 
 from whatsapp_wrapper import media_utilities
+from tests.support import cache_in_a_temporary_folder
 
 
 @unittest.skipUnless(hasattr(os, 'getuid'), 'POSIX modes')
 class PrivateMediaFileTest(unittest.TestCase):
     def setUp(self):
-        self.dir = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, self.dir, ignore_errors=True)
-        patcher = mock.patch.object(media_utilities, 'CACHE_DIR', self.dir)
-        patcher.start()
-        self.addCleanup(patcher.stop)
+        self.dir = cache_in_a_temporary_folder(self)
 
     def test_saves_the_media_readable_by_its_owner_only(self):
         path = media_utilities.save_media_to_temp_cache('audio/ogg', b'voice')

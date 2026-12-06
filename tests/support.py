@@ -1,9 +1,13 @@
 """What several test modules build the same way."""
 from __future__ import annotations
 
+import shutil
+import tempfile
+import unittest
 import warnings
+from unittest import mock
 
-from whatsapp_wrapper import core, whatsapp_db
+from whatsapp_wrapper import configs, core, whatsapp_db
 
 
 def client(cls: type[core.WhatsAppAPI] = core.WhatsAppAPI, **kwargs) -> core.WhatsAppAPI:
@@ -16,3 +20,13 @@ def client(cls: type[core.WhatsAppAPI] = core.WhatsAppAPI, **kwargs) -> core.Wha
 def database() -> whatsapp_db.WhatsAppDB:
     # Firestore is never reached: the instance is built without __init__ and its reads are mocked.
     return whatsapp_db.WhatsAppDB.__new__(whatsapp_db.WhatsAppDB)
+
+
+def cache_in_a_temporary_folder(test: unittest.TestCase) -> str:
+    # The library's cache folder, for one test: a new temporary folder, removed after it.
+    folder = tempfile.mkdtemp()
+    test.addCleanup(shutil.rmtree, folder, ignore_errors=True)
+    patcher = mock.patch.object(configs, 'cache_dir', return_value=folder)
+    patcher.start()
+    test.addCleanup(patcher.stop)
+    return folder

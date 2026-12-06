@@ -40,7 +40,7 @@ The database is optional. Without a `DatabaseConfig`, `WhatsAppAPI` warns once a
 every save warns, without the message, and does nothing ([`core.py:146`](../../whatsapp_wrapper/core.py)). With one,
 `_send_message` stores each sent message under its Graph id with a timestamp, unless the caller
 passes `save_to_db=False`. Collection names are constants at the top of `whatsapp_db.py`
-([`whatsapp_db.py:26`](../../whatsapp_wrapper/whatsapp_db.py)).
+([`whatsapp_db.py:27`](../../whatsapp_wrapper/whatsapp_db.py)).
 
 ## Errors and warnings
 
@@ -87,8 +87,6 @@ deletes its line here.
     ([`message_object.py:204`](../../whatsapp_wrapper/message_object.py)).
 13. **The banned list is read from the database on every access** of `banned_users`
     ([`core.py:77`](../../whatsapp_wrapper/core.py)).
-14. **Importing `configs` creates the cache folder** ([`configs.py:41`](../../whatsapp_wrapper/configs.py)),
-    a side effect at import time.
 16. **Boolean flag parameters** switch what a function does (`bold`, `italic`, `save_to_db`,
     `each_line`, `raise_error`, `chain_mode`, ...). They are public API and stay; do not add new ones
     (rule 9 of the standard).

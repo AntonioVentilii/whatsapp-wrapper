@@ -2,11 +2,14 @@ import base64
 import os
 import shutil
 import stat
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
 
 from whatsapp_wrapper import configs, whatsapp_db
+from tests.support import cache_in_a_temporary_folder
 
 
 def mode(path: str) -> int:
@@ -49,14 +52,25 @@ class PrivateCacheDirTest(unittest.TestCase):
         self.assertEqual(mode(used) & 0o077, 0)
 
 
+class LazyCacheDirTest(unittest.TestCase):
+    def test_importing_the_package_creates_no_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            env = {**os.environ, 'TMPDIR': tmp, 'TEMP': tmp, 'TMP': tmp}
+            subprocess.run([sys.executable, '-W', 'ignore', '-c', 'import whatsapp_wrapper'], env=env, check=True)
+            self.assertEqual(os.listdir(tmp), [])
+
+    def test_the_folder_is_made_once_and_cache_dir_still_reads_as_a_constant(self):
+        configs.cache_dir.cache_clear()
+        self.addCleanup(configs.cache_dir.cache_clear)
+        with mock.patch.object(configs, 'private_cache_dir', return_value='/cache') as make:
+            self.assertEqual((configs.cache_dir(), configs.cache_dir(), configs.CACHE_DIR), ('/cache',) * 3)
+        make.assert_called_once_with()
+
+
 @unittest.skipUnless(hasattr(os, 'getuid'), 'POSIX owners and modes')
 class CredentialsFileTest(unittest.TestCase):
     def setUp(self):
-        self.dir = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, self.dir, ignore_errors=True)
-        patcher = mock.patch.object(whatsapp_db, 'CACHE_DIR', self.dir)
-        patcher.start()
-        self.addCleanup(patcher.stop)
+        self.dir = cache_in_a_temporary_folder(self)
         self.key = '{"type": "service_account"}'
         self.encoded = base64.b64encode(self.key.encode()).decode()
 

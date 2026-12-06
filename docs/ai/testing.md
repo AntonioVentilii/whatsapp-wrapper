@@ -13,8 +13,9 @@ python -m unittest discover -s tests -t .
 The example to follow is [`tests/test_timeouts.py`](../../tests/test_timeouts.py): build a
 `WhatsAppAPI` without a database, patch `core.requests`, call the public method, assert on the call.
 [`tests/support.py`](../../tests/support.py) builds what several tests need the same way: `client()`,
-a `WhatsAppAPI` without a database whose warning is silenced, and `database()`, a `WhatsAppDB` that
-never reaches Firestore.
+a `WhatsAppAPI` without a database whose warning is silenced, `database()`, a `WhatsAppDB` that
+never reaches Firestore, and `cache_in_a_temporary_folder(test)`, the cache folder in a temporary
+folder for one test.
 
 CI runs them on every pull request and push to `main`, on Python 3.8 and 3.14 (the job `unit-tests`
 in [`ci.yml`](../../.github/workflows/ci.yml)). Run them before every pull request too.
@@ -24,7 +25,7 @@ in [`ci.yml`](../../.github/workflows/ci.yml)). Run them before every pull reque
 - A payload builder in `message_object.py`: the exact dict it returns. It is pure, no mock needed.
 - A `send_*` method or a Graph call: patch `core.requests` and assert on the URL, the JSON body,
   the headers and the timeout.
-- Media and audio helpers: a temporary folder (`tempfile.TemporaryDirectory`) instead of `CACHE_DIR`;
+- Media and audio helpers: a temporary folder (`tempfile.TemporaryDirectory`) instead of the cache folder;
   a real ffmpeg run only for a conversion, on a few seconds of generated audio.
 - Firestore: mock `FirestoreDB`'s methods; never a real project.
 

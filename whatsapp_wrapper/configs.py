@@ -1,4 +1,5 @@
 import contextlib
+import functools
 import os
 import stat
 import tempfile
@@ -38,7 +39,17 @@ def private_cache_dir() -> str:
     return path
 
 
-CACHE_DIR = private_cache_dir()
+@functools.lru_cache(maxsize=None)
+def cache_dir() -> str:
+    # Made at first use, not when the package is imported: an import touches nothing on disk.
+    return private_cache_dir()
+
+
+def __getattr__(name: str):
+    # CACHE_DIR is public and apps may read it: it still reads as a constant, made at first use too.
+    if name == 'CACHE_DIR':
+        return cache_dir()
+    raise AttributeError(f'module {__name__!r} has no attribute {name!r}')
 
 
 def open_private_for_writing(path: str):
