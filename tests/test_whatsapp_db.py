@@ -2,6 +2,7 @@ import unittest
 from unittest import mock
 
 from whatsapp_wrapper import chat, whatsapp_db
+from whatsapp_wrapper.exceptions import WhatsAppAPIWarning
 
 
 def database() -> whatsapp_db.WhatsAppDB:
@@ -16,6 +17,15 @@ class BannedUserTest(unittest.TestCase):
         with mock.patch.object(db, 'get_document_data', return_value=stored, create=True) as read:
             self.assertEqual(db.get_banned_user('39123'), stored)
         read.assert_called_once_with(whatsapp_db.BANNED_USERS_COLLECTION, '39123', with_id=False)
+
+
+class ConfigureDatabaseTest(unittest.TestCase):
+    def test_both_credentials_warn_and_the_path_is_used(self):
+        config = {'credential_path': 'key.json', 'credential_encoded_json': 'e30='}
+        with mock.patch.object(whatsapp_db, 'WhatsAppDB') as database, \
+                self.assertWarnsRegex(WhatsAppAPIWarning, 'Using credential path'):
+            whatsapp_db.configure_database(config)
+        database.assert_called_once_with(credentials_path='key.json', database=None, backup_folder=None)
 
 
 class OldImportsTest(unittest.TestCase):

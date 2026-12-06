@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import os
 import time
+import warnings
 from typing import Optional, TypedDict
 
 from firestore_wrapper import FirestoreDB
@@ -12,6 +13,7 @@ from firestore_wrapper import FirestoreDB
 from .chat import COMPARISONS as COMPARISONS
 from .chat import clean_chat_data, find_message_chain, message_matches
 from .configs import CACHE_DIR, open_private_for_writing
+from .exceptions import WhatsAppAPIWarning
 
 
 class DatabaseConfig(TypedDict, total=False):
@@ -63,7 +65,7 @@ def configure_database(config: DatabaseConfig) -> WhatsAppDB:
     if credential_path is None and credential_encoded_json is None:
         raise ValueError("Database configuration requires either a credential path or encoded JSON.")
     if credential_path and credential_encoded_json:
-        print("Both credential path and encoded JSON are provided. Using credential path.")
+        warnings.warn("Both credential path and encoded JSON are provided. Using credential path.", WhatsAppAPIWarning)
     credential_path = credential_path or encoded_credentials_to_json(credential_encoded_json)
     database = config.get('database')
     backup_folder = config.get('backup_folder')

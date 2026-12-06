@@ -12,7 +12,7 @@ imported from its module (`from whatsapp_wrapper.audio_utilities import convert_
 | `media_utilities.py` | Which MIME types WhatsApp accepts, saving media to the cache, cleaning it | `configs` |
 | `audio_utilities.py` | Finding ffmpeg, converting audio between formats | `configs` |
 | `chat.py` | Reading a chat's messages: its text messages, a reply chain, the filter comparisons | nothing |
-| `whatsapp_db.py` | `DatabaseConfig`, `WhatsAppDB` on Firestore | `chat`, `configs` |
+| `whatsapp_db.py` | `DatabaseConfig`, `WhatsAppDB` on Firestore | `chat`, `configs`, `exceptions` |
 | `core.py` | `WhatsAppAPI`: HTTP to the Graph API, sending, media, bans, text markup | `configs`, `exceptions`, `media_utilities`, `message_object`, `whatsapp_db` |
 
 ## Direction of imports
