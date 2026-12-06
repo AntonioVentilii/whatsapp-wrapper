@@ -1,5 +1,5 @@
+# The library in editable mode, which brings its dependencies from install_requires in setup.py (their one list),
+# and the tools that build and upload it.
+-e .
 wheel
 twine
-requests
-firestore-wrapper
-ffmpeg-downloader

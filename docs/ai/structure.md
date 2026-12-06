@@ -6,11 +6,11 @@ imported from its module (`from whatsapp_wrapper.audio_utilities import convert_
 
 | Module | Owns | Imports from the package |
 | ------ | ---- | ------------------------ |
-| `configs.py` | Graph API base URL and version, the request timeout, the cache folder | nothing |
+| `configs.py` | Graph API base URL and version, the request and conversion timeouts, the cache folder | nothing |
 | `exceptions.py` | The library's warning and exception types | nothing |
 | `message_object.py` | The JSON payload of every message type | nothing |
 | `media_utilities.py` | Which MIME types WhatsApp accepts, saving media to the cache, cleaning it | `configs` |
-| `audio_utilities.py` | Finding ffmpeg, converting audio between formats | nothing |
+| `audio_utilities.py` | Finding ffmpeg, converting audio between formats | `configs` |
 | `whatsapp_db.py` | `DatabaseConfig`, `WhatsAppDB` on Firestore, conversation helpers | `configs` |
 | `core.py` | `WhatsAppAPI`: HTTP to the Graph API, sending, media, bans, text markup | `configs`, `exceptions`, `media_utilities`, `message_object`, `whatsapp_db` |
 
@@ -18,7 +18,7 @@ imported from its module (`from whatsapp_wrapper.audio_utilities import convert_
 
 `core.py` sits on top and may import every other module; the others never import `core.py`.
 `configs.py`, `exceptions.py` and `message_object.py` import nothing from the package, so anything
-can use them. `audio_utilities.py` stands alone: `core.py` does not use it, apps call it directly.
+can use them. `core.py` does not use `audio_utilities.py`: apps call it directly.
 Use relative imports inside the package (`from .configs import CACHE_DIR`).
 
 ## Where new code goes

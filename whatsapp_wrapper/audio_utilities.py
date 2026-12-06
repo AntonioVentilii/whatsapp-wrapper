@@ -4,6 +4,8 @@ import subprocess
 
 import ffmpeg_downloader as ffdl
 
+from .configs import AUDIO_CONVERSION_TIMEOUT_SECONDS
+
 
 def get_ffmpeg_path() -> str:
     # Prefer an ffmpeg on PATH, then one installed with `ffdl install`.
@@ -22,6 +24,7 @@ def convert_audio(input_file_path: str, output_file_path: str):
     subprocess.run(
         [get_ffmpeg_path(), '-y', '-loglevel', 'error', '-i', input_file_path, '-vn', output_file_path],
         check=True,
+        timeout=AUDIO_CONVERSION_TIMEOUT_SECONDS,
     )
 
 
