@@ -19,12 +19,12 @@ standard); add a line here when you add something others could use.
 | `wrap_text(text, wrap)` | [`core.py:16`](../../whatsapp_wrapper/core.py) | Wraps each line of a text in a marker |
 | `to_bold`, `to_italic` | [`core.py:25`](../../whatsapp_wrapper/core.py) | WhatsApp's `*bold*` and `_italic_`, line by line |
 | `WhatsAppAPI` | [`core.py:42`](../../whatsapp_wrapper/core.py) | The client: `mobile_id`, token, Graph version, optional database and error handler |
-| `.request`, `.get_request`, `.post_request` | [`core.py:117`](../../whatsapp_wrapper/core.py) | Any Graph call, with token, timeout and error handler |
-| `.base_url`, `.mobile_url`, `.headers` | [`core.py:106`](../../whatsapp_wrapper/core.py) | The Graph URL with version, the phone number's URL, the bearer header |
-| `.get_media`, `.get_media_details`, `.get_media_data`, `.get_media_file` | [`core.py:151`](../../whatsapp_wrapper/core.py) | Media by id: metadata, bytes, a file in the cache |
-| `.mark_as_read` | [`core.py:195`](../../whatsapp_wrapper/core.py) | Blue ticks on a received message |
-| `.send_text`, `.send_reaction`, `.send_audio`, `.send_document`, `.send_image`, `.send_sticker`, `.send_video` | [`core.py:204`](../../whatsapp_wrapper/core.py) | One per message type; each returns Graph's answer with the payload under `data` |
-| `.save_message_to_db` | [`core.py:176`](../../whatsapp_wrapper/core.py) | Stores a message, or warns without a database |
+| `.request`, `.get_request`, `.post_request` | [`core.py:118`](../../whatsapp_wrapper/core.py) | Any Graph call, with token, timeout and error handler |
+| `.base_url`, `.mobile_url`, `.headers` | [`core.py:107`](../../whatsapp_wrapper/core.py) | The Graph URL with version, the phone number's URL, the bearer header |
+| `.get_media`, `.get_media_details`, `.get_media_data`, `.get_media_file` | [`core.py:152`](../../whatsapp_wrapper/core.py) | Media by id: metadata, bytes, a file in the cache |
+| `.mark_as_read` | [`core.py:196`](../../whatsapp_wrapper/core.py) | Blue ticks on a received message |
+| `.send_text`, `.send_reaction`, `.send_audio`, `.send_document`, `.send_image`, `.send_sticker`, `.send_video` | [`core.py:205`](../../whatsapp_wrapper/core.py) | One per message type; each returns Graph's answer with the payload under `data` |
+| `.save_message_to_db` | [`core.py:177`](../../whatsapp_wrapper/core.py) | Stores a message, or warns without a database |
 | `.ban_users`, `.banned_users`, `.get_db_banned_users` | [`core.py:76`](../../whatsapp_wrapper/core.py) | Banned users, in memory or in the database |
 
 ## Payloads: `message_object.py`
@@ -43,7 +43,7 @@ standard); add a line here when you add something others could use.
 | `type_to_extension` | [`media_utilities.py:20`](../../whatsapp_wrapper/media_utilities.py) | Extensions `mimetypes` gets wrong (`audio/ogg` is `.ogg`) |
 | `check_media_type_supported` | [`media_utilities.py:25`](../../whatsapp_wrapper/media_utilities.py) | Is a MIME type supported (or raise) |
 | `delete_old_files_in_cache` | [`media_utilities.py:32`](../../whatsapp_wrapper/media_utilities.py) | Deletes cache files older than a week |
-| `save_media_to_temp_cache` | [`media_utilities.py:52`](../../whatsapp_wrapper/media_utilities.py) | Writes bytes to a new file in the cache, returns its path |
+| `save_media_to_temp_cache` | [`media_utilities.py:54`](../../whatsapp_wrapper/media_utilities.py) | Writes bytes to a new file in the cache, returns its path |
 | `get_ffmpeg_path` | [`audio_utilities.py:8`](../../whatsapp_wrapper/audio_utilities.py) | ffmpeg on `PATH`, else the one `ffdl install` put down |
 | `convert_audio(input, output)` | [`audio_utilities.py:16`](../../whatsapp_wrapper/audio_utilities.py) | Any audio to the format of the output's extension |
 | `convert_audio_to_mp3`, `convert_ogg_to_mp3` | [`audio_utilities.py:28`](../../whatsapp_wrapper/audio_utilities.py) | To mp3 next to the input; the second is an old name kept for callers |
@@ -56,8 +56,8 @@ standard); add a line here when you add something others could use.
 | `CHAT_COLLECTION`, `BANNED_USERS_COLLECTION`, `COLLECTIONS` | [`whatsapp_db.py:20`](../../whatsapp_wrapper/whatsapp_db.py) | Firestore collection names |
 | `encoded_credentials_to_json`, `json_to_encoded_credentials` | [`whatsapp_db.py:28`](../../whatsapp_wrapper/whatsapp_db.py) | Base64 credentials to a file and back |
 | `clean_chat_data`, `find_message_chain` | [`whatsapp_db.py:46`](../../whatsapp_wrapper/whatsapp_db.py) | A chat's text messages; the reply chain that ends at a message |
-| `configure_database` | [`whatsapp_db.py:102`](../../whatsapp_wrapper/whatsapp_db.py) | `DatabaseConfig` to a `WhatsAppDB` |
-| `WhatsAppDB` | [`whatsapp_db.py:128`](../../whatsapp_wrapper/whatsapp_db.py) | Chats and banned users on `firestore_wrapper.FirestoreDB`; `get_conversation` reads a history or a chain |
+| `configure_database` | [`whatsapp_db.py:97`](../../whatsapp_wrapper/whatsapp_db.py) | `DatabaseConfig` to a `WhatsAppDB` |
+| `WhatsAppDB` | [`whatsapp_db.py:123`](../../whatsapp_wrapper/whatsapp_db.py) | Chats and banned users on `firestore_wrapper.FirestoreDB`; `get_conversation` reads a history or a chain |
 
 ## Types
 
