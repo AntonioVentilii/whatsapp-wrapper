@@ -59,7 +59,7 @@ MIME type, refuses a type WhatsApp does not support, downloads, and saves to the
 name and the type's extension ([`media_utilities.py:54`](../../whatsapp_wrapper/media_utilities.py)).
 It returns the file path. ffmpeg runs as a list of arguments, never through a shell, with
 `check=True` and a time limit, `AUDIO_CONVERSION_TIMEOUT_SECONDS`
-([`audio_utilities.py:26`](../../whatsapp_wrapper/audio_utilities.py)); a run over it is stopped
+([`audio_utilities.py:32`](../../whatsapp_wrapper/audio_utilities.py)); a run over it is stopped
 and raises `subprocess.TimeoutExpired`. A run that fails or is stopped deletes what it wrote before
 the error goes up.
 
