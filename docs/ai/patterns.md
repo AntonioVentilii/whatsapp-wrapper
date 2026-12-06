@@ -53,8 +53,8 @@ passes `save_to_db=False`. Collection names are constants at the top of `whatsap
   ([`core.py:64`](../../whatsapp_wrapper/core.py)).
 - What the library does on its own, such as the cache cleanup, goes to its module's
   `logger = logging.getLogger(__name__)` ([`media_utilities.py:9`](../../whatsapp_wrapper/media_utilities.py)),
-  at `debug` for routine and `warning` for the unexpected. The app chooses what to show; the library
-  never prints.
+  at `debug` for routine and `warning` for the unexpected. The app chooses what to show; new code never
+  prints (the one `print()` left is anti-pattern 6 below).
 
 ## Media and audio
 
