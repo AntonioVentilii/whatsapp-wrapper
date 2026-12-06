@@ -20,6 +20,10 @@ class UnsavedMessageWarningTest(unittest.TestCase):
         self.assertNotIn('+15550001111', message)
         self.assertNotIn('a private message', message)
 
+    def test_a_client_without_a_database_warns_that_chats_are_not_saved(self):
+        with self.assertWarnsRegex(WhatsAppAPIWarning, 'Chats will not be saved'):
+            core.WhatsAppAPI('mobile-id', 'token')
+
 
 if __name__ == '__main__':
     unittest.main()

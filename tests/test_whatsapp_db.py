@@ -27,6 +27,12 @@ class ConfigureDatabaseTest(unittest.TestCase):
             whatsapp_db.configure_database(config)
         database.assert_called_once_with(credentials_path='key.json', database=None, backup_folder=None)
 
+    def test_the_database_and_backup_folder_are_passed_on(self):
+        config = {'credential_path': 'key.json', 'database': 'chats-db', 'backup_folder': 'backups'}
+        with mock.patch.object(whatsapp_db, 'WhatsAppDB') as database:
+            whatsapp_db.configure_database(config)
+        database.assert_called_once_with(credentials_path='key.json', database='chats-db', backup_folder='backups')
+
 
 class OldImportsTest(unittest.TestCase):
     def test_the_chat_functions_still_import_from_the_database_module(self):
