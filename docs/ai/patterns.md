@@ -78,11 +78,6 @@ deletes its line here.
 1. **The bold and italic block is copied** into `send_text`, `send_document`, `send_image` and
    `send_video` ([`core.py:207`](../../whatsapp_wrapper/core.py), 232, 243, 261): one helper should
    do it.
-2. **Captions and filenames always go under `image`** in `_media`
-   ([`message_object.py:124`](../../whatsapp_wrapper/message_object.py)), whatever the media type:
-   a document or a video with a caption fails.
-3. **A link is told from an id by `'https' in`** the string
-   ([`message_object.py:118`](../../whatsapp_wrapper/message_object.py)), not by its scheme.
 6. **`print()` instead of a warning or a log** ([`media_utilities.py:36`](../../whatsapp_wrapper/media_utilities.py),
    48, [`whatsapp_db.py:115`](../../whatsapp_wrapper/whatsapp_db.py)).
 8. **A failed ffmpeg run leaves its partial output file**
