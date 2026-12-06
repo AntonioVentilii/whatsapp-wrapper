@@ -1,3 +1,5 @@
+import os
+import tempfile
 import unittest
 from unittest import mock
 
@@ -28,6 +30,19 @@ class ConfigureDatabaseTest(unittest.TestCase):
         with mock.patch.object(whatsapp_db, 'WhatsAppDB') as database:
             whatsapp_db.configure_database(config)
         database.assert_called_once_with(credentials_path='key.json', database='chats-db', backup_folder='backups')
+
+
+class EncodedCredentialsTest(unittest.TestCase):
+    def test_a_key_file_is_encoded_as_base64_of_its_text(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, 'key.json')
+            with open(path, 'w') as key:
+                key.write('{"type": "service_account"}')
+            self.assertEqual(whatsapp_db.json_to_encoded_credentials(path), 'eyJ0eXBlIjogInNlcnZpY2VfYWNjb3VudCJ9')
+
+    def test_a_missing_key_file_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'not found'):
+            whatsapp_db.json_to_encoded_credentials('no-such-key.json')
 
 
 class OldImportsTest(unittest.TestCase):

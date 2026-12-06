@@ -43,9 +43,8 @@ def encoded_credentials_to_json(encoded_str: str) -> str:
 def json_to_encoded_credentials(file: str) -> str:
     if not os.path.exists(file):
         raise ValueError(f'Credentials file {file} not found')
-    with open(file, 'r') as json_file:
-        json_data = json_file.read()
-    return base64.b64encode(json_data.encode('utf-8')).decode('utf-8')
+    with open(file) as json_file:
+        return base64.b64encode(json_file.read().encode('utf-8')).decode('utf-8')
 
 
 def configure_database(config: DatabaseConfig) -> WhatsAppDB:
