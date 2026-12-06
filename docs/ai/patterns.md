@@ -38,7 +38,7 @@ The database is optional. Without a `DatabaseConfig`, `WhatsAppAPI` warns once a
 every save warns, without the message, and does nothing ([`core.py:174`](../../whatsapp_wrapper/core.py)). With one,
 `_send_message` stores each sent message under its Graph id with a timestamp, unless the caller
 passes `save_to_db=False`. Collection names are constants at the top of `whatsapp_db.py`
-([`whatsapp_db.py:20`](../../whatsapp_wrapper/whatsapp_db.py)).
+([`whatsapp_db.py:21`](../../whatsapp_wrapper/whatsapp_db.py)).
 
 ## Errors and warnings
 
@@ -79,13 +79,11 @@ deletes its line here.
    `send_video` ([`core.py:205`](../../whatsapp_wrapper/core.py), 230, 241, 259): one helper should
    do it.
 6. **`print()` instead of a warning or a log** ([`media_utilities.py:36`](../../whatsapp_wrapper/media_utilities.py),
-   48, [`whatsapp_db.py:115`](../../whatsapp_wrapper/whatsapp_db.py)).
+   48, [`whatsapp_db.py:137`](../../whatsapp_wrapper/whatsapp_db.py)).
 8. **A failed ffmpeg run leaves its partial output file**
    ([`audio_utilities.py:24`](../../whatsapp_wrapper/audio_utilities.py)).
 11. **Three stub builders that only raise `NotImplementedError`**, one with a TODO
     ([`message_object.py:221`](../../whatsapp_wrapper/message_object.py)).
-12. **`get_filtered_chat` is one deep loop** of type juggling and six operator branches
-    ([`whatsapp_db.py:212`](../../whatsapp_wrapper/whatsapp_db.py)).
 13. **The banned list is read from the database on every access** of `banned_users`
     ([`core.py:81`](../../whatsapp_wrapper/core.py)).
 14. **Importing `configs` creates the cache folder** ([`configs.py:39`](../../whatsapp_wrapper/configs.py)),
