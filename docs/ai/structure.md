@@ -11,13 +11,14 @@ imported from its module (`from whatsapp_wrapper.audio_utilities import convert_
 | `message_object.py` | The JSON payload of every message type | nothing |
 | `media_utilities.py` | Which MIME types WhatsApp accepts, saving media to the cache, cleaning it | `configs` |
 | `audio_utilities.py` | Finding ffmpeg, converting audio between formats | `configs` |
-| `whatsapp_db.py` | `DatabaseConfig`, `WhatsAppDB` on Firestore, conversation helpers | `configs` |
+| `chat.py` | Reading a chat's messages: its text messages, a reply chain, the filter comparisons | nothing |
+| `whatsapp_db.py` | `DatabaseConfig`, `WhatsAppDB` on Firestore | `chat`, `configs` |
 | `core.py` | `WhatsAppAPI`: HTTP to the Graph API, sending, media, bans, text markup | `configs`, `exceptions`, `media_utilities`, `message_object`, `whatsapp_db` |
 
 ## Direction of imports
 
 `core.py` sits on top and may import every other module; the others never import `core.py`.
-`configs.py`, `exceptions.py` and `message_object.py` import nothing from the package, so anything
+`configs.py`, `exceptions.py`, `message_object.py` and `chat.py` import nothing from the package, so anything
 can use them. `core.py` does not use `audio_utilities.py`: apps call it directly.
 Use relative imports inside the package (`from .configs import CACHE_DIR`).
 
@@ -29,7 +30,7 @@ Use relative imports inside the package (`from .configs import CACHE_DIR`).
 - A constant about the Graph API or the cache: `configs.py`.
 - A new exception or warning type: `exceptions.py`.
 - Media handling that is not audio: `media_utilities.py`; audio: `audio_utilities.py`.
-- Anything about Firestore: `whatsapp_db.py`.
+- Anything about Firestore: `whatsapp_db.py`; logic on a chat's messages that needs no database: `chat.py`.
 - Tests: `tests/test_<topic>.py`.
 
 A new module or package is a question for Antonio first.

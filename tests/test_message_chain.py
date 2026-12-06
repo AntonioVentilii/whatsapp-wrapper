@@ -1,6 +1,6 @@
 import unittest
 
-from whatsapp_wrapper.whatsapp_db import find_message_chain
+from whatsapp_wrapper.chat import find_message_chain
 
 
 def text(body: str, timestamp: int, reply_to: dict = None) -> dict:

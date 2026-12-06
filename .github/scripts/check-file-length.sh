@@ -8,7 +8,6 @@ MAX_LINES=300
 # line goes once the file is under MAX_LINES.
 cap_for() {
   case "$1" in
-    whatsapp_wrapper/whatsapp_db.py) echo 356 ;;
     *) echo "$MAX_LINES" ;;
   esac
 }

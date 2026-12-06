@@ -1,7 +1,7 @@
 import unittest
 from unittest import mock
 
-from whatsapp_wrapper import whatsapp_db
+from whatsapp_wrapper import chat, whatsapp_db
 
 
 def database() -> whatsapp_db.WhatsAppDB:
@@ -16,6 +16,12 @@ class BannedUserTest(unittest.TestCase):
         with mock.patch.object(db, 'get_document_data', return_value=stored, create=True) as read:
             self.assertEqual(db.get_banned_user('39123'), stored)
         read.assert_called_once_with(whatsapp_db.BANNED_USERS_COLLECTION, '39123', with_id=False)
+
+
+class OldImportsTest(unittest.TestCase):
+    def test_the_chat_functions_still_import_from_the_database_module(self):
+        for name in ('COMPARISONS', 'clean_chat_data', 'find_message_chain', 'message_matches'):
+            self.assertIs(getattr(whatsapp_db, name), getattr(chat, name))
 
 
 if __name__ == '__main__':

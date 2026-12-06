@@ -60,6 +60,7 @@ Audio conversion needs ffmpeg, on `PATH` or installed with `ffdl install` (from 
 | [`whatsapp_wrapper/media_utilities.py`](./whatsapp_wrapper/media_utilities.py) | Supported MIME types, the media cache |
 | [`whatsapp_wrapper/audio_utilities.py`](./whatsapp_wrapper/audio_utilities.py) | Finding ffmpeg, converting audio |
 | [`whatsapp_wrapper/whatsapp_db.py`](./whatsapp_wrapper/whatsapp_db.py) | `WhatsAppDB` on Firestore: chats, banned users, conversations |
+| [`whatsapp_wrapper/chat.py`](./whatsapp_wrapper/chat.py) | A chat's messages without the database: text messages, reply chains, filters |
 | [`whatsapp_wrapper/configs.py`](./whatsapp_wrapper/configs.py) | Graph API URL and version, the timeouts, `CACHE_DIR` |
 | [`whatsapp_wrapper/exceptions.py`](./whatsapp_wrapper/exceptions.py) | `WhatsAppAPIWarning`, `WhatsAppAPIError` |
 | [`tests/`](./tests/) | Unit tests, `unittest`, network mocked |
