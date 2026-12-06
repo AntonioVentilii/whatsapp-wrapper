@@ -2,7 +2,8 @@
 
 A release reaches every app that installs the library, so it goes out only when Antonio merges its
 pull request. [release-please](https://github.com/googleapis/release-please) writes that pull
-request: nobody edits the version or the changelog by hand.
+request: nobody edits the version or the changelog by hand, except the one changelog line for a
+fix merged from a security advisory, below.
 
 1. Every pull request title is a conventional commit whose type is one of the `changelog-sections`
    in [`release-please-config.json`](../../../release-please-config.json). The squash merge makes the

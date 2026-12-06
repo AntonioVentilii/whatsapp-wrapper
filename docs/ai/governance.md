@@ -19,7 +19,7 @@ Read freely; change only when the task asks for it.
 
 | Path | Why |
 | ---- | --- |
-| `version=` in `setup.py`, `.release-please-manifest.json`, `CHANGELOG.md` | The release number and its notes: release-please writes them in its release pull request ([`workflows/release.md`](./workflows/release.md)); never by hand. |
+| `version=` in `setup.py`, `.release-please-manifest.json`, `CHANGELOG.md` | The release number and its notes: release-please writes them in its release pull request ([`workflows/release.md`](./workflows/release.md)). Never by hand, with one exception: a line in `CHANGELOG.md`, in the release pull request, for a fix merged from a security advisory. |
 | `install_requires` in `setup.py` | The one list of runtime dependencies (`requirements.txt` installs the library from it). A new one needs Antonio's approval: every app that installs the library gets it. |
 | `python_requires` and the classifiers in `setup.py` | Which Pythons the library promises to run on. |
 | `.github/workflows/publish-to-pypi.yml` | It publishes to PyPI with the `PYPI_API_TOKEN` secret. |
