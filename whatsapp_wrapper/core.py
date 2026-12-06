@@ -43,7 +43,7 @@ def _format_text(text: str | None, *, bold: bool, italic: bool) -> str | None:
 def _default_error_handler(_, response: Response, data: dict):
     # The payload holds the recipient's number and the message text, and apps log exception messages: it stays
     # out. A handler of the caller's own gets it, with the response.
-    raise WhatsAppAPIError(f"Request was failed with status code: {response.status_code}.")
+    raise WhatsAppAPIError(f'Request was failed with status code: {response.status_code}.')
 
 
 class WhatsAppAPI:
@@ -60,7 +60,7 @@ class WhatsAppAPI:
         self.version = version or self.DEFAULT_API_VERSION
         if database_config is None:
             self._db = None
-            txt = "Database configuration is not provided. Chats will not be saved."
+            txt = 'Database configuration is not provided. Chats will not be saved.'
             warnings.warn(txt, WhatsAppAPIWarning)
         else:
             self._db = configure_database(database_config)
@@ -79,7 +79,7 @@ class WhatsAppAPI:
     def banned_users(self) -> list[str]:
         return list(set(self._banned_users + self.get_db_banned_users()))
 
-    def ban_users(self, user_ids: list[str] | str, reason: str = "Manual ban"):
+    def ban_users(self, user_ids: list[str] | str, reason: str = 'Manual ban'):
         if isinstance(user_ids, str):
             user_ids = [user_ids]
         banned = set(self.banned_users)
@@ -87,9 +87,9 @@ class WhatsAppAPI:
         if self.db:
             for user_id in not_yet_banned:
                 data = {
-                    "phone_number_id": user_id,
-                    "reason": reason,
-                    "timestamp": time.time(),
+                    'phone_number_id': user_id,
+                    'reason': reason,
+                    'timestamp': time.time(),
                 }
                 self.db.add_banned_user(data, user_id)
         else:
@@ -111,17 +111,17 @@ class WhatsAppAPI:
                 headers: dict = None) -> Response:
         method = method.upper()
         if method not in ('GET', 'POST'):
-            raise ValueError(f"Invalid method: {method}")
+            raise ValueError(f'Invalid method: {method}')
         if method == 'GET' and data:
-            raise ValueError("Data is not allowed for GET requests")
+            raise ValueError('Data is not allowed for GET requests')
         if method == 'POST':
             if params:
-                raise ValueError("Params is not allowed for POST requests")
+                raise ValueError('Params is not allowed for POST requests')
             if not data:
-                raise ValueError("Data is required for POST requests")
+                raise ValueError('Data is required for POST requests')
         # A GET has no data and a POST no params (checked above), and an empty one sends nothing: one call serves
         # both. `or None` keeps an empty dict of a GET from going out as a JSON body.
-        r = requests.request(method, f"{base_url or self.base_url}/{uri}", headers=headers or self.headers,
+        r = requests.request(method, f'{base_url or self.base_url}/{uri}', headers=headers or self.headers,
                              params=params, json=data or None, timeout=REQUEST_TIMEOUT_SECONDS)
         if r.status_code != 200:
             self.error_handler(r, data)
@@ -139,7 +139,7 @@ class WhatsAppAPI:
     def get_media_data(self, media_url: str) -> bytes:
         r = requests.get(media_url, headers=self.headers, timeout=REQUEST_TIMEOUT_SECONDS)
         if r.status_code != 200:
-            raise WhatsAppAPIError(f"Failed to get media data! Status code: {r.status_code} - Reason: {r.reason}")
+            raise WhatsAppAPIError(f'Failed to get media data! Status code: {r.status_code} - Reason: {r.reason}')
         return r.content
 
     def get_media_file(self, media_url: str, mime_type: str) -> str:
@@ -153,7 +153,7 @@ class WhatsAppAPI:
     def save_message_to_db(self, data: dict, wa_id: str):
         if self.db is None:
             # The message is the recipient's number and its text, and apps log warnings: it stays out.
-            txt = "Database configuration is not provided. The message will not be saved."
+            txt = 'Database configuration is not provided. The message will not be saved.'
             warnings.warn(txt, WhatsAppAPIWarning)
         else:
             self.db.add_chat_message(data, wa_id)
@@ -169,9 +169,9 @@ class WhatsAppAPI:
 
     def mark_as_read(self, message_id: str) -> dict:
         data = {
-            "messaging_product": "whatsapp",
-            "status": "read",
-            "message_id": message_id,
+            'messaging_product': 'whatsapp',
+            'status': 'read',
+            'message_id': message_id,
         }
         return self._send_message(data, save_to_db=False)
 
