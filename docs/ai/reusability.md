@@ -37,7 +37,7 @@ standard); add a line here when you add something others could use.
 | ---- | ---- | ---- |
 | `MessageObject(to, reply_to_message_id)` | [`message_object.py:6`](../../whatsapp_wrapper/message_object.py) | The payload builder |
 | `.base_data` | [`message_object.py:61`](../../whatsapp_wrapper/message_object.py) | Fields every payload shares, with the reply context |
-| `.text`, `.reaction`, `.audio`, `.document`, `.image`, `.sticker`, `.video`, `.location` | [`message_object.py:75`](../../whatsapp_wrapper/message_object.py) | One builder per message type |
+| `.text`, `.reaction`, `.audio`, `.document`, `.image`, `.sticker`, `.video`, `.location` | [`message_object.py:73`](../../whatsapp_wrapper/message_object.py) | One builder per message type |
 
 ## Media and audio
 
