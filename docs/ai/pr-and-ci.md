@@ -30,7 +30,8 @@ no line starts with `Test:` or `Fix:`.
 Four workflows:
 
 - [`ci.yml`](../../.github/workflows/ci.yml), on every pull request and on pushes to `main`: the
-  `quality-gate` job below. Its token can only read the repository.
+  `quality-gate` job below, and `unit-tests`, the tests on the oldest and the newest Python the
+  library supports ([`testing.md`](./testing.md)). Its token can only read the repository.
 - [`pr-title.yml`](../../.github/workflows/pr-title.yml), on every pull request: the job
   "Conventional PR title" above.
 - [`release-please.yml`](../../.github/workflows/release-please.yml), on every push to `main`: opens
