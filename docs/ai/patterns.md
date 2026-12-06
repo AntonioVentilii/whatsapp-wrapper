@@ -10,7 +10,7 @@ or its two shortcuts `get_request` and `post_request` ([`core.py:143`](../../wha
 It checks the method (GET with params, POST with a JSON body), builds the URL from `base_url`
 (default `BASE_URL/version`), sends the bearer token, passes `REQUEST_TIMEOUT_SECONDS`, and hands
 any answer that is not 200 to the error handler. A message goes to `mobile_url` + `messages`
-through `_send_message` ([`core.py:181`](../../whatsapp_wrapper/core.py)).
+through `_send_message` ([`core.py:182`](../../whatsapp_wrapper/core.py)).
 
 The one call that does not go through `request()` is the media download, `get_media_data`
 ([`core.py:154`](../../whatsapp_wrapper/core.py)): it fetches a URL Meta returned, not a Graph path.
@@ -19,7 +19,7 @@ It still passes the bearer token and the timeout.
 ## A message
 
 A `send_*` method builds the payload with `MessageObject`, sends it and returns Graph's answer with
-the payload under `data` ([`core.py:202`](../../whatsapp_wrapper/core.py)):
+the payload under `data` ([`core.py:203`](../../whatsapp_wrapper/core.py)):
 
 ```python
 message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
@@ -35,10 +35,10 @@ each builder adds `type` and its own block. Media builders share `_media`
 ## Saving to the database
 
 The database is optional. Without a `DatabaseConfig`, `WhatsAppAPI` warns once at construction and
-every save warns and does nothing ([`core.py:174`](../../whatsapp_wrapper/core.py)). With one,
+every save warns, without the message, and does nothing ([`core.py:174`](../../whatsapp_wrapper/core.py)). With one,
 `_send_message` stores each sent message under its Graph id with a timestamp, unless the caller
 passes `save_to_db=False`. Collection names are constants at the top of `whatsapp_db.py`
-([`whatsapp_db.py:20`](../../whatsapp_wrapper/whatsapp_db.py)).
+([`whatsapp_db.py:21`](../../whatsapp_wrapper/whatsapp_db.py)).
 
 ## Errors and warnings
 
@@ -77,14 +77,12 @@ Found in the code today. Do not copy them; each one is removed in its own pull r
 deletes its line here.
 
 1. **The bold and italic block is copied** into `send_text`, `send_document`, `send_image` and
-   `send_video` ([`core.py:204`](../../whatsapp_wrapper/core.py), 229, 240, 258): one helper should
+   `send_video` ([`core.py:205`](../../whatsapp_wrapper/core.py), 230, 241, 259): one helper should
    do it.
 6. **`print()` instead of a warning or a log** ([`media_utilities.py:36`](../../whatsapp_wrapper/media_utilities.py),
-   48, [`whatsapp_db.py:115`](../../whatsapp_wrapper/whatsapp_db.py)).
+   48, [`whatsapp_db.py:137`](../../whatsapp_wrapper/whatsapp_db.py)).
 11. **Three stub builders that only raise `NotImplementedError`**, one with a TODO
     ([`message_object.py:221`](../../whatsapp_wrapper/message_object.py)).
-12. **`get_filtered_chat` is one deep loop** of type juggling and six operator branches
-    ([`whatsapp_db.py:212`](../../whatsapp_wrapper/whatsapp_db.py)).
 13. **The banned list is read from the database on every access** of `banned_users`
     ([`core.py:81`](../../whatsapp_wrapper/core.py)).
 14. **Importing `configs` creates the cache folder** ([`configs.py:39`](../../whatsapp_wrapper/configs.py)),
