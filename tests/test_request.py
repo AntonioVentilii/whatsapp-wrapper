@@ -36,7 +36,7 @@ class RequestTest(unittest.TestCase):
         self.assertEqual((sent.method, sent.url, sent.body), expected)
         self.assertEqual(sent.headers['Authorization'], 'Bearer token')
 
-    def test_a_request_the_method_does_not_allow_is_refused(self):
+    def test_an_unknown_method_or_a_wrong_argument_for_the_method_is_refused(self):
         for args, kwargs in [(('put', 'x'), {}), (('get', 'x'), {'data': {'a': 1}}),
                              (('post', 'x'), {'params': {'a': 1}, 'data': {'a': 1}}), (('post', 'x'), {})]:
             with self.subTest(args=args, kwargs=kwargs), self.assertRaises(ValueError):
