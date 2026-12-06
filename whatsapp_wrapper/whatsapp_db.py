@@ -12,7 +12,8 @@ from firestore_wrapper import FirestoreDB
 # re-exported through its alias.
 from .chat import COMPARISONS as COMPARISONS
 from .chat import clean_chat_data, find_message_chain, message_matches
-from .configs import CACHE_DIR, open_private_for_writing
+from . import configs
+from .configs import open_private_for_writing
 from .exceptions import WhatsAppAPIWarning
 
 
@@ -33,7 +34,7 @@ COLLECTIONS = [
 
 def encoded_credentials_to_json(encoded_str: str) -> str:
     json_data = base64.b64decode(encoded_str).decode('utf-8')
-    file = os.path.join(CACHE_DIR, 'firestore_credentials.json')
+    file = os.path.join(configs.cache_dir(), 'firestore_credentials.json')
     with open_private_for_writing(file) as json_file:
         json_file.write(json_data)
     return file

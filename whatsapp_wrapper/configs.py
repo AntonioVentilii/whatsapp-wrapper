@@ -2,6 +2,7 @@ import contextlib
 import os
 import stat
 import tempfile
+import threading
 
 BASE_URL = 'https://graph.facebook.com'
 
@@ -38,7 +39,25 @@ def private_cache_dir() -> str:
     return path
 
 
-CACHE_DIR = private_cache_dir()
+_cache_dir = None
+_cache_dir_lock = threading.Lock()
+
+
+def cache_dir() -> str:
+    # Made at first use, not when the package is imported: an import touches nothing on disk. Made once, under a
+    # lock: two threads that ask first together must not each make a folder of their own.
+    global _cache_dir
+    with _cache_dir_lock:
+        if _cache_dir is None:
+            _cache_dir = private_cache_dir()
+        return _cache_dir
+
+
+def __getattr__(name: str):
+    # CACHE_DIR is public and apps may read it: it still reads as a constant, made at first use too.
+    if name == 'CACHE_DIR':
+        return cache_dir()
+    raise AttributeError(f'module {__name__!r} has no attribute {name!r}')
 
 
 def open_private_for_writing(path: str):

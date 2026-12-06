@@ -7,13 +7,13 @@ standard); add a line here when you add something others could use.
 
 | Name | Line | What |
 | ---- | ---- | ---- |
-| `BASE_URL` | [`configs.py:6`](../../whatsapp_wrapper/configs.py) | `https://graph.facebook.com` |
-| `LAST_API_VERSION` | [`configs.py:8`](../../whatsapp_wrapper/configs.py) | The Graph API version used unless the caller passes one |
-| `MESSAGING_PRODUCT` | [`configs.py:11`](../../whatsapp_wrapper/configs.py) | The product every message call names |
-| `REQUEST_TIMEOUT_SECONDS` | [`configs.py:15`](../../whatsapp_wrapper/configs.py) | Timeout of every Graph call and media download |
-| `AUDIO_CONVERSION_TIMEOUT_SECONDS` | [`configs.py:20`](../../whatsapp_wrapper/configs.py) | Time limit of one ffmpeg conversion |
-| `CACHE_DIR` | [`configs.py:41`](../../whatsapp_wrapper/configs.py) | Where downloaded media and decoded credentials are written |
-| `open_private_for_writing(path)` | [`configs.py:44`](../../whatsapp_wrapper/configs.py) | Opens a file for writing that only this user can read (0600, never through a link) |
+| `BASE_URL` | [`configs.py:7`](../../whatsapp_wrapper/configs.py) | `https://graph.facebook.com` |
+| `LAST_API_VERSION` | [`configs.py:9`](../../whatsapp_wrapper/configs.py) | The Graph API version used unless the caller passes one |
+| `MESSAGING_PRODUCT` | [`configs.py:12`](../../whatsapp_wrapper/configs.py) | The product every message call names |
+| `REQUEST_TIMEOUT_SECONDS` | [`configs.py:16`](../../whatsapp_wrapper/configs.py) | Timeout of every Graph call and media download |
+| `AUDIO_CONVERSION_TIMEOUT_SECONDS` | [`configs.py:21`](../../whatsapp_wrapper/configs.py) | Time limit of one ffmpeg conversion |
+| `cache_dir()`, `CACHE_DIR` | [`configs.py:46`](../../whatsapp_wrapper/configs.py) | Where downloaded media and decoded credentials are written, made at first use; inside the package call `cache_dir()` |
+| `open_private_for_writing(path)` | [`configs.py:63`](../../whatsapp_wrapper/configs.py) | Opens a file for writing that only this user can read (0600, never through a link) |
 
 ## Sending: `core.py`
 
@@ -66,11 +66,11 @@ imports them, and they are still importable from there for apps that did before.
 
 | Name | Line | What |
 | ---- | ---- | ---- |
-| `DatabaseConfig` | [`whatsapp_db.py:19`](../../whatsapp_wrapper/whatsapp_db.py) | Credentials (path or base64 JSON), database name, backup folder |
-| `CHAT_COLLECTION`, `BANNED_USERS_COLLECTION`, `COLLECTIONS` | [`whatsapp_db.py:26`](../../whatsapp_wrapper/whatsapp_db.py) | Firestore collection names |
-| `encoded_credentials_to_json`, `json_to_encoded_credentials` | [`whatsapp_db.py:34`](../../whatsapp_wrapper/whatsapp_db.py) | Base64 credentials to a file and back |
-| `configure_database` | [`whatsapp_db.py:49`](../../whatsapp_wrapper/whatsapp_db.py) | `DatabaseConfig` to a `WhatsAppDB` |
-| `WhatsAppDB` | [`whatsapp_db.py:73`](../../whatsapp_wrapper/whatsapp_db.py) | Chats and banned users on `firestore_wrapper.FirestoreDB`; `get_conversation` reads a history or a chain |
+| `DatabaseConfig` | [`whatsapp_db.py:20`](../../whatsapp_wrapper/whatsapp_db.py) | Credentials (path or base64 JSON), database name, backup folder |
+| `CHAT_COLLECTION`, `BANNED_USERS_COLLECTION`, `COLLECTIONS` | [`whatsapp_db.py:27`](../../whatsapp_wrapper/whatsapp_db.py) | Firestore collection names |
+| `encoded_credentials_to_json`, `json_to_encoded_credentials` | [`whatsapp_db.py:35`](../../whatsapp_wrapper/whatsapp_db.py) | Base64 credentials to a file and back |
+| `configure_database` | [`whatsapp_db.py:50`](../../whatsapp_wrapper/whatsapp_db.py) | `DatabaseConfig` to a `WhatsAppDB` |
+| `WhatsAppDB` | [`whatsapp_db.py:74`](../../whatsapp_wrapper/whatsapp_db.py) | Chats and banned users on `firestore_wrapper.FirestoreDB`; `get_conversation` reads a history or a chain |
 
 ## Types
 
