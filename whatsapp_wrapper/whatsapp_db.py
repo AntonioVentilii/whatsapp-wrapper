@@ -38,13 +38,11 @@ def encoded_credentials_to_json(encoded_str: str) -> str:
 
 
 def json_to_encoded_credentials(file: str) -> str:
-    if os.path.exists(file):
-        with open(file, 'r') as json_file:
-            json_data = json_file.read()
-        encoded_json = base64.b64encode(json_data.encode('utf-8')).decode('utf-8')
-    else:
+    if not os.path.exists(file):
         raise ValueError(f'Credentials file {file} not found')
-    return encoded_json
+    with open(file, 'r') as json_file:
+        json_data = json_file.read()
+    return base64.b64encode(json_data.encode('utf-8')).decode('utf-8')
 
 
 def configure_database(config: DatabaseConfig) -> WhatsAppDB:
@@ -69,8 +67,7 @@ def configure_database(config: DatabaseConfig) -> WhatsAppDB:
     credential_path = credential_path or encoded_credentials_to_json(credential_encoded_json)
     database = config.get('database')
     backup_folder = config.get('backup_folder')
-    db = WhatsAppDB(credentials_path=credential_path, database=database, backup_folder=backup_folder)
-    return db
+    return WhatsAppDB(credentials_path=credential_path, database=database, backup_folder=backup_folder)
 
 
 class WhatsAppDB(FirestoreDB):
@@ -103,10 +100,7 @@ class WhatsAppDB(FirestoreDB):
          Returns:
              str: The ID of the chat document where the message was added.
          """
-        message_id = message['id']
-        data = {message_id: message}
-        chat_id = self.update_document(CHAT_COLLECTION, wa_id, data, create_if_missing=True)
-        return chat_id
+        return self.update_document(CHAT_COLLECTION, wa_id, {message['id']: message}, create_if_missing=True)
 
     def add_banned_user(self, data: dict, user_id: str) -> str:
         """
@@ -119,8 +113,7 @@ class WhatsAppDB(FirestoreDB):
         Returns:
             str: The token ID of the banned user document.
         """
-        token_id = self.add_document(BANNED_USERS_COLLECTION, data, document_name=user_id)
-        return token_id
+        return self.add_document(BANNED_USERS_COLLECTION, data, document_name=user_id)
 
     def update_banned_user(self, user_id: str, data: dict):
         """
@@ -201,10 +194,10 @@ class WhatsAppDB(FirestoreDB):
             list[dict] | dict[str, dict]: The banned users data as a list of dictionaries or a dictionary of
                 dictionaries.
         """
-        ret = self.get_collection_data(BANNED_USERS_COLLECTION, with_id=with_id)
+        banned_users = self.get_collection_data(BANNED_USERS_COLLECTION, with_id=with_id)
         if as_dict:
-            ret = {x['id']: x for x in ret}
-        return ret
+            return {user['id']: user for user in banned_users}
+        return banned_users
 
     def get_banned_user(self, user_id: str, with_id: bool = False) -> dict:  # noqa: FBT001, FBT002
         """
@@ -234,11 +227,9 @@ class WhatsAppDB(FirestoreDB):
             list[dict]: A list of message dictionaries representing the conversation chain.
         """
         chat = self.get_chat(wa_id)
-        message_ids = list(chat.keys())
-        if message_id not in message_ids:
+        if message_id not in chat:
             raise ValueError(f"Message ID {message_id} not found in chat history for {wa_id}")
-        chain = find_message_chain(chat, message_id)
-        return chain
+        return find_message_chain(chat, message_id)
 
     def get_conversation_history(self, wa_id: str, since_seconds_ago: int = None) -> list[dict]:
         """
@@ -258,9 +249,7 @@ class WhatsAppDB(FirestoreDB):
             chat = self.get_filtered_chat(wa_id, [('timestamp', '>=', start_time)])
         else:
             chat = self.get_chat(wa_id)
-        cleaned_chat = clean_chat_data(chat)
-        sorted_chat = sorted(cleaned_chat, key=lambda x: int(x['timestamp']))
-        return sorted_chat
+        return sorted(clean_chat_data(chat), key=lambda message: int(message['timestamp']))
 
     def get_conversation(self, wa_id: str, since_seconds_ago: int = None, chain_mode: bool = False,  # noqa: FBT001, FBT002
                          message_id: str = None) -> list[dict]:
@@ -286,7 +275,5 @@ class WhatsAppDB(FirestoreDB):
         if chain_mode:
             if message_id is None:
                 raise ValueError("Message ID is required in chain mode")
-            chat = self.get_conversation_chain(wa_id, message_id)
-        else:
-            chat = self.get_conversation_history(wa_id, since_seconds_ago=since_seconds_ago)
-        return chat
+            return self.get_conversation_chain(wa_id, message_id)
+        return self.get_conversation_history(wa_id, since_seconds_ago=since_seconds_ago)
