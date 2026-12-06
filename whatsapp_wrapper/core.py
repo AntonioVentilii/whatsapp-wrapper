@@ -81,13 +81,12 @@ class WhatsAppAPI:
         if isinstance(user_ids, str):
             user_ids = [user_ids]
         banned = set(self.banned_users)
-        not_yet_banned = [x for x in user_ids if x not in banned]
-        if self.db:
-            for user_id in not_yet_banned:
-                self.db.add_banned_user({'phone_number_id': user_id, 'reason': reason, 'timestamp': time.time()},
-                                        user_id)
-        else:
-            self._banned_users += not_yet_banned
+        new_bans = [user_id for user_id in user_ids if user_id not in banned]
+        if not self.db:
+            self._banned_users += new_bans
+            return
+        for user_id in new_bans:
+            self.db.add_banned_user({'phone_number_id': user_id, 'reason': reason, 'timestamp': time.time()}, user_id)
 
     @property
     def base_url(self):
