@@ -1,4 +1,5 @@
 import os
+import stat
 import tempfile
 
 BASE_URL = 'https://graph.facebook.com'
@@ -14,6 +15,34 @@ REQUEST_TIMEOUT_SECONDS = 30
 # for good.
 AUDIO_CONVERSION_TIMEOUT_SECONDS = 300
 
-CACHE_DIR = os.path.join(tempfile.gettempdir(), "whatsapp_wrapper_cache")
-if not os.path.exists(CACHE_DIR):
-    os.makedirs(CACHE_DIR)
+CACHE_DIR_NAME = "whatsapp_wrapper_cache"
+
+
+def private_cache_dir() -> str:
+    # The folder has a fixed name in the temp dir other local users share: another user could create it first, or
+    # read what lands in it. It is used only if it is a real folder of ours, closed to everyone else; otherwise a
+    # new folder of our own.
+    path = os.path.join(tempfile.gettempdir(), CACHE_DIR_NAME)
+    try:
+        os.mkdir(path, 0o700)
+    except FileExistsError:
+        pass
+    info = os.lstat(path)
+    owned = not hasattr(os, 'getuid') or info.st_uid == os.getuid()
+    if not stat.S_ISDIR(info.st_mode) or not owned:
+        return tempfile.mkdtemp(prefix=f"{CACHE_DIR_NAME}_")
+    if info.st_mode & 0o077:
+        os.chmod(path, 0o700)
+    return path
+
+
+CACHE_DIR = private_cache_dir()
+
+
+def open_private_for_writing(path: str):
+    # For a file only this user may read, such as the Firestore key: never written through a link someone left
+    # under that name, and 0600 even when an older version left the file readable by others.
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, 'O_NOFOLLOW', 0), 0o600)
+    if hasattr(os, 'fchmod'):
+        os.fchmod(fd, 0o600)
+    return os.fdopen(fd, 'w')

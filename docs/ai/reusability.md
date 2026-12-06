@@ -7,11 +7,12 @@ standard); add a line here when you add something others could use.
 
 | Name | Line | What |
 | ---- | ---- | ---- |
-| `BASE_URL` | [`configs.py:4`](../../whatsapp_wrapper/configs.py) | `https://graph.facebook.com` |
-| `LAST_API_VERSION` | [`configs.py:6`](../../whatsapp_wrapper/configs.py) | The Graph API version used unless the caller passes one |
-| `REQUEST_TIMEOUT_SECONDS` | [`configs.py:10`](../../whatsapp_wrapper/configs.py) | Timeout of every Graph call and media download |
-| `AUDIO_CONVERSION_TIMEOUT_SECONDS` | [`configs.py:15`](../../whatsapp_wrapper/configs.py) | Time limit of one ffmpeg conversion |
-| `CACHE_DIR` | [`configs.py:17`](../../whatsapp_wrapper/configs.py) | Where downloaded media and decoded credentials are written |
+| `BASE_URL` | [`configs.py:5`](../../whatsapp_wrapper/configs.py) | `https://graph.facebook.com` |
+| `LAST_API_VERSION` | [`configs.py:7`](../../whatsapp_wrapper/configs.py) | The Graph API version used unless the caller passes one |
+| `REQUEST_TIMEOUT_SECONDS` | [`configs.py:11`](../../whatsapp_wrapper/configs.py) | Timeout of every Graph call and media download |
+| `AUDIO_CONVERSION_TIMEOUT_SECONDS` | [`configs.py:16`](../../whatsapp_wrapper/configs.py) | Time limit of one ffmpeg conversion |
+| `CACHE_DIR` | [`configs.py:39`](../../whatsapp_wrapper/configs.py) | Where downloaded media and decoded credentials are written |
+| `open_private_for_writing(path)` | [`configs.py:42`](../../whatsapp_wrapper/configs.py) | Opens a file for writing that only this user can read (0600, never through a link) |
 
 ## Sending: `core.py`
 
@@ -19,14 +20,14 @@ standard); add a line here when you add something others could use.
 | ---- | ---- | ---- |
 | `wrap_text(text, wrap)` | [`core.py:16`](../../whatsapp_wrapper/core.py) | Wraps each line of a text in a marker |
 | `to_bold`, `to_italic` | [`core.py:25`](../../whatsapp_wrapper/core.py) | WhatsApp's `*bold*` and `_italic_`, line by line |
-| `WhatsAppAPI` | [`core.py:42`](../../whatsapp_wrapper/core.py) | The client: `mobile_id`, token, Graph version, optional database and error handler |
-| `.request`, `.get_request`, `.post_request` | [`core.py:118`](../../whatsapp_wrapper/core.py) | Any Graph call, with token, timeout and error handler |
-| `.base_url`, `.mobile_url`, `.headers` | [`core.py:107`](../../whatsapp_wrapper/core.py) | The Graph URL with version, the phone number's URL, the bearer header |
-| `.get_media`, `.get_media_details`, `.get_media_data`, `.get_media_file` | [`core.py:152`](../../whatsapp_wrapper/core.py) | Media by id: metadata, bytes, a file in the cache |
-| `.mark_as_read` | [`core.py:196`](../../whatsapp_wrapper/core.py) | Blue ticks on a received message |
-| `.send_text`, `.send_reaction`, `.send_audio`, `.send_document`, `.send_image`, `.send_sticker`, `.send_video` | [`core.py:205`](../../whatsapp_wrapper/core.py) | One per message type; each returns Graph's answer with the payload under `data` |
-| `.save_message_to_db` | [`core.py:177`](../../whatsapp_wrapper/core.py) | Stores a message, or warns without a database |
-| `.ban_users`, `.banned_users`, `.get_db_banned_users` | [`core.py:76`](../../whatsapp_wrapper/core.py) | Banned users, in memory or in the database |
+| `WhatsAppAPI` | [`core.py:39`](../../whatsapp_wrapper/core.py) | The client: `mobile_id`, token, Graph version, optional database and error handler |
+| `.request`, `.get_request`, `.post_request` | [`core.py:115`](../../whatsapp_wrapper/core.py) | Any Graph call, with token, timeout and error handler |
+| `.base_url`, `.mobile_url`, `.headers` | [`core.py:104`](../../whatsapp_wrapper/core.py) | The Graph URL with version, the phone number's URL, the bearer header |
+| `.get_media`, `.get_media_details`, `.get_media_data`, `.get_media_file` | [`core.py:149`](../../whatsapp_wrapper/core.py) | Media by id: metadata, bytes, a file in the cache |
+| `.mark_as_read` | [`core.py:193`](../../whatsapp_wrapper/core.py) | Blue ticks on a received message |
+| `.send_text`, `.send_reaction`, `.send_audio`, `.send_document`, `.send_image`, `.send_sticker`, `.send_video` | [`core.py:202`](../../whatsapp_wrapper/core.py) | One per message type; each returns Graph's answer with the payload under `data` |
+| `.save_message_to_db` | [`core.py:174`](../../whatsapp_wrapper/core.py) | Stores a message, or warns without a database |
+| `.ban_users`, `.banned_users`, `.get_db_banned_users` | [`core.py:73`](../../whatsapp_wrapper/core.py) | Banned users, in memory or in the database |
 
 ## Payloads: `message_object.py`
 
