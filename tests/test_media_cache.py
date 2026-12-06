@@ -30,6 +30,20 @@ class DeleteOldFilesTest(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             media_utilities.delete_old_files_in_cache(self.folder.name)
 
+    def test_a_deleted_file_is_logged_not_printed(self):
+        printed = io.StringIO()
+        with self.assertLogs(media_utilities.logger, 'DEBUG') as logs, contextlib.redirect_stdout(printed):
+            media_utilities.delete_old_files_in_cache(self.folder.name)
+        self.assertEqual(printed.getvalue(), '')
+        self.assertEqual(logs.output, ['DEBUG:whatsapp_wrapper.media_utilities:Deleted old file: old.ogg'])
+
+    def test_a_missing_cache_folder_is_logged_not_printed(self):
+        printed = io.StringIO()
+        with self.assertLogs(media_utilities.logger, 'WARNING') as logs, contextlib.redirect_stdout(printed):
+            media_utilities.delete_old_files_in_cache(os.path.join(self.folder.name, 'gone'))
+        self.assertEqual(printed.getvalue(), '')
+        self.assertEqual(logs.output, ['WARNING:whatsapp_wrapper.media_utilities:Cache directory does not exist.'])
+
     def test_files_older_than_a_week_go_and_newer_ones_stay(self):
         self.clean()
         self.assertFalse(os.path.exists(self.old))
