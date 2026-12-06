@@ -38,7 +38,7 @@ The database is optional. Without a `DatabaseConfig`, `WhatsAppAPI` warns once a
 every save warns, without the message, and does nothing ([`core.py:160`](../../whatsapp_wrapper/core.py)). With one,
 `_send_message` stores each sent message under its Graph id with a timestamp, unless the caller
 passes `save_to_db=False`. Collection names are constants at the top of `whatsapp_db.py`
-([`whatsapp_db.py:24`](../../whatsapp_wrapper/whatsapp_db.py)).
+([`whatsapp_db.py:26`](../../whatsapp_wrapper/whatsapp_db.py)).
 
 ## Errors and warnings
 
@@ -54,7 +54,7 @@ passes `save_to_db=False`. Collection names are constants at the top of `whatsap
 - What the library does on its own, such as the cache cleanup, goes to its module's
   `logger = logging.getLogger(__name__)` ([`media_utilities.py:9`](../../whatsapp_wrapper/media_utilities.py)),
   at `debug` for routine and `warning` for the unexpected. The app chooses what to show; new code never
-  prints (the one `print()` left is anti-pattern 6 below).
+  prints.
 
 ## Media and audio
 
@@ -84,7 +84,6 @@ the error goes up.
 Found in the code today. Do not copy them; each one is removed in its own pull request, which
 deletes its line here.
 
-6. **`print()` instead of a warning or a log** ([`whatsapp_db.py:66`](../../whatsapp_wrapper/whatsapp_db.py)).
 11. **Three stub builders that only raise `NotImplementedError`**, one with a TODO
     ([`message_object.py:216`](../../whatsapp_wrapper/message_object.py)).
 13. **The banned list is read from the database on every access** of `banned_users`
