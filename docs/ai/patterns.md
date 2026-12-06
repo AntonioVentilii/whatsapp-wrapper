@@ -79,10 +79,6 @@ deletes its line here.
    a document or a video with a caption fails.
 3. **A link is told from an id by `'https' in`** the string
    ([`message_object.py:118`](../../whatsapp_wrapper/message_object.py)), not by its scheme.
-4. **`request()` replaces a failed answer with `None`**
-   ([`core.py:142`](../../whatsapp_wrapper/core.py)): it keeps the bound error handler's result,
-   which is always `None`, so a handler that does not raise hands `None` to callers that call
-   `.json()` on it.
 5. **A bare `Exception` is raised** by the default error handler and the media download
    ([`core.py:39`](../../whatsapp_wrapper/core.py), [`core.py:160`](../../whatsapp_wrapper/core.py));
    the library has no exception type of its own.
