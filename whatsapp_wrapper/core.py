@@ -31,11 +31,11 @@ def to_italic(text: str) -> str:
 
 
 def _format_text(text: str | None, *, bold: bool, italic: bool) -> str | None:
-    # The send_* methods' own bold and italic flags, turned into markers in one place: bold first, so both give
-    # _*text*_. Private, so the flags stay those of the public send_* methods and no new API takes them.
-    if bold:
+    # The send_* methods' own bold and italic flags, as markers in one place: bold first, so both give _*text*_;
+    # a media sent without a caption has none. Private: the flags stay the public send_* methods' own.
+    if bold and text is not None:
         text = to_bold(text)
-    if italic:
+    if italic and text is not None:
         text = to_italic(text)
     return text
 
@@ -129,12 +129,12 @@ class WhatsAppAPI:
             raise ValueError(f"Invalid method: {method}")
         elif method == 'GET':
             if data:
-                raise ValueError(f"Data is not allowed for GET requests")  # noqa: F541
+                raise ValueError("Data is not allowed for GET requests")
         elif method == 'POST':
             if params:
-                raise ValueError(f"Params is not allowed for POST requests")  # noqa: F541
+                raise ValueError("Params is not allowed for POST requests")
             if not data:
-                raise ValueError(f"Data is required for POST requests")  # noqa: F541
+                raise ValueError("Data is required for POST requests")
 
         base_url = base_url or self.base_url
         url = f"{base_url}/{uri}"

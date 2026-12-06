@@ -51,12 +51,16 @@ passes `save_to_db=False`. Collection names are constants at the top of `whatsap
 - A wrong argument raises `ValueError` with what was wrong ([`core.py:129`](../../whatsapp_wrapper/core.py)).
 - Something the caller should know but that is not an error is a `warnings.warn(..., WhatsAppAPIWarning)`
   ([`core.py:64`](../../whatsapp_wrapper/core.py)).
+- What the library does on its own, such as the cache cleanup, goes to its module's
+  `logger = logging.getLogger(__name__)` ([`media_utilities.py:9`](../../whatsapp_wrapper/media_utilities.py)),
+  at `debug` for routine and `warning` for the unexpected. The app chooses what to show; new code never
+  prints (the one `print()` left is anti-pattern 6 below).
 
 ## Media and audio
 
 `get_media(media_id)` ([`core.py:177`](../../whatsapp_wrapper/core.py)) asks Graph for the URL and
 MIME type, refuses a type WhatsApp does not support, downloads, and saves to the cache with a random
-name and the type's extension ([`media_utilities.py:54`](../../whatsapp_wrapper/media_utilities.py)).
+name and the type's extension ([`media_utilities.py:57`](../../whatsapp_wrapper/media_utilities.py)).
 It returns the file path. ffmpeg runs as a list of arguments, never through a shell, with
 `check=True` and a time limit, `AUDIO_CONVERSION_TIMEOUT_SECONDS`
 ([`audio_utilities.py:32`](../../whatsapp_wrapper/audio_utilities.py)); a run over it is stopped
@@ -76,8 +80,7 @@ the error goes up.
 Found in the code today. Do not copy them; each one is removed in its own pull request, which
 deletes its line here.
 
-6. **`print()` instead of a warning or a log** ([`media_utilities.py:36`](../../whatsapp_wrapper/media_utilities.py),
-   48, [`whatsapp_db.py:132`](../../whatsapp_wrapper/whatsapp_db.py)).
+6. **`print()` instead of a warning or a log** ([`whatsapp_db.py:132`](../../whatsapp_wrapper/whatsapp_db.py)).
 11. **Three stub builders that only raise `NotImplementedError`**, one with a TODO
     ([`message_object.py:221`](../../whatsapp_wrapper/message_object.py)).
 13. **The banned list is read from the database on every access** of `banned_users`
@@ -87,4 +90,3 @@ deletes its line here.
 16. **Boolean flag parameters** switch what a function does (`bold`, `italic`, `save_to_db`,
     `each_line`, `raise_error`, `chain_mode`, ...). They are public API and stay; do not add new ones
     (rule 9 of the standard).
-17. **f-strings with nothing to fill** ([`core.py:132`](../../whatsapp_wrapper/core.py), 135, 137).

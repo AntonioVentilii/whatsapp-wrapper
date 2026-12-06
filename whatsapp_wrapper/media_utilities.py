@@ -1,9 +1,12 @@
+import logging
 import os
 import uuid
 from datetime import datetime, timedelta
 from mimetypes import guess_extension
 
 from .configs import CACHE_DIR
+
+logger = logging.getLogger(__name__)
 
 supported_types = {
     'audio': ['audio/aac', 'audio/mp4', 'audio/mpeg', 'audio/amr', 'audio/ogg'],
@@ -33,7 +36,7 @@ def delete_old_files_in_cache(cache_dir: str = None):
     cache_dir = cache_dir or CACHE_DIR
 
     if not os.path.exists(cache_dir):
-        print("Cache directory does not exist.")
+        logger.warning('Cache directory does not exist.')
         return
 
     threshold_date = datetime.now() - timedelta(weeks=1)
@@ -45,7 +48,7 @@ def delete_old_files_in_cache(cache_dir: str = None):
             file_date = datetime.fromtimestamp(os.path.getmtime(file_path))
             if file_date < threshold_date:
                 os.remove(file_path)
-                print(f"Deleted old file: {filename}")
+                logger.debug('Deleted old file: %s', filename)
         except FileNotFoundError:
             # Another save, cleaning the cache at the same time, got to this file first.
             continue
