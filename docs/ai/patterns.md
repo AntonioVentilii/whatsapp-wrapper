@@ -10,7 +10,7 @@ or its two shortcuts `get_request` and `post_request` ([`core.py:153`](../../wha
 It checks the method (GET with params, POST with a JSON body), builds the URL from `base_url`
 (default `BASE_URL/version`), sends the bearer token, passes `REQUEST_TIMEOUT_SECONDS`, and hands
 any answer that is not 200 to the error handler. A message goes to `mobile_url` + `messages`
-through `_send_message` ([`core.py:191`](../../whatsapp_wrapper/core.py)).
+through `_send_message` ([`core.py:192`](../../whatsapp_wrapper/core.py)).
 
 The one call that does not go through `request()` is the media download, `get_media_data`
 ([`core.py:164`](../../whatsapp_wrapper/core.py)): it fetches a URL Meta returned, not a Graph path.
@@ -19,7 +19,7 @@ It still passes the bearer token and the timeout.
 ## A message
 
 A `send_*` method builds the payload with `MessageObject`, sends it and returns Graph's answer with
-the payload under `data` ([`core.py:212`](../../whatsapp_wrapper/core.py)):
+the payload under `data` ([`core.py:213`](../../whatsapp_wrapper/core.py)):
 
 ```python
 message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
@@ -35,7 +35,7 @@ each builder adds `type` and its own block. Media builders share `_media`
 ## Saving to the database
 
 The database is optional. Without a `DatabaseConfig`, `WhatsAppAPI` warns once at construction and
-every save warns and does nothing ([`core.py:184`](../../whatsapp_wrapper/core.py)). With one,
+every save warns, without the message, and does nothing ([`core.py:184`](../../whatsapp_wrapper/core.py)). With one,
 `_send_message` stores each sent message under its Graph id with a timestamp, unless the caller
 passes `save_to_db=False`. Collection names are constants at the top of `whatsapp_db.py`
 ([`whatsapp_db.py:20`](../../whatsapp_wrapper/whatsapp_db.py)).

@@ -183,7 +183,8 @@ class WhatsAppAPI:
 
     def save_message_to_db(self, data: dict, wa_id: str):
         if self.db is None:
-            txt = f"Database configuration is not provided. Message {data} will not be saved."
+            # The message is the recipient's number and its text, and apps log warnings: it stays out.
+            txt = "Database configuration is not provided. The message will not be saved."
             warnings.warn(txt, WhatsAppAPIWarning)
         else:
             self.db.add_chat_message(data, wa_id)
