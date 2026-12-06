@@ -36,9 +36,9 @@ standard); add a line here when you add something others could use.
 | Name | Line | What |
 | ---- | ---- | ---- |
 | `MessageObject(to, reply_to_message_id)` | [`message_object.py:6`](../../whatsapp_wrapper/message_object.py) | The payload builder |
-| `.base_data` | [`message_object.py:61`](../../whatsapp_wrapper/message_object.py) | Fields every payload shares, with the reply context |
-| `.media(media_type, media_id_or_url, caption, filename)` | [`message_object.py:103`](../../whatsapp_wrapper/message_object.py) | Any media payload, by its type; `audio`, `document`, `image`, `sticker` and `video` call it |
-| `.text`, `.reaction`, `.audio`, `.document`, `.image`, `.sticker`, `.video`, `.location` | [`message_object.py:73`](../../whatsapp_wrapper/message_object.py) | One builder per message type |
+| `.base_data` | [`message_object.py:62`](../../whatsapp_wrapper/message_object.py) | Fields every payload shares, with the reply context |
+| `.media(media_type, media_id_or_url, caption, filename)` | [`message_object.py:104`](../../whatsapp_wrapper/message_object.py) | Any media payload, by its type; `audio`, `document`, `image`, `sticker` and `video` call it |
+| `.text`, `.reaction`, `.audio`, `.document`, `.image`, `.sticker`, `.video`, `.location` | [`message_object.py:74`](../../whatsapp_wrapper/message_object.py) | One builder per message type |
 
 ## Media and audio
 

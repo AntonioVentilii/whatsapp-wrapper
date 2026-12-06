@@ -16,6 +16,7 @@ class MessageObject:
         base_data: Returns the base data structure for a message.
         text: Constructs a text message payload.
         reaction: Constructs a reaction message payload.
+        media: Constructs a media message payload of any media type.
         audio: Constructs an audio message payload.
         document: Constructs a document message payload.
         image: Constructs an image message payload.
