@@ -27,13 +27,17 @@ no line starts with `Test:` or `Fix:`.
 
 ## CI
 
-Four workflows:
+Five workflows:
 
 - [`ci.yml`](../../.github/workflows/ci.yml), on every pull request and on pushes to `main`: the
   `quality-gate` job below, and `unit-tests`, the tests on the oldest and the newest Python the
   library supports ([`testing.md`](./testing.md)). Its token can only read the repository.
 - [`pr-title.yml`](../../.github/workflows/pr-title.yml), on every pull request: the job
   "Conventional PR title" above.
+- [`format.yml`](../../.github/workflows/format.yml), on every pull request: runs `ruff format .` and,
+  on a branch of this repository, commits what it changed to the branch with the release bot's token,
+  so CI runs again on the formatted commit. On a pull request from a fork it only fails when the code
+  is not formatted.
 - [`release-please.yml`](../../.github/workflows/release-please.yml), on every push to `main`: opens
   or updates the release pull request, and tags `vX.Y.Z` when it merges.
 - [`publish-to-pypi.yml`](../../.github/workflows/publish-to-pypi.yml): on a `v*` tag it builds the
@@ -53,9 +57,9 @@ Set at today's code; it only gets stricter.
   boolean flag parameters, no commented-out code; strings in single quotes. The limits are in
   `ruff.toml`.
 - **ruff format**: the layout (line breaks, indents, blank lines, trailing commas) is the formatter's,
-  set in `ruff.toml` under `[format]`. `ruff format .` writes it; CI runs `ruff format --check .`.
-  When it breaks a long signature one parameter per line, a baseline `noqa` goes on the line ruff
-  reports.
+  set in `ruff.toml` under `[format]`. `ruff format .` writes it, `format.yml` commits it to a pull
+  request's branch, and CI runs `ruff format --check .`. When it breaks a long signature one parameter
+  per line, a baseline `noqa` goes on the line ruff reports.
 - **jscpd** ([`.jscpd.json`](../../.jscpd.json)): no duplicated Python (threshold 0%).
 - **File length**: 300 lines per Python file; a file over it today has its own cap, its length today, in
   [`check-file-length.sh`](../../.github/scripts/check-file-length.sh).
