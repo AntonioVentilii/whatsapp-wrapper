@@ -169,8 +169,7 @@ class WhatsAppDB(FirestoreDB):
         Returns:
             dict: The filtered chat document data.
         """
-        chat = self.get_chat(wa_id)
-        return {message_id: message for message_id, message in chat.items()
+        return {message_id: message for message_id, message in self.get_chat(wa_id).items()
                 if any(message_matches(message, *chat_filter) for chat_filter in filters)}
 
     def list_banned_user_names(self) -> list[str]:

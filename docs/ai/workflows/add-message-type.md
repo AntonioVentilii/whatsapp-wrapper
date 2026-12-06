@@ -1,6 +1,6 @@
 # Add a message type or a send method
 
-As `send_reaction` and the media senders were added ([`core.py:183`](../../../whatsapp_wrapper/core.py)).
+As `send_reaction` and the media senders were added ([`core.py:179`](../../../whatsapp_wrapper/core.py)).
 
 1. Read Meta's payload for the type in the
    [messages reference](https://developers.facebook.com/docs/whatsapp/cloud-api/reference/messages).

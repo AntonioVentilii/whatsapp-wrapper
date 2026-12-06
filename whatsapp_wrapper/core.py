@@ -7,7 +7,7 @@ import warnings
 import requests
 from requests import Response
 
-from .configs import BASE_URL, LAST_API_VERSION, REQUEST_TIMEOUT_SECONDS
+from .configs import BASE_URL, LAST_API_VERSION, MESSAGING_PRODUCT, REQUEST_TIMEOUT_SECONDS
 from .exceptions import WhatsAppAPIError, WhatsAppAPIWarning
 from .media_utilities import check_media_type_supported, save_media_to_temp_cache
 from .message_object import MessageObject
@@ -84,12 +84,8 @@ class WhatsAppAPI:
         not_yet_banned = [x for x in user_ids if x not in banned]
         if self.db:
             for user_id in not_yet_banned:
-                data = {
-                    'phone_number_id': user_id,
-                    'reason': reason,
-                    'timestamp': time.time(),
-                }
-                self.db.add_banned_user(data, user_id)
+                self.db.add_banned_user({'phone_number_id': user_id, 'reason': reason, 'timestamp': time.time()},
+                                        user_id)
         else:
             self._banned_users += not_yet_banned
 
@@ -167,7 +163,7 @@ class WhatsAppAPI:
 
     def mark_as_read(self, message_id: str) -> dict:
         data = {
-            'messaging_product': 'whatsapp',
+            'messaging_product': MESSAGING_PRODUCT,
             'status': 'read',
             'message_id': message_id,
         }
