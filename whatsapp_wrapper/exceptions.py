@@ -1,5 +1,5 @@
 class WhatsAppAPIWarning(Warning):
-    pass
+    """Something the caller should know that is not an error, such as a message not saved."""
 
 
 class WhatsAppAPIError(Exception):
