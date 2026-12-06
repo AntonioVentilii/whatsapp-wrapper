@@ -64,12 +64,9 @@ def find_message_chain(messages: dict, message_id: str) -> list[dict]:
         messages (dict): A dictionary containing all messages.
         message_id (str): The ID of the message from which to start the chain.
 
-    Raises:
-        ValueError: If the message ID is not found in the provided messages.
-
     Returns:
         list[dict]: A list of dictionaries representing the message chain, ordered from the first message to the
-            specified one.
+            specified one. The chain stops at a message that is missing or is not a text, which is left out.
     """
     if message_id not in messages:
         return []
@@ -91,8 +88,6 @@ def find_message_chain(messages: dict, message_id: str) -> list[dict]:
     if 'context' in message:
         context = message['context']
         next_message_id = context.get('id', context.get('message_id'))
-        if message_id is None:
-            raise ValueError(f"Message ID not found in context for message {message_id}")
         previous_messages = find_message_chain(messages, next_message_id)
         result = previous_messages + result
 

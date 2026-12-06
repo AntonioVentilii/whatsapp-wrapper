@@ -1,0 +1,39 @@
+import unittest
+
+from whatsapp_wrapper.whatsapp_db import find_message_chain
+
+
+def text(body: str, timestamp: int, reply_to: dict = None) -> dict:
+    message = {'type': 'text', 'text': {'body': body}, 'from': '39123', 'timestamp': timestamp}
+    if reply_to is not None:
+        message['context'] = reply_to
+    return message
+
+
+class MessageChainTest(unittest.TestCase):
+    def test_a_chain_runs_from_the_first_message_to_the_last(self):
+        messages = {
+            'a': text('one', 1),
+            'b': text('two', 2, {'id': 'a'}),
+            'c': text('three', 3, {'message_id': 'b'}),
+        }
+        self.assertEqual([m['body'] for m in find_message_chain(messages, 'c')], ['one', 'two', 'three'])
+
+    def test_a_missing_message_is_an_empty_chain(self):
+        self.assertEqual(find_message_chain({}, 'a'), [])
+
+    def test_a_reply_to_a_message_not_kept_stops_the_chain(self):
+        messages = {'b': text('two', 2, {'id': 'gone'})}
+        self.assertEqual([m['body'] for m in find_message_chain(messages, 'b')], ['two'])
+
+    def test_a_context_without_an_id_stops_the_chain(self):
+        messages = {'b': text('two', 2, {})}
+        self.assertEqual([m['body'] for m in find_message_chain(messages, 'b')], ['two'])
+
+    def test_a_reply_to_a_media_message_stops_the_chain(self):
+        messages = {'a': {'type': 'audio', 'timestamp': 1}, 'b': text('two', 2, {'id': 'a'})}
+        self.assertEqual([m['body'] for m in find_message_chain(messages, 'b')], ['two'])
+
+
+if __name__ == '__main__':
+    unittest.main()
