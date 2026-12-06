@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import functools
 import time
 import warnings
 
@@ -63,17 +64,9 @@ class WhatsAppAPI:
             warnings.warn(txt, WhatsAppAPIWarning)
         else:
             self._db = configure_database(database_config)
-        self.error_handler = self._custom_error_handler_factory(error_handler or _default_error_handler)
+        # A handler gets this client first: one of the caller's own may need it to act on the failure.
+        self.error_handler = functools.partial(error_handler or _default_error_handler, self)
         self._banned_users = []
-
-    def _custom_error_handler_factory(self, external_error_handler):
-        """Bind an external error handler to the current instance."""
-
-        def error_handler(response: Response, data: dict):
-            # Call the external error handler with self as the first argument
-            external_error_handler(self, response, data)
-
-        return error_handler
 
     @property
     def db(self) -> WhatsAppDB:
