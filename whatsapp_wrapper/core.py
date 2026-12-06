@@ -31,12 +31,9 @@ def to_italic(text: str) -> str:
 
 
 def _default_error_handler(_, response: Response, data: dict):
-    status_code = response.status_code
-    error_message = (
-        f"Request was failed with status code: {status_code}."
-        f" Data: {data}"
-    )
-    raise WhatsAppAPIError(error_message)
+    # The payload holds the recipient's number and the message text, and apps log exception messages: it stays
+    # out. A handler of the caller's own gets it, with the response.
+    raise WhatsAppAPIError(f"Request was failed with status code: {response.status_code}.")
 
 
 class WhatsAppAPI:

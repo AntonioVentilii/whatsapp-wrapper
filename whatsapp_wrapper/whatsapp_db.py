@@ -7,7 +7,7 @@ from typing import Optional, TypedDict
 
 from firestore_wrapper import FirestoreDB
 
-from .configs import CACHE_DIR
+from .configs import CACHE_DIR, open_private_for_writing
 
 
 class DatabaseConfig(TypedDict, total=False):
@@ -28,7 +28,7 @@ COLLECTIONS = [
 def encoded_credentials_to_json(encoded_str: str) -> str:
     json_data = base64.b64decode(encoded_str).decode('utf-8')
     file = os.path.join(CACHE_DIR, 'firestore_credentials.json')
-    with open(file, 'w') as json_file:
+    with open_private_for_writing(file) as json_file:
         json_file.write(json_data)
     return file
 
