@@ -10,24 +10,21 @@ def answer(status_code: int) -> mock.Mock:
 
 
 class ErrorHandlerTest(unittest.TestCase):
-    def api(self, error_handler=None) -> core.WhatsAppAPI:
-        return client(error_handler=error_handler)
-
     def test_a_handler_hears_of_a_failed_call_with_the_api_and_the_data(self):
         seen = []
-        api = self.api(lambda wa, response, data: seen.append((wa, response.status_code, data)))
+        api = client(error_handler=lambda wa, response, data: seen.append((wa, response.status_code, data)))
         with mock.patch.object(core.requests, 'request', return_value=answer(400)):
             api.post_request('messages', data={'to': '39123'})
         self.assertEqual(seen, [(api, 400, {'to': '39123'})])
 
     def test_a_handler_that_does_not_raise_leaves_metas_answer_to_the_caller(self):
         failed = answer(400)
-        api = self.api(lambda wa, response, data: None)
+        api = client(error_handler=lambda wa, response, data: None)
         with mock.patch.object(core.requests, 'request', return_value=failed):
             self.assertIs(api.get_request('media1'), failed)
 
     def test_the_default_handler_raises(self):
-        api = self.api()
+        api = client()
         with mock.patch.object(core.requests, 'request', return_value=answer(400)), \
                 self.assertRaises(Exception):
             api.get_request('media1')
