@@ -50,8 +50,7 @@ Set at today's code; it only gets stricter.
   [`requirements-dev.txt`](../../requirements-dev.txt)): pyflakes and pycodestyle, lines of 120,
   and for every function: complexity, branches, returns, statements, arguments, nesting depth, no
   boolean flag parameters, no commented-out code. The limits are in `ruff.toml`.
-- **jscpd** ([`.jscpd.json`](../../.jscpd.json)): no more duplicated Python than today (threshold
-  1.62%, the `send_*` methods' bold and italic block).
+- **jscpd** ([`.jscpd.json`](../../.jscpd.json)): no duplicated Python (threshold 0%).
 - **File length**: 300 lines per Python file; a file over it today has its own cap, its length today, in
   [`check-file-length.sh`](../../.github/scripts/check-file-length.sh).
 
