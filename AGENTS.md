@@ -20,8 +20,10 @@ Things that are not obvious from the code:
   `mobile_url`, `MessageObject`, `get_ffmpeg_path` and `convert_audio_to_mp3`. A change to a public
   name or signature breaks them: keep the old one working, or say so in the pull request.
 - **A `v*` tag is a release.** [`publish-to-pypi.yml`](./.github/workflows/publish-to-pypi.yml)
-  builds and uploads to PyPI the commit a `v*` tag points to. The version lives only in
-  [`setup.py`](./setup.py) and goes up in a pull request of its own; tagging is Antonio's call.
+  builds and uploads to PyPI the commit a `v*` tag points to. release-please keeps a
+  `chore(release): vX.Y.Z` pull request open with the version in [`setup.py`](./setup.py) and the
+  changelog; when Antonio merges it, it tags the release. Pull request titles are conventional
+  commits, since they become the changelog.
 - **Every Graph API call, media download and ffmpeg run has a time limit**, `REQUEST_TIMEOUT_SECONDS`
   and `AUDIO_CONVERSION_TIMEOUT_SECONDS` ([`configs.py`](./whatsapp_wrapper/configs.py)). A new call
   passes the one that fits. Firestore calls in `WhatsAppDB` go through `firestore-wrapper` and have no
@@ -64,6 +66,8 @@ Audio conversion needs ffmpeg, on `PATH` or installed with `ffdl install` (from 
 | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) | The quality gate on every pull request |
 | [`.github/scripts/check-file-length.sh`](./.github/scripts/check-file-length.sh) | The file-length check and its per-file caps |
 | [`.github/workflows/publish-to-pypi.yml`](./.github/workflows/publish-to-pypi.yml) | Build and upload to PyPI on a `v*` tag |
+| [`.github/workflows/release-please.yml`](./.github/workflows/release-please.yml), [`release-please-config.json`](./release-please-config.json) | The release pull request, the tag and the changelog |
+| [`.github/workflows/pr-title.yml`](./.github/workflows/pr-title.yml) | A pull request title must be a conventional commit |
 
 More in [`docs/ai/structure.md`](./docs/ai/structure.md).
 

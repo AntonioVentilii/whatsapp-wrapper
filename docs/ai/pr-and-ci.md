@@ -6,15 +6,17 @@ One purpose per pull request, whatever its size, and pull requests that start in
 
 ## Title
 
-Conventional Commits, as in the first commits of the history: `type(scope): imperative sentence`,
-with `type` one of `feat`, `fix`, `refactor`, `docs`, `test`, `ci`, `chore`, and the module as the
-optional scope:
+Conventional Commits: `type(scope): imperative sentence`, with `type` one of the
+`changelog-sections` in [`release-please-config.json`](../../release-please-config.json) and the
+module as the optional scope. The squash merge makes the title the commit on `main` and
+release-please builds the changelog from it, so [`pr-title.yml`](../../.github/workflows/pr-title.yml)
+fails a pull request whose title is not one:
 
 - `fix(media): ...`
 - `refactor(core): ...`
 - `docs(ai): ...`
 
-A release is `chore(release): x.y.z` ([`workflows/release.md`](./workflows/release.md)). A title
+A release is release-please's `chore(release): vX.Y.Z` ([`workflows/release.md`](./workflows/release.md)). A title
 that needs "and" between two things is two pull requests.
 
 ## Body
@@ -25,10 +27,14 @@ no line starts with `Test:` or `Fix:`.
 
 ## CI
 
-Two workflows:
+Four workflows:
 
 - [`ci.yml`](../../.github/workflows/ci.yml), on every pull request and on pushes to `main`: the
   `quality-gate` job below. Its token can only read the repository.
+- [`pr-title.yml`](../../.github/workflows/pr-title.yml), on every pull request: the job
+  "Conventional PR title" above.
+- [`release-please.yml`](../../.github/workflows/release-please.yml), on every push to `main`: opens
+  or updates the release pull request, and tags `vX.Y.Z` when it merges.
 - [`publish-to-pypi.yml`](../../.github/workflows/publish-to-pypi.yml): on a `v*` tag it builds the
   package with Python 3.11 and uploads it to PyPI.
 
@@ -64,4 +70,5 @@ loosen a threshold to get to green (rule 11 of the standard): change the code.
 ## Merging
 
 Antonio merges every pull request by hand: never merge, never turn on auto-merge. A merge does not
-publish: only a `v*` tag does.
+publish: only a `v*` tag does, and release-please makes one only when Antonio merges its release pull
+request.
