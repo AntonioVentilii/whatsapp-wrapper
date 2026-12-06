@@ -58,7 +58,9 @@ passes `save_to_db=False`. Collection names are constants at the top of `whatsap
 MIME type, refuses a type WhatsApp does not support, downloads, and saves to the cache with a random
 name and the type's extension ([`media_utilities.py:54`](../../whatsapp_wrapper/media_utilities.py)).
 It returns the file path. ffmpeg runs as a list of arguments, never through a shell, with
-`check=True` ([`audio_utilities.py:22`](../../whatsapp_wrapper/audio_utilities.py)).
+`check=True` and a time limit, `AUDIO_CONVERSION_TIMEOUT_SECONDS`
+([`audio_utilities.py:24`](../../whatsapp_wrapper/audio_utilities.py)); a run over it is stopped
+and raises `subprocess.TimeoutExpired`.
 
 ## Style
 
@@ -78,15 +80,15 @@ deletes its line here.
    do it.
 6. **`print()` instead of a warning or a log** ([`media_utilities.py:36`](../../whatsapp_wrapper/media_utilities.py),
    48, [`whatsapp_db.py:115`](../../whatsapp_wrapper/whatsapp_db.py)).
-8. **ffmpeg runs with no time limit** ([`audio_utilities.py:22`](../../whatsapp_wrapper/audio_utilities.py)):
-   a stuck conversion holds its thread for good, and a failed one leaves a partial output file.
+8. **A failed ffmpeg run leaves its partial output file**
+   ([`audio_utilities.py:24`](../../whatsapp_wrapper/audio_utilities.py)).
 11. **Three stub builders that only raise `NotImplementedError`**, one with a TODO
     ([`message_object.py:221`](../../whatsapp_wrapper/message_object.py)).
 12. **`get_filtered_chat` is one deep loop** of type juggling and six operator branches
     ([`whatsapp_db.py:212`](../../whatsapp_wrapper/whatsapp_db.py)).
 13. **The banned list is read from the database on every access** of `banned_users`
     ([`core.py:84`](../../whatsapp_wrapper/core.py)).
-14. **Importing `configs` creates the cache folder** ([`configs.py:12`](../../whatsapp_wrapper/configs.py)),
+14. **Importing `configs` creates the cache folder** ([`configs.py:17`](../../whatsapp_wrapper/configs.py)),
     a side effect at import time.
 15. **The runtime dependencies are written twice**, in `install_requires` and `requirements.txt`,
     and `requirements.txt` mixes in the build tools (`wheel`, `twine`).

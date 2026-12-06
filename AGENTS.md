@@ -22,14 +22,15 @@ Things that are not obvious from the code:
 - **A `v*` tag is a release.** [`publish-to-pypi.yml`](./.github/workflows/publish-to-pypi.yml)
   builds and uploads to PyPI the commit a `v*` tag points to. The version lives only in
   [`setup.py`](./setup.py) and goes up in a pull request of its own; tagging is Antonio's call.
-- **Every Graph API call and media download has a timeout**, `REQUEST_TIMEOUT_SECONDS`
-  ([`configs.py:10`](./whatsapp_wrapper/configs.py)). A new `requests` call passes it too. Firestore
-  calls in `WhatsAppDB` go through `firestore-wrapper` and have no timeout of ours.
+- **Every Graph API call, media download and ffmpeg run has a time limit**, `REQUEST_TIMEOUT_SECONDS`
+  and `AUDIO_CONVERSION_TIMEOUT_SECONDS` ([`configs.py`](./whatsapp_wrapper/configs.py)). A new call
+  passes the one that fits. Firestore calls in `WhatsAppDB` go through `firestore-wrapper` and have no
+  timeout of ours.
 - **The error handler decides what a failed call does.** `request()` hands every non-200 answer to
   `error_handler(api, response, data)` ([`core.py:141`](./whatsapp_wrapper/core.py)); the default
   raises. When the handler does not raise, `request()` returns Meta's answer as it came.
 - **Downloaded media lands in a cache folder** under the system temp dir, `CACHE_DIR`
-  ([`configs.py:12`](./whatsapp_wrapper/configs.py)); each save deletes the files older than a week
+  ([`configs.py:17`](./whatsapp_wrapper/configs.py)); each save deletes the files older than a week
   ([`media_utilities.py:32`](./whatsapp_wrapper/media_utilities.py)). Callers delete what they are done with.
 - **Python 3.8 and later** (`python_requires` in `setup.py`): modules that use `X | Y` or `list[str]`
   in annotations start with `from __future__ import annotations`.
@@ -57,7 +58,7 @@ Audio conversion needs ffmpeg, on `PATH` or installed with `ffdl install` (from 
 | [`whatsapp_wrapper/media_utilities.py`](./whatsapp_wrapper/media_utilities.py) | Supported MIME types, the media cache |
 | [`whatsapp_wrapper/audio_utilities.py`](./whatsapp_wrapper/audio_utilities.py) | Finding ffmpeg, converting audio |
 | [`whatsapp_wrapper/whatsapp_db.py`](./whatsapp_wrapper/whatsapp_db.py) | `WhatsAppDB` on Firestore: chats, banned users, conversations |
-| [`whatsapp_wrapper/configs.py`](./whatsapp_wrapper/configs.py) | Graph API URL and version, the timeout, `CACHE_DIR` |
+| [`whatsapp_wrapper/configs.py`](./whatsapp_wrapper/configs.py) | Graph API URL and version, the timeouts, `CACHE_DIR` |
 | [`whatsapp_wrapper/exceptions.py`](./whatsapp_wrapper/exceptions.py) | `WhatsAppAPIWarning`, `WhatsAppAPIError` |
 | [`tests/`](./tests/) | Unit tests, `unittest`, network mocked |
 | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) | The quality gate on every pull request |

@@ -10,7 +10,8 @@ standard); add a line here when you add something others could use.
 | `BASE_URL` | [`configs.py:4`](../../whatsapp_wrapper/configs.py) | `https://graph.facebook.com` |
 | `LAST_API_VERSION` | [`configs.py:6`](../../whatsapp_wrapper/configs.py) | The Graph API version used unless the caller passes one |
 | `REQUEST_TIMEOUT_SECONDS` | [`configs.py:10`](../../whatsapp_wrapper/configs.py) | Timeout of every Graph call and media download |
-| `CACHE_DIR` | [`configs.py:12`](../../whatsapp_wrapper/configs.py) | Where downloaded media and decoded credentials are written |
+| `AUDIO_CONVERSION_TIMEOUT_SECONDS` | [`configs.py:15`](../../whatsapp_wrapper/configs.py) | Time limit of one ffmpeg conversion |
+| `CACHE_DIR` | [`configs.py:17`](../../whatsapp_wrapper/configs.py) | Where downloaded media and decoded credentials are written |
 
 ## Sending: `core.py`
 
@@ -44,9 +45,9 @@ standard); add a line here when you add something others could use.
 | `check_media_type_supported` | [`media_utilities.py:25`](../../whatsapp_wrapper/media_utilities.py) | Is a MIME type supported (or raise) |
 | `delete_old_files_in_cache` | [`media_utilities.py:32`](../../whatsapp_wrapper/media_utilities.py) | Deletes cache files older than a week |
 | `save_media_to_temp_cache` | [`media_utilities.py:54`](../../whatsapp_wrapper/media_utilities.py) | Writes bytes to a new file in the cache, returns its path |
-| `get_ffmpeg_path` | [`audio_utilities.py:8`](../../whatsapp_wrapper/audio_utilities.py) | ffmpeg on `PATH`, else the one `ffdl install` put down |
-| `convert_audio(input, output)` | [`audio_utilities.py:16`](../../whatsapp_wrapper/audio_utilities.py) | Any audio to the format of the output's extension |
-| `convert_audio_to_mp3`, `convert_ogg_to_mp3` | [`audio_utilities.py:28`](../../whatsapp_wrapper/audio_utilities.py) | To mp3 next to the input; the second is an old name kept for callers |
+| `get_ffmpeg_path` | [`audio_utilities.py:10`](../../whatsapp_wrapper/audio_utilities.py) | ffmpeg on `PATH`, else the one `ffdl install` put down |
+| `convert_audio(input, output)` | [`audio_utilities.py:18`](../../whatsapp_wrapper/audio_utilities.py) | Any audio to the format of the output's extension |
+| `convert_audio_to_mp3`, `convert_ogg_to_mp3` | [`audio_utilities.py:31`](../../whatsapp_wrapper/audio_utilities.py) | To mp3 next to the input; the second is an old name kept for callers |
 
 ## Database: `whatsapp_db.py`
 
