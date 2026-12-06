@@ -92,15 +92,15 @@ class WhatsAppDB(FirestoreDB):
 
     def add_chat_message(self, message: dict, wa_id: str) -> str:
         """
-         Adds a new chat message to the database under the specified WhatsApp ID.
+        Adds a new chat message to the database under the specified WhatsApp ID.
 
-         Args:
-             message (dict): The message data to add.
-             wa_id (str): The WhatsApp ID associated with the message.
+        Args:
+            message (dict): The message data to add.
+            wa_id (str): The WhatsApp ID associated with the message.
 
-         Returns:
-             str: The ID of the chat document where the message was added.
-         """
+        Returns:
+            str: The ID of the chat document where the message was added.
+        """
         return self.update_document(CHAT_COLLECTION, wa_id, {message['id']: message}, create_if_missing=True)
 
     def add_banned_user(self, data: dict, user_id: str) -> str:
