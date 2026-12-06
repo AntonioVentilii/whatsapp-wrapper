@@ -19,10 +19,11 @@ Read freely; change only when the task asks for it.
 
 | Path | Why |
 | ---- | --- |
-| `version=` in `setup.py` | The release number: it goes up only in a release pull request ([`workflows/release.md`](./workflows/release.md)). |
+| `version=` in `setup.py`, `.release-please-manifest.json`, `CHANGELOG.md` | The release number and its notes: release-please writes them in its release pull request ([`workflows/release.md`](./workflows/release.md)). Never by hand, with one exception: a line in `CHANGELOG.md`, in the release pull request, for a fix merged from a security advisory. |
 | `install_requires` in `setup.py` | The one list of runtime dependencies (`requirements.txt` installs the library from it). A new one needs Antonio's approval: every app that installs the library gets it. |
 | `python_requires` and the classifiers in `setup.py` | Which Pythons the library promises to run on. |
 | `.github/workflows/publish-to-pypi.yml` | It publishes to PyPI with the `PYPI_API_TOKEN` secret. |
+| `.github/workflows/release-please.yml`, `release-please-config.json`, `.github/workflows/pr-title.yml` | They make releases: the release-please app's token tags `v*`, and the config's `changelog-sections` are the allowed title types. |
 | `.github/workflows/ci.yml`, `.github/scripts/check-file-length.sh`, `ruff.toml`, `.jscpd.json`, `requirements-dev.txt` | The quality gate: its limits only get stricter ([`pr-and-ci.md`](./pr-and-ci.md)). |
 | [`.github/rulesets/`](../../.github/rulesets/) | The rules of `main` and of the `v*` tags. GitHub does not read these files: a change is applied with the API (`gh api -X PUT repos/AntonioVentilii/whatsapp-wrapper/rulesets/<id> --input <file>`), only with Antonio's yes, so the file and the live rules stay the same. |
 | `LICENSE` | MIT; never change it. |
@@ -36,7 +37,8 @@ Read freely; change only when the task asks for it.
 ## What an agent must ask about first
 
 - Merging anything: Antonio merges every pull request by hand.
-- Pushing a tag or publishing to PyPI: a `v*` tag is a release.
+- Pushing a tag or publishing to PyPI: a `v*` tag is a release, and release-please makes it when
+  Antonio merges the release pull request.
 - A change that breaks the public API (a removed or renamed name, a changed signature or return).
 - A new dependency, a new module or package.
 - Any call to the real Graph API or Firestore: they need real tokens and act on real chats.

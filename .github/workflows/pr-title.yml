@@ -1,0 +1,44 @@
+name: PR title
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - reopened
+      - synchronize
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    name: Conventional PR title
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: release-please-config.json
+          sparse-checkout-cone-mode: false
+
+      # The allowed types are the changelog sections of release-please-config.json: release-please
+      # silently ignores a commit of any other type.
+      - name: Validate conventional commit PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          types=$(jq -r '[."changelog-sections"[].type] | join("|")' release-please-config.json)
+          pattern="^($types)(\([-a-zA-Z0-9,._/]+\))?!?: .+$"
+
+          if [[ "$PR_TITLE" =~ $pattern ]]; then
+            echo "PR title OK."
+            exit 0
+          fi
+
+          # Keep the title off the start of a line so it cannot inject a ::workflow:: command.
+          echo "::error::PR title must be a Conventional Commit: 'type: description', 'type(scope): description', or 'type(scope)!: description' for a breaking change."
+          echo "::error::Allowed types: ${types//|/, }"
+          echo "::error::The title becomes the squashed commit message; release-please ignores unknown types, so the change would ship with no release and no changelog entry."
+          # %q escapes newlines and control characters, so the title cannot start a line of its own either.
+          printf 'Got title: %q\n' "$PR_TITLE"
+          exit 1
