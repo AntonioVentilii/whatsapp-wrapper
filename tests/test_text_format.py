@@ -33,6 +33,10 @@ class TextFormatTest(unittest.TestCase):
                 payload = sent_payload(send, '39123', 'media1', caption='note', **flags)
                 self.assertEqual(payload[media_type]['caption'], caption)
 
+    def test_a_media_without_a_caption_is_sent_without_one_whatever_the_flags(self):
+        payload = sent_payload(self.api.send_image, '39123', 'media1', bold=True, italic=True)
+        self.assertNotIn('caption', payload['image'])
+
     def test_a_text_without_flags_is_sent_as_it_is(self):
         payload = sent_payload(self.api.send_text, '39123', 'plain')
         self.assertEqual(payload['text']['body'], 'plain')
