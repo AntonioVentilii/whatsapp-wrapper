@@ -81,10 +81,6 @@ deletes its line here.
    a document or a video with a caption fails.
 3. **A link is told from an id by `'https' in`** the string
    ([`message_object.py:118`](../../whatsapp_wrapper/message_object.py)), not by its scheme.
-4. **`request()` replaces a failed answer with `None`**
-   ([`core.py:142`](../../whatsapp_wrapper/core.py)): it keeps the bound error handler's result,
-   which is always `None`, so a handler that does not raise hands `None` to callers that call
-   `.json()` on it.
 5. **A bare `Exception` is raised** by the default error handler and the media download
    ([`core.py:39`](../../whatsapp_wrapper/core.py), [`core.py:160`](../../whatsapp_wrapper/core.py));
    the library has no exception type of its own.
@@ -92,11 +88,8 @@ deletes its line here.
    48, [`whatsapp_db.py:115`](../../whatsapp_wrapper/whatsapp_db.py)).
 8. **A failed ffmpeg run leaves its partial output file**
    ([`audio_utilities.py:24`](../../whatsapp_wrapper/audio_utilities.py)).
-9. **`get_banned_user` returns `['access_token']`** of the document
-   ([`whatsapp_db.py:293`](../../whatsapp_wrapper/whatsapp_db.py)), a field banned users do not have.
-11. **Commented-out code and TODOs** ([`whatsapp_db.py:334`](../../whatsapp_wrapper/whatsapp_db.py),
-    336, [`message_object.py:222`](../../whatsapp_wrapper/message_object.py)), and three stub builders
-    that only raise `NotImplementedError` ([`message_object.py:221`](../../whatsapp_wrapper/message_object.py)).
+11. **Three stub builders that only raise `NotImplementedError`**, one with a TODO
+    ([`message_object.py:221`](../../whatsapp_wrapper/message_object.py)).
 12. **`get_filtered_chat` is one deep loop** of type juggling and six operator branches
     ([`whatsapp_db.py:212`](../../whatsapp_wrapper/whatsapp_db.py)).
 13. **The banned list is read from the database on every access** of `banned_users`
@@ -109,5 +102,3 @@ deletes its line here.
     `each_line`, `raise_error`, `chain_mode`, ...). They are public API and stay; do not add new ones
     (rule 9 of the standard).
 17. **f-strings with nothing to fill** ([`core.py:125`](../../whatsapp_wrapper/core.py), 128, 130).
-18. **The README's install line names another package** (`pip install whatsappapi`,
-    [`README.md:30`](../../README.md)).

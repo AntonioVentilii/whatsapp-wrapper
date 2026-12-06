@@ -290,7 +290,7 @@ class WhatsAppDB(FirestoreDB):
         Returns:
             dict: The data for the banned user.
         """
-        return self.get_document_data(BANNED_USERS_COLLECTION, user_id, with_id=with_id)['access_token']
+        return self.get_document_data(BANNED_USERS_COLLECTION, user_id, with_id=with_id)
 
     def get_conversation_chain(self, wa_id: str, message_id: str) -> list[dict]:
         """
@@ -324,17 +324,15 @@ class WhatsAppDB(FirestoreDB):
                 None, retrieves all messages.
 
         Returns:
-            list[dict]: A list of dictionaries representing the conversation history, sorted by timestamp.
+            list[dict]: The conversation's text messages (body, from, to, timestamp), sorted by timestamp.
         """
         if since_seconds_ago is not None and since_seconds_ago > 0:
             start_time = time.time() - since_seconds_ago
             chat = self.get_filtered_chat(wa_id, [('timestamp', '>=', start_time)])
         else:
             chat = self.get_chat(wa_id)
-        # TODO: remove the cleanup part to accept all messages
         cleaned_chat = clean_chat_data(chat)
-        chat_as_list = cleaned_chat  # list(chat.values())
-        sorted_chat = sorted(chat_as_list, key=lambda x: int(x['timestamp']))
+        sorted_chat = sorted(cleaned_chat, key=lambda x: int(x['timestamp']))
         return sorted_chat
 
     def get_conversation(self, wa_id: str, since_seconds_ago: int = None, chain_mode: bool = False,  # noqa: FBT001, FBT002
