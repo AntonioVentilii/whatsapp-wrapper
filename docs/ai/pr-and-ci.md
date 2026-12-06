@@ -36,8 +36,9 @@ Five workflows:
   "Conventional PR title" above.
 - [`format.yml`](../../.github/workflows/format.yml), on every pull request: runs `ruff format .` and,
   on a branch of this repository, commits what it changed to the branch with the release bot's token,
-  so CI runs again on the formatted commit. On a pull request from a fork it only fails when the code
-  is not formatted.
+  so CI runs again on the formatted commit. The token lives only in a second job that runs nothing
+  from the pull request: it applies the first job's patch, commits and pushes. On a pull request from
+  a fork it only fails when the code is not formatted.
 - [`release-please.yml`](../../.github/workflows/release-please.yml), on every push to `main`: opens
   or updates the release pull request, and tags `vX.Y.Z` when it merges.
 - [`publish-to-pypi.yml`](../../.github/workflows/publish-to-pypi.yml): on a `v*` tag it builds the
