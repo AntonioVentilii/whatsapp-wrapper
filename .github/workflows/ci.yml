@@ -30,3 +30,23 @@ jobs:
 
       - name: Keep files short
         run: bash .github/scripts/check-file-length.sh
+
+  unit-tests:
+    # 22.04: setup-python has no Python 3.8 for newer runners.
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        # The oldest Python the library promises (python_requires in setup.py) and the newest it lists.
+        python-version: ['3.8', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install the library and its dependencies
+        run: pip install -e .
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t .

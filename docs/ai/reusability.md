@@ -20,14 +20,15 @@ standard); add a line here when you add something others could use.
 | ---- | ---- | ---- |
 | `wrap_text(text, wrap)` | [`core.py:16`](../../whatsapp_wrapper/core.py) | Wraps each line of a text in a marker |
 | `to_bold`, `to_italic` | [`core.py:25`](../../whatsapp_wrapper/core.py) | WhatsApp's `*bold*` and `_italic_`, line by line |
-| `WhatsAppAPI` | [`core.py:39`](../../whatsapp_wrapper/core.py) | The client: `mobile_id`, token, Graph version, optional database and error handler |
-| `.request`, `.get_request`, `.post_request` | [`core.py:115`](../../whatsapp_wrapper/core.py) | Any Graph call, with token, timeout and error handler |
-| `.base_url`, `.mobile_url`, `.headers` | [`core.py:104`](../../whatsapp_wrapper/core.py) | The Graph URL with version, the phone number's URL, the bearer header |
-| `.get_media`, `.get_media_details`, `.get_media_data`, `.get_media_file` | [`core.py:149`](../../whatsapp_wrapper/core.py) | Media by id: metadata, bytes, a file in the cache |
-| `.mark_as_read` | [`core.py:194`](../../whatsapp_wrapper/core.py) | Blue ticks on a received message |
-| `.send_text`, `.send_reaction`, `.send_audio`, `.send_document`, `.send_image`, `.send_sticker`, `.send_video` | [`core.py:203`](../../whatsapp_wrapper/core.py) | One per message type; each returns Graph's answer with the payload under `data` |
-| `.save_message_to_db` | [`core.py:174`](../../whatsapp_wrapper/core.py) | Stores a message, or warns without a database |
-| `.ban_users`, `.banned_users`, `.get_db_banned_users` | [`core.py:73`](../../whatsapp_wrapper/core.py) | Banned users, in memory or in the database |
+| `_format_text(text, *, bold, italic)` | [`core.py:33`](../../whatsapp_wrapper/core.py) | The `send_*` methods' `bold` and `italic`, private: bold first, then italic; a `None` caption stays `None` |
+| `WhatsAppAPI` | [`core.py:49`](../../whatsapp_wrapper/core.py) | The client: `mobile_id`, token, Graph version, optional database and error handler |
+| `.request`, `.get_request`, `.post_request` | [`core.py:125`](../../whatsapp_wrapper/core.py) | Any Graph call, with token, timeout and error handler |
+| `.base_url`, `.mobile_url`, `.headers` | [`core.py:114`](../../whatsapp_wrapper/core.py) | The Graph URL with version, the phone number's URL, the bearer header |
+| `.get_media`, `.get_media_details`, `.get_media_data`, `.get_media_file` | [`core.py:159`](../../whatsapp_wrapper/core.py) | Media by id: metadata, bytes, a file in the cache |
+| `.mark_as_read` | [`core.py:204`](../../whatsapp_wrapper/core.py) | Blue ticks on a received message |
+| `.send_text`, `.send_reaction`, `.send_audio`, `.send_document`, `.send_image`, `.send_sticker`, `.send_video` | [`core.py:213`](../../whatsapp_wrapper/core.py) | One per message type; each returns Graph's answer with the payload under `data` |
+| `.save_message_to_db` | [`core.py:184`](../../whatsapp_wrapper/core.py) | Stores a message, or warns without a database |
+| `.ban_users`, `.banned_users`, `.get_db_banned_users` | [`core.py:83`](../../whatsapp_wrapper/core.py) | Banned users, in memory or in the database |
 
 ## Payloads: `message_object.py`
 
@@ -46,9 +47,9 @@ standard); add a line here when you add something others could use.
 | `check_media_type_supported` | [`media_utilities.py:25`](../../whatsapp_wrapper/media_utilities.py) | Is a MIME type supported (or raise) |
 | `delete_old_files_in_cache` | [`media_utilities.py:32`](../../whatsapp_wrapper/media_utilities.py) | Deletes cache files older than a week |
 | `save_media_to_temp_cache` | [`media_utilities.py:54`](../../whatsapp_wrapper/media_utilities.py) | Writes bytes to a new file in the cache, returns its path |
-| `get_ffmpeg_path` | [`audio_utilities.py:10`](../../whatsapp_wrapper/audio_utilities.py) | ffmpeg on `PATH`, else the one `ffdl install` put down |
-| `convert_audio(input, output)` | [`audio_utilities.py:18`](../../whatsapp_wrapper/audio_utilities.py) | Any audio to the format of the output's extension |
-| `convert_audio_to_mp3`, `convert_ogg_to_mp3` | [`audio_utilities.py:31`](../../whatsapp_wrapper/audio_utilities.py) | To mp3 next to the input; the second is an old name kept for callers |
+| `get_ffmpeg_path` | [`audio_utilities.py:12`](../../whatsapp_wrapper/audio_utilities.py) | ffmpeg on `PATH`, else the one `ffdl install` put down |
+| `convert_audio(input, output)` | [`audio_utilities.py:20`](../../whatsapp_wrapper/audio_utilities.py) | Any audio to the format of the output's extension |
+| `convert_audio_to_mp3`, `convert_ogg_to_mp3` | [`audio_utilities.py:43`](../../whatsapp_wrapper/audio_utilities.py) | To mp3 next to the input; the second is an old name kept for callers |
 
 ## Database: `whatsapp_db.py`
 

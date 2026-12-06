@@ -14,8 +14,8 @@ The example to follow is [`tests/test_timeouts.py`](../../tests/test_timeouts.py
 `WhatsAppAPI` without a database (silencing its warning), patch `core.requests`, call the public
 method, assert on the call.
 
-CI does not run them yet: it runs only the quality gate ([`pr-and-ci.md`](./pr-and-ci.md)). Run them
-before every pull request.
+CI runs them on every pull request and push to `main`, on Python 3.8 and 3.14 (the job `unit-tests`
+in [`ci.yml`](../../.github/workflows/ci.yml)). Run them before every pull request too.
 
 ## What to test
 
