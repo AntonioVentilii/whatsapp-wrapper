@@ -290,7 +290,7 @@ class WhatsAppDB(FirestoreDB):
         Returns:
             dict: The data for the banned user.
         """
-        return self.get_document_data(BANNED_USERS_COLLECTION, user_id, with_id=with_id)['access_token']
+        return self.get_document_data(BANNED_USERS_COLLECTION, user_id, with_id=with_id)
 
     def get_conversation_chain(self, wa_id: str, message_id: str) -> list[dict]:
         """

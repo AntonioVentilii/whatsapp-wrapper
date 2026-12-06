@@ -90,8 +90,6 @@ deletes its line here.
    48, [`whatsapp_db.py:115`](../../whatsapp_wrapper/whatsapp_db.py)).
 8. **ffmpeg runs with no time limit** ([`audio_utilities.py:22`](../../whatsapp_wrapper/audio_utilities.py)):
    a stuck conversion holds its thread for good, and a failed one leaves a partial output file.
-9. **`get_banned_user` returns `['access_token']`** of the document
-   ([`whatsapp_db.py:293`](../../whatsapp_wrapper/whatsapp_db.py)), a field banned users do not have.
 11. **Commented-out code and TODOs** ([`whatsapp_db.py:334`](../../whatsapp_wrapper/whatsapp_db.py),
     336, [`message_object.py:222`](../../whatsapp_wrapper/message_object.py)), and three stub builders
     that only raise `NotImplementedError` ([`message_object.py:221`](../../whatsapp_wrapper/message_object.py)).
