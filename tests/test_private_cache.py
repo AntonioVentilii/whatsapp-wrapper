@@ -1,10 +1,12 @@
 import base64
+import concurrent.futures
 import os
 import shutil
 import stat
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -59,12 +61,27 @@ class LazyCacheDirTest(unittest.TestCase):
             subprocess.run([sys.executable, '-W', 'ignore', '-c', 'import whatsapp_wrapper'], env=env, check=True)
             self.assertEqual(os.listdir(tmp), [])
 
+    def setUp(self):
+        patcher = mock.patch.object(configs, '_cache_dir', None)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_the_folder_is_made_once_and_cache_dir_still_reads_as_a_constant(self):
-        configs.cache_dir.cache_clear()
-        self.addCleanup(configs.cache_dir.cache_clear)
         with mock.patch.object(configs, 'private_cache_dir', return_value='/cache') as make:
             self.assertEqual((configs.cache_dir(), configs.cache_dir(), configs.CACHE_DIR), ('/cache',) * 3)
         make.assert_called_once_with()
+
+    def test_threads_asking_first_together_get_one_folder(self):
+        made = iter(['/cache-1', '/cache-2', '/cache-3', '/cache-4'])
+
+        def slow_make():
+            time.sleep(0.05)
+            return next(made)
+
+        with mock.patch.object(configs, 'private_cache_dir', side_effect=slow_make), \
+                concurrent.futures.ThreadPoolExecutor(4) as pool:
+            folders = set(pool.map(lambda _: configs.cache_dir(), range(4)))
+        self.assertEqual(folders, {'/cache-1'})
 
 
 @unittest.skipUnless(hasattr(os, 'getuid'), 'POSIX owners and modes')

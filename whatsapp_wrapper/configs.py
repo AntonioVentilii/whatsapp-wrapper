@@ -1,8 +1,8 @@
 import contextlib
-import functools
 import os
 import stat
 import tempfile
+import threading
 
 BASE_URL = 'https://graph.facebook.com'
 
@@ -39,10 +39,18 @@ def private_cache_dir() -> str:
     return path
 
 
-@functools.lru_cache(maxsize=None)
+_cache_dir = None
+_cache_dir_lock = threading.Lock()
+
+
 def cache_dir() -> str:
-    # Made at first use, not when the package is imported: an import touches nothing on disk.
-    return private_cache_dir()
+    # Made at first use, not when the package is imported: an import touches nothing on disk. Made once, under a
+    # lock: two threads that ask first together must not each make a folder of their own.
+    global _cache_dir
+    with _cache_dir_lock:
+        if _cache_dir is None:
+            _cache_dir = private_cache_dir()
+        return _cache_dir
 
 
 def __getattr__(name: str):

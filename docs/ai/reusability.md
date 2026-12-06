@@ -12,8 +12,8 @@ standard); add a line here when you add something others could use.
 | `MESSAGING_PRODUCT` | [`configs.py:12`](../../whatsapp_wrapper/configs.py) | The product every message call names |
 | `REQUEST_TIMEOUT_SECONDS` | [`configs.py:16`](../../whatsapp_wrapper/configs.py) | Timeout of every Graph call and media download |
 | `AUDIO_CONVERSION_TIMEOUT_SECONDS` | [`configs.py:21`](../../whatsapp_wrapper/configs.py) | Time limit of one ffmpeg conversion |
-| `cache_dir()`, `CACHE_DIR` | [`configs.py:43`](../../whatsapp_wrapper/configs.py) | Where downloaded media and decoded credentials are written, made at first use; inside the package call `cache_dir()` |
-| `open_private_for_writing(path)` | [`configs.py:55`](../../whatsapp_wrapper/configs.py) | Opens a file for writing that only this user can read (0600, never through a link) |
+| `cache_dir()`, `CACHE_DIR` | [`configs.py:46`](../../whatsapp_wrapper/configs.py) | Where downloaded media and decoded credentials are written, made at first use; inside the package call `cache_dir()` |
+| `open_private_for_writing(path)` | [`configs.py:63`](../../whatsapp_wrapper/configs.py) | Opens a file for writing that only this user can read (0600, never through a link) |
 
 ## Sending: `core.py`
 
