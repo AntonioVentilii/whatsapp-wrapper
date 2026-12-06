@@ -20,7 +20,7 @@ standard); add a line here when you add something others could use.
 | ---- | ---- | ---- |
 | `wrap_text(text, wrap)` | [`core.py:16`](../../whatsapp_wrapper/core.py) | Wraps each line of a text in a marker |
 | `to_bold`, `to_italic` | [`core.py:25`](../../whatsapp_wrapper/core.py) | WhatsApp's `*bold*` and `_italic_`, line by line |
-| `_format_text(text, *, bold, italic)` | [`core.py:33`](../../whatsapp_wrapper/core.py) | The `send_*` methods' `bold` and `italic`, private: bold first, then italic; a `None` caption stays `None` |
+| `_format_text(text, *, bold, italic)` | [`core.py:33`](../../whatsapp_wrapper/core.py) | The `send_*` methods' `bold` and `italic`, private: bold first, then italic; a `None` caption stays `None` whatever the flags |
 | `WhatsAppAPI` | [`core.py:49`](../../whatsapp_wrapper/core.py) | The client: `mobile_id`, token, Graph version, optional database and error handler |
 | `.request`, `.get_request`, `.post_request` | [`core.py:125`](../../whatsapp_wrapper/core.py) | Any Graph call, with token, timeout and error handler |
 | `.base_url`, `.mobile_url`, `.headers` | [`core.py:114`](../../whatsapp_wrapper/core.py) | The Graph URL with version, the phone number's URL, the bearer header |
