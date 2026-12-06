@@ -3,13 +3,12 @@ import warnings
 
 from whatsapp_wrapper import core
 from whatsapp_wrapper.exceptions import WhatsAppAPIWarning
+from tests.support import client
 
 
 class UnsavedMessageWarningTest(unittest.TestCase):
     def test_a_message_not_saved_is_warned_about_without_its_content(self):
-        with warnings.catch_warnings():
-            warnings.simplefilter('ignore')
-            api = core.WhatsAppAPI('mobile-id', 'token')
+        api = client()
         payload = {'to': '+15550001111', 'type': 'text', 'text': {'body': 'a private message'}}
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter('always')

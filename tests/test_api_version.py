@@ -1,14 +1,8 @@
 import unittest
-import warnings
 
 from whatsapp_wrapper import core
 from whatsapp_wrapper.configs import LAST_API_VERSION
-
-
-def client(cls=core.WhatsAppAPI, **kwargs) -> core.WhatsAppAPI:
-    with warnings.catch_warnings():
-        warnings.simplefilter('ignore')
-        return cls('123', 'token', **kwargs)
+from tests.support import client
 
 
 class ApiVersionTest(unittest.TestCase):

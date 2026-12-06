@@ -1,15 +1,13 @@
 import unittest
-import warnings
 from unittest import mock
 
 from whatsapp_wrapper import core
+from tests.support import client
 
 
 class BanUsersTest(unittest.TestCase):
     def setUp(self):
-        with warnings.catch_warnings():
-            warnings.simplefilter('ignore')
-            self.api = core.WhatsAppAPI(mobile_id='123', api_token='token')
+        self.api = client()
         self.db = mock.Mock()
         self.db.list_banned_user_names.return_value = ['39001']
         self.api._db = self.db
