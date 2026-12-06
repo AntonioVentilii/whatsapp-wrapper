@@ -115,15 +115,15 @@ class MessageObject:
             dict: The payload for a media message.
         """
         data = self.base_data
-        handle_type = 'link' if 'https' in media_id_or_url else 'id'
+        handle_type = 'link' if media_id_or_url.startswith(('https://', 'http://')) else 'id'
         data['type'] = media_type
         data[media_type] = {
             handle_type: media_id_or_url
         }
         if caption:
-            data['image']['caption'] = caption
+            data[media_type]['caption'] = caption
         if filename:
-            data['image']['filename'] = filename
+            data[media_type]['filename'] = filename
         return data
 
     def audio(self, audio_id_or_url: str) -> dict:
