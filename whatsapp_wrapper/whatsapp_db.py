@@ -59,7 +59,7 @@ def clean_chat_data(messages: dict) -> list[dict]:
 
 def find_message_chain(messages: dict, message_id: str) -> list[dict]:
     """
-    Recursively finds a message chain based on message IDs in a context field, starting from the specified message ID.
+    Finds a message chain based on message IDs in a context field, starting from the specified message ID.
 
     Args:
         messages (dict): A dictionary containing all messages.
@@ -67,32 +67,27 @@ def find_message_chain(messages: dict, message_id: str) -> list[dict]:
 
     Returns:
         list[dict]: A list of dictionaries representing the message chain, ordered from the first message to the
-            specified one. The chain stops at a message that is missing or is not a text, which is left out.
+            specified one. The chain stops at a message that is missing, is not a text (both left out) or is already
+            in it (a reply loop).
     """
-    if message_id not in messages:
-        return []
-
-    message = messages[message_id]
-
-    if message.get('type') != 'text':
-        return []
-
-    message_info = {
-        'body': message['text']['body'],
-        'from': message.get('from'),
-        'to': message.get('to'),
-        'timestamp': message['timestamp'],
-    }
-
-    result = [message_info]
-
-    if 'context' in message:
+    chain = []
+    seen = set()
+    while message_id in messages and message_id not in seen:
+        seen.add(message_id)
+        message = messages[message_id]
+        if message.get('type') != 'text':
+            break
+        chain.append({
+            'body': message['text']['body'],
+            'from': message.get('from'),
+            'to': message.get('to'),
+            'timestamp': message['timestamp'],
+        })
+        if 'context' not in message:
+            break
         context = message['context']
-        next_message_id = context.get('id', context.get('message_id'))
-        previous_messages = find_message_chain(messages, next_message_id)
-        result = previous_messages + result
-
-    return result
+        message_id = context.get('id', context.get('message_id'))
+    return chain[::-1]
 
 
 COMPARISONS = {
