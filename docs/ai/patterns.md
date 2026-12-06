@@ -90,8 +90,6 @@ deletes its line here.
     ([`core.py:84`](../../whatsapp_wrapper/core.py)).
 14. **Importing `configs` creates the cache folder** ([`configs.py:17`](../../whatsapp_wrapper/configs.py)),
     a side effect at import time.
-15. **The runtime dependencies are written twice**, in `install_requires` and `requirements.txt`,
-    and `requirements.txt` mixes in the build tools (`wheel`, `twine`).
 16. **Boolean flag parameters** switch what a function does (`bold`, `italic`, `save_to_db`,
     `each_line`, `raise_error`, `chain_mode`, ...). They are public API and stay; do not add new ones
     (rule 9 of the standard).

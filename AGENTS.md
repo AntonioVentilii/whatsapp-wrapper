@@ -39,7 +39,7 @@ Things that are not obvious from the code:
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt                    # runtime deps plus wheel and twine
+pip install -r requirements.txt                    # the library, editable, with its deps; wheel, twine
 python -m unittest discover -s tests -t .          # the unit tests, all mocked, no network
 python -c "import whatsapp_wrapper"                # the package imports
 python setup.py sdist bdist_wheel                  # what the publish workflow builds
