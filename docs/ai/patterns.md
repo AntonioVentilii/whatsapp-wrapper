@@ -24,7 +24,7 @@ the payload under `data` ([`core.py:191`](../../whatsapp_wrapper/core.py)):
 ```python
 message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
 payload = message_obj.text(message, preview_url=preview_url)
-ret = self._send_message(payload, save_to_db=save_to_db)
+return self._send_message(payload, save_to_db=save_to_db)
 ```
 
 `MessageObject.base_data` ([`message_object.py:43`](../../whatsapp_wrapper/message_object.py)) is
