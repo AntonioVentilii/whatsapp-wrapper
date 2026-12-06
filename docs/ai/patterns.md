@@ -5,21 +5,21 @@ not be copied.
 
 ## A request to the Graph API
 
-Every call goes through `WhatsAppAPI.request()` ([`core.py:115`](../../whatsapp_wrapper/core.py)),
-or its two shortcuts `get_request` and `post_request` ([`core.py:143`](../../whatsapp_wrapper/core.py)).
+Every call goes through `WhatsAppAPI.request()` ([`core.py:117`](../../whatsapp_wrapper/core.py)),
+or its two shortcuts `get_request` and `post_request` ([`core.py:145`](../../whatsapp_wrapper/core.py)).
 It checks the method (GET with params, POST with a JSON body), builds the URL from `base_url`
 (default `BASE_URL/version`), sends the bearer token, passes `REQUEST_TIMEOUT_SECONDS`, and hands
 any answer that is not 200 to the error handler. A message goes to `mobile_url` + `messages`
-through `_send_message` ([`core.py:174`](../../whatsapp_wrapper/core.py)).
+through `_send_message` ([`core.py:176`](../../whatsapp_wrapper/core.py)).
 
 The one call that does not go through `request()` is the media download, `get_media_data`
-([`core.py:152`](../../whatsapp_wrapper/core.py)): it fetches a URL Meta returned, not a Graph path.
+([`core.py:154`](../../whatsapp_wrapper/core.py)): it fetches a URL Meta returned, not a Graph path.
 It still passes the bearer token and the timeout.
 
 ## A message
 
 A `send_*` method builds the payload with `MessageObject`, sends it and returns Graph's answer with
-the payload under `data` ([`core.py:191`](../../whatsapp_wrapper/core.py)):
+the payload under `data` ([`core.py:193`](../../whatsapp_wrapper/core.py)):
 
 ```python
 message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
@@ -35,7 +35,7 @@ each builder adds `type` and its own block. Media builders share `_media`
 ## Saving to the database
 
 The database is optional. Without a `DatabaseConfig`, `WhatsAppAPI` warns once at construction and
-every save warns, without the message, and does nothing ([`core.py:166`](../../whatsapp_wrapper/core.py)). With one,
+every save warns, without the message, and does nothing ([`core.py:168`](../../whatsapp_wrapper/core.py)). With one,
 `_send_message` stores each sent message under its Graph id with a timestamp, unless the caller
 passes `save_to_db=False`. Collection names are constants at the top of `whatsapp_db.py`
 ([`whatsapp_db.py:24`](../../whatsapp_wrapper/whatsapp_db.py)).
@@ -44,13 +44,13 @@ passes `save_to_db=False`. Collection names are constants at the top of `whatsap
 
 - A failed Graph call goes to the error handler: the caller's function, called as
   `handler(api, response, data)` through `_custom_error_handler_factory`
-  ([`core.py:67`](../../whatsapp_wrapper/core.py)); the default raises `WhatsAppAPIError`
-  ([`core.py:40`](../../whatsapp_wrapper/core.py)), as does a failed media download.
+  ([`core.py:69`](../../whatsapp_wrapper/core.py)); the default raises `WhatsAppAPIError`
+  ([`core.py:42`](../../whatsapp_wrapper/core.py)), as does a failed media download.
 - A failure of the library's own is a `WhatsAppAPIError` ([`exceptions.py`](../../whatsapp_wrapper/exceptions.py)),
   never a bare `Exception`; a new kind of failure subclasses it.
-- A wrong argument raises `ValueError` with what was wrong ([`core.py:119`](../../whatsapp_wrapper/core.py)).
+- A wrong argument raises `ValueError` with what was wrong ([`core.py:121`](../../whatsapp_wrapper/core.py)).
 - Something the caller should know but that is not an error is a `warnings.warn(..., WhatsAppAPIWarning)`
-  ([`core.py:61`](../../whatsapp_wrapper/core.py)).
+  ([`core.py:63`](../../whatsapp_wrapper/core.py)).
 - What the library does on its own, such as the cache cleanup, goes to its module's
   `logger = logging.getLogger(__name__)` ([`media_utilities.py:9`](../../whatsapp_wrapper/media_utilities.py)),
   at `debug` for routine and `warning` for the unexpected. The app chooses what to show; new code never
@@ -58,7 +58,7 @@ passes `save_to_db=False`. Collection names are constants at the top of `whatsap
 
 ## Media and audio
 
-`get_media(media_id)` ([`core.py:162`](../../whatsapp_wrapper/core.py)) asks Graph for the URL and
+`get_media(media_id)` ([`core.py:164`](../../whatsapp_wrapper/core.py)) asks Graph for the URL and
 MIME type, refuses a type WhatsApp does not support, downloads, and saves to the cache with a random
 name and the type's extension ([`media_utilities.py:57`](../../whatsapp_wrapper/media_utilities.py)).
 It returns the file path. ffmpeg runs as a list of arguments, never through a shell, with
@@ -88,7 +88,7 @@ deletes its line here.
 11. **Three stub builders that only raise `NotImplementedError`**, one with a TODO
     ([`message_object.py:216`](../../whatsapp_wrapper/message_object.py)).
 13. **The banned list is read from the database on every access** of `banned_users`
-    ([`core.py:84`](../../whatsapp_wrapper/core.py)).
+    ([`core.py:86`](../../whatsapp_wrapper/core.py)).
 14. **Importing `configs` creates the cache folder** ([`configs.py:39`](../../whatsapp_wrapper/configs.py)),
     a side effect at import time.
 16. **Boolean flag parameters** switch what a function does (`bold`, `italic`, `save_to_db`,
