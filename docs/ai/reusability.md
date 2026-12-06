@@ -58,8 +58,8 @@ imports them, and they are still importable from there for apps that did before.
 
 | Name | Line | What |
 | ---- | ---- | ---- |
-| `clean_chat_data`, `find_message_chain` | [`chat.py:6`](../../whatsapp_wrapper/chat.py) | A chat's text messages; the reply chain that ends at a message |
-| `COMPARISONS`, `message_matches` | [`chat.py:52`](../../whatsapp_wrapper/chat.py) | The operators a chat filter takes; whether a message matches one filter (numbers compared as floats) |
+| `clean_chat_data`, `find_message_chain` | [`chat.py:15`](../../whatsapp_wrapper/chat.py) | A chat's text messages; the reply chain that ends at a message |
+| `COMPARISONS`, `message_matches` | [`chat.py:48`](../../whatsapp_wrapper/chat.py) | The operators a chat filter takes; whether a message matches one filter (numbers compared as floats) |
 
 ## Database: `whatsapp_db.py`
 
