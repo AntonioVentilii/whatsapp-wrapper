@@ -51,7 +51,6 @@ class WhatsAppAPI:
     DEFAULT_API_VERSION = LAST_API_VERSION
 
     _MESSAGE_URI = 'messages'
-    _MEDIA_URI = 'media'
 
     def __init__(self, mobile_id: str, api_token: str, version: str = LAST_API_VERSION,
                  database_config: DatabaseConfig = None, error_handler=None):
