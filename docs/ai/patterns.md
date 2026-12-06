@@ -87,7 +87,7 @@ deletes its line here.
     ([`message_object.py:204`](../../whatsapp_wrapper/message_object.py)).
 13. **The banned list is read from the database on every access** of `banned_users`
     ([`core.py:79`](../../whatsapp_wrapper/core.py)).
-14. **Importing `configs` creates the cache folder** ([`configs.py:39`](../../whatsapp_wrapper/configs.py)),
+14. **Importing `configs` creates the cache folder** ([`configs.py:38`](../../whatsapp_wrapper/configs.py)),
     a side effect at import time.
 16. **Boolean flag parameters** switch what a function does (`bold`, `italic`, `save_to_db`,
     `each_line`, `raise_error`, `chain_mode`, ...). They are public API and stay; do not add new ones

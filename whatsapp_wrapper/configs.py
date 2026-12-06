@@ -1,3 +1,4 @@
+import contextlib
 import os
 import stat
 import tempfile
@@ -23,10 +24,8 @@ def private_cache_dir() -> str:
     # read what lands in it. It is used only if it is a real folder of ours, closed to everyone else; otherwise a
     # new folder of our own.
     path = os.path.join(tempfile.gettempdir(), CACHE_DIR_NAME)
-    try:
+    with contextlib.suppress(FileExistsError):
         os.mkdir(path, 0o700)
-    except FileExistsError:
-        pass
     info = os.lstat(path)
     owned = not hasattr(os, 'getuid') or info.st_uid == os.getuid()
     if not stat.S_ISDIR(info.st_mode) or not owned:
