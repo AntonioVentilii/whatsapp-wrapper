@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import base64
+import operator
 import os
 import time
 from typing import Optional, TypedDict
@@ -92,6 +93,27 @@ def find_message_chain(messages: dict, message_id: str) -> list[dict]:
         result = previous_messages + result
 
     return result
+
+
+COMPARISONS = {
+    '==': operator.eq, '!=': operator.ne, '>': operator.gt, '<': operator.lt, '>=': operator.ge, '<=': operator.le,
+}
+
+
+def message_matches(message: dict, field: str, comparison: str, value: str | float) -> bool:
+    # A float on either side makes the other a float too. A missing field, or text that is not a number, does not
+    # match; a value float() cannot take at all, such as None, raises TypeError, as it always has.
+    if field not in message:
+        return False
+    message_value = message[field]
+    try:
+        if isinstance(value, float) and not isinstance(message_value, float):
+            message_value = float(message_value)
+        if isinstance(message_value, float) and not isinstance(value, float):
+            value = float(value)
+    except ValueError:
+        return False
+    return comparison in COMPARISONS and COMPARISONS[comparison](message_value, value)
 
 
 def configure_database(config: DatabaseConfig) -> WhatsAppDB:
@@ -209,48 +231,22 @@ class WhatsAppDB(FirestoreDB):
         """
         return self.get_document_data(CHAT_COLLECTION, wa_id)
 
-    def get_filtered_chat(self, wa_id: str, filters: list[tuple[str, str, str | float]]) -> dict:  # noqa: C901, PLR0912
+    def get_filtered_chat(self, wa_id: str, filters: list[tuple[str, str, str | float]]) -> dict:
         """
         Retrieves and filters a chat document based on specified filters.
 
         Args:
             wa_id (str): The WhatsApp ID associated with the chat to retrieve and filter.
             filters (list[tuple[str, str, str | float]]): A list of filter tuples where each tuple contains
-                a field name, an operator as a string ('==', '!=', '>', '<', '>=', '<='), and a value to compare.
+                a field name, an operator (a key of COMPARISONS), and a value to compare. A message is kept when it
+                matches any of them.
 
         Returns:
             dict: The filtered chat document data.
         """
         chat = self.get_chat(wa_id)
-        filtered_chat = {}
-        for message_id, message in chat.items():  # noqa: PLR1702
-            for field, operator, value in filters:
-                if field not in message:
-                    continue
-                message_value = message[field]
-                if isinstance(value, float) and not isinstance(message_value, float):
-                    try:
-                        message_value = float(message_value)
-                    except ValueError:
-                        continue
-                if isinstance(message_value, float) and not isinstance(value, float):
-                    try:
-                        value = float(value)
-                    except ValueError:
-                        continue
-                if operator == '==' and message_value == value:
-                    filtered_chat[message_id] = message
-                elif operator == '!=' and message_value != value:
-                    filtered_chat[message_id] = message
-                elif operator == '>' and message_value > value:
-                    filtered_chat[message_id] = message
-                elif operator == '<' and message_value < value:
-                    filtered_chat[message_id] = message
-                elif operator == '>=' and message_value >= value:
-                    filtered_chat[message_id] = message
-                elif operator == '<=' and message_value <= value:
-                    filtered_chat[message_id] = message
-        return filtered_chat
+        return {message_id: message for message_id, message in chat.items()
+                if any(message_matches(message, *chat_filter) for chat_filter in filters)}
 
     def list_banned_user_names(self) -> list[str]:
         """

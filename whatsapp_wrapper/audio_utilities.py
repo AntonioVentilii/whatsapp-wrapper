@@ -1,6 +1,8 @@
+import contextlib
 import os
 import shutil
 import subprocess
+import tempfile
 
 import ffmpeg_downloader as ffdl
 
@@ -21,11 +23,21 @@ def convert_audio(input_file_path: str, output_file_path: str):
     if os.path.splitext(input_file_path)[1].lower() == os.path.splitext(output_file_path)[1].lower():
         raise ValueError("Input and output formats are the same")
 
-    subprocess.run(
-        [get_ffmpeg_path(), '-y', '-loglevel', 'error', '-i', input_file_path, '-vn', output_file_path],
-        check=True,
-        timeout=AUDIO_CONVERSION_TIMEOUT_SECONDS,
-    )
+    # ffmpeg writes into a new file next to the output, which replaces the output only once the run succeeded: a
+    # failed or stopped run leaves neither a partial file nor a damaged earlier output, and its own error goes up.
+    folder, name = os.path.split(output_file_path)
+    fd, partial_path = tempfile.mkstemp(dir=folder or os.curdir, prefix=f'.{name}.', suffix=os.path.splitext(name)[1])
+    os.close(fd)
+    try:
+        subprocess.run(
+            [get_ffmpeg_path(), '-y', '-loglevel', 'error', '-i', input_file_path, '-vn', partial_path],
+            check=True,
+            timeout=AUDIO_CONVERSION_TIMEOUT_SECONDS,
+        )
+        os.replace(partial_path, output_file_path)
+    finally:
+        with contextlib.suppress(OSError):
+            os.remove(partial_path)
 
 
 def convert_audio_to_mp3(input_file_path: str) -> str:
