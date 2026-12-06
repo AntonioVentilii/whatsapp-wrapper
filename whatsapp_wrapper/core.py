@@ -157,13 +157,13 @@ class WhatsAppAPI:
             self.db.add_chat_message(data, wa_id)
 
     def _send_message(self, data: dict, save_to_db: bool = True) -> dict:  # noqa: FBT001, FBT002
-        ret = self.post_request(self._MESSAGE_URI, data=data, base_url=self.mobile_url).json()
-        ret['data'] = data
+        answer = self.post_request(self._MESSAGE_URI, data=data, base_url=self.mobile_url).json()
         if save_to_db:
-            ret['data']['id'] = ret['messages'][0]['id']
-            ret['data']['timestamp'] = time.time()
-            self.save_message_to_db(ret['data'], data['to'])
-        return ret
+            data['id'] = answer['messages'][0]['id']
+            data['timestamp'] = time.time()
+            self.save_message_to_db(data, data['to'])
+        answer['data'] = data
+        return answer
 
     def mark_as_read(self, message_id: str) -> dict:
         data = {
