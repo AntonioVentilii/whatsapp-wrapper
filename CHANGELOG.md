@@ -1,5 +1,53 @@
 # Changelog
 
+## [0.1.10](https://github.com/AntonioVentilii/whatsapp-wrapper/compare/v0.1.9...v0.1.10) (2026-12-06)
+
+
+### Bug Fixes
+
+* **audio:** delete the partial output of a failed or stopped ffmpeg run ([#28](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/28)) ([7fbff27](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/7fbff276df0bc081a7a9768101afbdff26e48db3))
+* **core:** send a media with bold or italic and no caption instead of failing ([#34](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/34)) ([9c49fa5](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/9c49fa5b362e2427c98b2eb7dca04c9e28c348ce))
+* **db:** follow a reply chain in a loop that stops at a message already in it ([#31](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/31)) ([916fad6](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/916fad6c93f0bf0e81910252c021aa29bc7fb38c))
+* **db:** skip a message whose value cannot be a number when filtering a chat ([#30](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/30)) ([d79c34d](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/d79c34de33fde7455eae504557ab19291d7cd3c8))
+* **payload:** refuse a reaction with an empty message id as clearly as a missing one ([#36](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/36)) ([3dfc30f](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/3dfc30f98a54215c231e25153ceba81850f35dd3))
+
+
+### Code Refactoring
+
+* **chat:** build a text message's summary in one place ([#40](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/40)) ([c322580](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/c32258058be54f90db8374e655d1fae98733737d))
+* **configs:** ignore an existing cache folder with contextlib.suppress ([#50](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/50)) ([d41b317](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/d41b317bbbb1db03c3808cdcb1b33b5a25fb082b))
+* **core:** bind the error handler to the client with functools.partial ([#46](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/46)) ([73e5eb8](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/73e5eb8bd8f9828ca0200c35ef97e53c70a6fa1c))
+* **core:** check for a missing caption once in _format_text ([#38](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/38)) ([0ad3bf3](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/0ad3bf3f5ec3ab306fe8850e253827971fc9c3ba))
+* **core:** format bold and italic in one private helper ([#27](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/27)) ([1c6ffc1](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/1c6ffc1cd958511e7b27a466fd43a4f96809ab2d))
+* **core:** send a Graph request with one requests call ([#41](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/41)) ([b9519f2](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/b9519f2932d093398a335e04b756a43e7306c591))
+* **core:** write the request errors as plain strings ([#33](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/33)) ([4e3d578](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/4e3d578bc8b377c1d8358d82f8fab68375cf12ee))
+* **db:** filter a chat through a table of comparisons ([#29](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/29)) ([5d48ff0](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/5d48ff0c91843fb8208bd7bd5020b93fcb5daefa))
+* **db:** move the chat functions into their own module, chat.py ([#37](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/37)) ([ea67d39](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/ea67d39f83fb6949f3e81cef4a14715a958aedb9))
+* **db:** warn instead of printing when both credentials are given ([#43](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/43)) ([88416cd](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/88416cdb17cf4346cb373eab1d7b72179fc0445e))
+* **media:** log the cache cleanup through a module logger instead of printing ([#35](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/35)) ([c60d4ab](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/c60d4ab5b22aca860e0aa3e73983a89b2a686948))
+* pass values straight where they are used instead of one-use variables ([#49](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/49)) ([a0fe953](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/a0fe95351deef5189a2d4a29d01eeed8aaf1e186))
+* **payload:** build a reaction without adding the reply context only to remove it ([#42](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/42)) ([4cc03da](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/4cc03da9d7eb06d8e8c992a879688dd78ab2cba7))
+* **payload:** set a message's type and its block in one helper ([#45](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/45)) ([9b40269](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/9b402690365c551abb8bc3c36b66a15c0edad600))
+* return values directly instead of through a one-use variable ([#39](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/39)) ([f6c028a](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/f6c028a164c72c6825bf73233da28544c6f10fb5))
+
+
+### Documentation
+
+* **ai:** keep the code standard in this repository ([#47](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/47)) ([c71e6f3](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/c71e6f398d8df2f63d39f7bc9ebe65a68b22bfae))
+* **ai:** point the style rules to rule 16 of the standard instead of restating them ([#44](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/44)) ([30478ba](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/30478ba55ab3e73edc2d4e6314869b1993ba9729))
+
+
+### Continuous Integration
+
+* **rulesets:** require the conventional PR title check on main ([#24](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/24)) ([7c85dda](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/7c85dda535ca46bbb4c188fe9c0a62da408d7bd6))
+* **rulesets:** require the unit tests on main ([#32](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/32)) ([82422ec](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/82422ecfd37208ffd0f2eea576fa41f12497fff7))
+* run the unit tests on every pull request ([#26](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/26)) ([c9359e9](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/c9359e96c833774774aaa1736f5a6b8f6c3bb811))
+
+
+### Styles
+
+* write every string in single quotes, checked by ruff ([#48](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/48)) ([21f7c49](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/21f7c49aaceb447f25bdf23d32b00c6796b45998))
+
 ## [0.1.9](https://github.com/AntonioVentilii/whatsapp-wrapper/compare/v0.1.8...v0.1.9) (2026-12-06)
 
 
