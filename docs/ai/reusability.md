@@ -65,6 +65,4 @@ standard); add a line here when you add something others could use.
 | Name | Line | What |
 | ---- | ---- | ---- |
 | `WhatsAppAPIWarning` | [`exceptions.py:1`](../../whatsapp_wrapper/exceptions.py) | Every warning the library emits |
-
-No exception type of its own yet (the bare `Exception` anti-pattern in [`patterns.md`](./patterns.md)); the first one
-goes in `exceptions.py`.
+| `WhatsAppAPIError` | [`exceptions.py:5`](../../whatsapp_wrapper/exceptions.py) | A failed Graph call (default error handler) or media download |
