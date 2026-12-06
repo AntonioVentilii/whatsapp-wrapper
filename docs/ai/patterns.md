@@ -75,10 +75,7 @@ the error goes up.
 - Docstrings on the public classes: follow the module's own style (`Args:` in `whatsapp_db.py`,
   `Parameters:` in `message_object.py`).
 - Strings in single quotes, f-strings for messages.
-- A function returns its value directly: no variable that only carries it to the `return` on the next
-  line (`ret = x; return ret`), and no alias of a name already in scope (`cache_dir = CACHE_DIR`).
-- Guards first: a check that raises or returns goes at the top, and the rest of the function is not in an
-  `else` under it.
+- Straight code: rule 16 of the standard.
 
 ## Anti-patterns
 
