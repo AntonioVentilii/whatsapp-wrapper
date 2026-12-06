@@ -31,6 +31,12 @@ class SendMessageTest(unittest.TestCase):
         self.assertNotIn('timestamp', answer['data'])
         self.api.db.add_chat_message.assert_not_called()
 
+    def test_a_read_receipt_names_the_product_and_the_message_and_is_not_saved(self):
+        self.api.mark_as_read('wamid.9')
+        payload = {'messaging_product': 'whatsapp', 'status': 'read', 'message_id': 'wamid.9'}
+        self.api.post_request.assert_called_once_with('messages', data=payload, base_url=self.api.mobile_url)
+        self.api.db.add_chat_message.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

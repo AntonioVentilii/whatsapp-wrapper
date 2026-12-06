@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from .configs import MESSAGING_PRODUCT
+
 
 class MessageObject:
     """
@@ -8,7 +10,7 @@ class MessageObject:
     Attributes:
         to (str): The recipient's identifier.
         reply_to_message_id (str, optional): The ID of the message to reply to. Default is None.
-        messaging_product (str, optional): The messaging product, default is 'whatsapp'.
+        messaging_product (str, optional): The messaging product, default is `MESSAGING_PRODUCT`.
 
     Methods:
         base_data: Returns the base data structure for a message.
@@ -25,14 +27,14 @@ class MessageObject:
         template: Constructs a template message payload (not implemented).
     """
 
-    def __init__(self, to: str, reply_to_message_id: str = None, messaging_product: str = 'whatsapp'):
+    def __init__(self, to: str, reply_to_message_id: str = None, messaging_product: str = MESSAGING_PRODUCT):
         """
         Initializes the MessageObject with recipient information and optional reply context.
 
         Parameters:
             to (str): The recipient's phone number ID.
             reply_to_message_id (str, optional): ID of the message being replied to.
-            messaging_product (str, optional): The messaging product, default is 'whatsapp'.
+            messaging_product (str, optional): The messaging product, default is `MESSAGING_PRODUCT`.
         """
         self.to = to
         self.reply_to_message_id = reply_to_message_id
