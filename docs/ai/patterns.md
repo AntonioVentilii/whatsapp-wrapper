@@ -75,8 +75,7 @@ the error goes up.
 - Docstrings on the public classes: follow the module's own style (`Args:` in `whatsapp_db.py`,
   `Parameters:` in `message_object.py`).
 - Strings in single quotes, f-strings for messages.
-- Straight code, rule 16 of the standard: values go straight to where they are used, guards go first, and
-  a condition is tested once.
+- Straight code: rule 16 of the standard.
 
 ## Anti-patterns
 
