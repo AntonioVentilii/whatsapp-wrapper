@@ -63,9 +63,9 @@ def configure_database(config: DatabaseConfig) -> WhatsAppDB:
     credential_path = config.get('credential_path')
     credential_encoded_json = config.get('credential_encoded_json')
     if credential_path is None and credential_encoded_json is None:
-        raise ValueError("Database configuration requires either a credential path or encoded JSON.")
+        raise ValueError('Database configuration requires either a credential path or encoded JSON.')
     if credential_path and credential_encoded_json:
-        warnings.warn("Both credential path and encoded JSON are provided. Using credential path.", WhatsAppAPIWarning)
+        warnings.warn('Both credential path and encoded JSON are provided. Using credential path.', WhatsAppAPIWarning)
     credential_path = credential_path or encoded_credentials_to_json(credential_encoded_json)
     database = config.get('database')
     backup_folder = config.get('backup_folder')
@@ -230,7 +230,7 @@ class WhatsAppDB(FirestoreDB):
         """
         chat = self.get_chat(wa_id)
         if message_id not in chat:
-            raise ValueError(f"Message ID {message_id} not found in chat history for {wa_id}")
+            raise ValueError(f'Message ID {message_id} not found in chat history for {wa_id}')
         return find_message_chain(chat, message_id)
 
     def get_conversation_history(self, wa_id: str, since_seconds_ago: int = None) -> list[dict]:
@@ -276,6 +276,6 @@ class WhatsAppDB(FirestoreDB):
         """
         if chain_mode:
             if message_id is None:
-                raise ValueError("Message ID is required in chain mode")
+                raise ValueError('Message ID is required in chain mode')
             return self.get_conversation_chain(wa_id, message_id)
         return self.get_conversation_history(wa_id, since_seconds_ago=since_seconds_ago)

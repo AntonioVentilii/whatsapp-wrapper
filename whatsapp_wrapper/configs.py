@@ -15,7 +15,7 @@ REQUEST_TIMEOUT_SECONDS = 30
 # for good.
 AUDIO_CONVERSION_TIMEOUT_SECONDS = 300
 
-CACHE_DIR_NAME = "whatsapp_wrapper_cache"
+CACHE_DIR_NAME = 'whatsapp_wrapper_cache'
 
 
 def private_cache_dir() -> str:
@@ -30,7 +30,7 @@ def private_cache_dir() -> str:
     info = os.lstat(path)
     owned = not hasattr(os, 'getuid') or info.st_uid == os.getuid()
     if not stat.S_ISDIR(info.st_mode) or not owned:
-        return tempfile.mkdtemp(prefix=f"{CACHE_DIR_NAME}_")
+        return tempfile.mkdtemp(prefix=f'{CACHE_DIR_NAME}_')
     if info.st_mode & 0o077:
         os.chmod(path, 0o700)
     return path

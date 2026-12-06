@@ -60,14 +60,14 @@ def save_media_to_temp_cache(mime_type: str, binary_data: bytes) -> str:
     file_extension = type_to_extension.get(mime_type, guess_extension(mime_type) or '.bin')
     # A user's media is readable by this user only, and a new file never opens one that already exists.
     while True:
-        file_path = os.path.join(CACHE_DIR, f"{uuid.uuid4()}{file_extension}")
+        file_path = os.path.join(CACHE_DIR, f'{uuid.uuid4()}{file_extension}')
         try:
             fd = os.open(file_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
             break
         except FileExistsError:
             continue
 
-    with os.fdopen(fd, "wb") as file:
+    with os.fdopen(fd, 'wb') as file:
         file.write(binary_data)
 
     return file_path

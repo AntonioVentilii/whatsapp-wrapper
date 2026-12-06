@@ -75,7 +75,7 @@ the error goes up.
   (Python 3.8). Older signatures write `str = None`; new ones write `str | None = None`.
 - Docstrings on the public classes: follow the module's own style (`Args:` in `whatsapp_db.py`,
   `Parameters:` in `message_object.py`).
-- Strings in single quotes, f-strings for messages.
+- Strings in single quotes (ruff checks it), f-strings for messages.
 - Straight code: rule 16 of the standard.
 
 ## Anti-patterns
