@@ -67,9 +67,8 @@ def configure_database(config: DatabaseConfig) -> WhatsAppDB:
     if credential_path and credential_encoded_json:
         warnings.warn('Both credential path and encoded JSON are provided. Using credential path.', WhatsAppAPIWarning)
     credential_path = credential_path or encoded_credentials_to_json(credential_encoded_json)
-    database = config.get('database')
-    backup_folder = config.get('backup_folder')
-    return WhatsAppDB(credentials_path=credential_path, database=database, backup_folder=backup_folder)
+    return WhatsAppDB(credentials_path=credential_path, database=config.get('database'),
+                      backup_folder=config.get('backup_folder'))
 
 
 class WhatsAppDB(FirestoreDB):
