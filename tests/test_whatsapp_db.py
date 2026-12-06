@@ -20,8 +20,9 @@ class BannedUserTest(unittest.TestCase):
 class ConfigureDatabaseTest(unittest.TestCase):
     def test_both_credentials_warn_and_the_path_is_used(self):
         config = {'credential_path': 'key.json', 'credential_encoded_json': 'e30='}
-        with mock.patch.object(whatsapp_db, 'WhatsAppDB') as database, \
-                self.assertWarnsRegex(WhatsAppAPIWarning, 'Using credential path'):
+        with mock.patch.object(whatsapp_db, 'WhatsAppDB') as database, self.assertWarnsRegex(
+            WhatsAppAPIWarning, 'Using credential path'
+        ):
             whatsapp_db.configure_database(config)
         database.assert_called_once_with(credentials_path='key.json', database=None, backup_folder=None)
 

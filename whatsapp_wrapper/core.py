@@ -52,8 +52,14 @@ class WhatsAppAPI:
 
     _MESSAGE_URI = 'messages'
 
-    def __init__(self, mobile_id: str, api_token: str, version: str = None,
-                 database_config: DatabaseConfig = None, error_handler=None):
+    def __init__(
+        self,
+        mobile_id: str,
+        api_token: str,
+        version: str = None,
+        database_config: DatabaseConfig = None,
+        error_handler=None,
+    ):
         self.mobile_id = mobile_id
         self.bearer_token = api_token
         self.version = version or self.DEFAULT_API_VERSION
@@ -100,8 +106,15 @@ class WhatsAppAPI:
     def headers(self):
         return {'Authorization': f'Bearer {self.bearer_token}'}
 
-    def request(self, method: str, uri: str, params: dict = None, data: dict = None, base_url: str = None,  # noqa: PLR0913
-                headers: dict = None) -> Response:
+    def request(  # noqa: PLR0913
+        self,
+        method: str,
+        uri: str,
+        params: dict = None,
+        data: dict = None,
+        base_url: str = None,
+        headers: dict = None,
+    ) -> Response:
         method = method.upper()
         if method not in ('GET', 'POST'):
             raise ValueError(f'Invalid method: {method}')
@@ -114,8 +127,14 @@ class WhatsAppAPI:
                 raise ValueError('Data is required for POST requests')
         # A GET has no data and a POST no params (checked above), and an empty one sends nothing: one call serves
         # both. `or None` keeps an empty dict of a GET from going out as a JSON body.
-        r = requests.request(method, f'{base_url or self.base_url}/{uri}', headers=headers or self.headers,
-                             params=params, json=data or None, timeout=REQUEST_TIMEOUT_SECONDS)
+        r = requests.request(
+            method,
+            f'{base_url or self.base_url}/{uri}',
+            headers=headers or self.headers,
+            params=params,
+            json=data or None,
+            timeout=REQUEST_TIMEOUT_SECONDS,
+        )
         if r.status_code != 200:
             self.error_handler(r, data)
         return r
@@ -146,8 +165,7 @@ class WhatsAppAPI:
     def save_message_to_db(self, data: dict, wa_id: str):
         if self.db is None:
             # The message is the recipient's number and its text, and apps log warnings: it stays out.
-            warnings.warn('Database configuration is not provided. The message will not be saved.',
-                          WhatsAppAPIWarning)
+            warnings.warn('Database configuration is not provided. The message will not be saved.', WhatsAppAPIWarning)
         else:
             self.db.add_chat_message(data, wa_id)
 
@@ -160,8 +178,16 @@ class WhatsAppAPI:
         answer['data'] = data
         return answer
 
-    def _send_media(self, media_type: str, to: str, media_id_or_url: str, reply_to_message_id: str | None, *,
-                    save_to_db: bool, **block) -> dict:
+    def _send_media(
+        self,
+        media_type: str,
+        to: str,
+        media_id_or_url: str,
+        reply_to_message_id: str | None,
+        *,
+        save_to_db: bool,
+        **block,
+    ) -> dict:
         # The media senders differ only in their type and their block's fields: one body builds and sends them all.
         message = MessageObject(to, reply_to_message_id=reply_to_message_id)
         return self._send_message(message.media(media_type, media_id_or_url, **block), save_to_db=save_to_db)
@@ -174,8 +200,16 @@ class WhatsAppAPI:
         }
         return self._send_message(data, save_to_db=False)
 
-    def send_text(self, to: str, message: str, preview_url: bool = False, reply_to_message_id: str = None,  # noqa: FBT001, FBT002, PLR0913
-                  save_to_db: bool = True, bold: bool = False, italic: bool = False) -> dict:  # noqa: FBT001, FBT002
+    def send_text(  # noqa: PLR0913
+        self,
+        to: str,
+        message: str,
+        preview_url: bool = False,  # noqa: FBT001, FBT002
+        reply_to_message_id: str = None,
+        save_to_db: bool = True,  # noqa: FBT001, FBT002
+        bold: bool = False,  # noqa: FBT001, FBT002
+        italic: bool = False,  # noqa: FBT001, FBT002
+    ) -> dict:
         message = _format_text(message, bold=bold, italic=italic)
         message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
         payload = message_obj.text(message, preview_url=preview_url)
@@ -186,26 +220,79 @@ class WhatsAppAPI:
         payload = message_obj.reaction(emoji)
         return self._send_message(payload, save_to_db=save_to_db)
 
-    def send_audio(self, to: str, audio_id_or_url: str, reply_to_message_id: str = None,
-                   save_to_db: bool = True) -> dict:  # noqa: FBT001, FBT002
+    def send_audio(
+        self,
+        to: str,
+        audio_id_or_url: str,
+        reply_to_message_id: str = None,
+        save_to_db: bool = True,  # noqa: FBT001, FBT002
+    ) -> dict:
         return self._send_media('audio', to, audio_id_or_url, reply_to_message_id, save_to_db=save_to_db)
 
-    def send_document(self, to: str, document_id_or_url: str, caption: str = None, filename: str = None,  # noqa: PLR0913
-                      reply_to_message_id: str = None, save_to_db: bool = True, bold: bool = False,  # noqa: FBT001, FBT002
-                      italic: bool = False) -> dict:  # noqa: FBT001, FBT002
-        return self._send_media('document', to, document_id_or_url, reply_to_message_id, save_to_db=save_to_db,
-                                caption=_format_text(caption, bold=bold, italic=italic), filename=filename)
+    def send_document(  # noqa: PLR0913
+        self,
+        to: str,
+        document_id_or_url: str,
+        caption: str = None,
+        filename: str = None,
+        reply_to_message_id: str = None,
+        save_to_db: bool = True,  # noqa: FBT001, FBT002
+        bold: bool = False,  # noqa: FBT001, FBT002
+        italic: bool = False,  # noqa: FBT001, FBT002
+    ) -> dict:
+        return self._send_media(
+            'document',
+            to,
+            document_id_or_url,
+            reply_to_message_id,
+            save_to_db=save_to_db,
+            caption=_format_text(caption, bold=bold, italic=italic),
+            filename=filename,
+        )
 
-    def send_image(self, to: str, image_id_or_url: str, caption: str = None, reply_to_message_id: str = None,  # noqa: PLR0913
-                   save_to_db: bool = True, bold: bool = False, italic: bool = False) -> dict:  # noqa: FBT001, FBT002
-        return self._send_media('image', to, image_id_or_url, reply_to_message_id, save_to_db=save_to_db,
-                                caption=_format_text(caption, bold=bold, italic=italic))
+    def send_image(  # noqa: PLR0913
+        self,
+        to: str,
+        image_id_or_url: str,
+        caption: str = None,
+        reply_to_message_id: str = None,
+        save_to_db: bool = True,  # noqa: FBT001, FBT002
+        bold: bool = False,  # noqa: FBT001, FBT002
+        italic: bool = False,  # noqa: FBT001, FBT002
+    ) -> dict:
+        return self._send_media(
+            'image',
+            to,
+            image_id_or_url,
+            reply_to_message_id,
+            save_to_db=save_to_db,
+            caption=_format_text(caption, bold=bold, italic=italic),
+        )
 
-    def send_sticker(self, to: str, sticker_id_or_url: str, reply_to_message_id: str = None,
-                     save_to_db: bool = True) -> dict:  # noqa: FBT001, FBT002
+    def send_sticker(
+        self,
+        to: str,
+        sticker_id_or_url: str,
+        reply_to_message_id: str = None,
+        save_to_db: bool = True,  # noqa: FBT001, FBT002
+    ) -> dict:
         return self._send_media('sticker', to, sticker_id_or_url, reply_to_message_id, save_to_db=save_to_db)
 
-    def send_video(self, to: str, video_id_or_url: str, caption: str = None, reply_to_message_id: str = None,  # noqa: PLR0913
-                   save_to_db: bool = True, bold: bool = False, italic: bool = False) -> dict:  # noqa: FBT001, FBT002
-        return self._send_media('video', to, video_id_or_url, reply_to_message_id, save_to_db=save_to_db,
-                                caption=_format_text(caption, bold=bold, italic=italic))
+    def send_video(  # noqa: PLR0913
+        self,
+        to: str,
+        video_id_or_url: str,
+        caption: str = None,
+        reply_to_message_id: str = None,
+        save_to_db: bool = True,  # noqa: FBT001, FBT002
+        bold: bool = False,  # noqa: FBT001, FBT002
+        italic: bool = False,  # noqa: FBT001, FBT002
+    ) -> dict:
+        return self._send_media(
+            'video',
+            to,
+            video_id_or_url,
+            reply_to_message_id,
+            save_to_db=save_to_db,
+            caption=_format_text(caption, bold=bold, italic=italic),
+        )

@@ -14,10 +14,13 @@ class ConversationHistoryTest(unittest.TestCase):
         db = database()
         with mock.patch.object(db, 'get_chat', return_value=chat):
             history = db.get_conversation_history('39123')
-        self.assertEqual(history, [
-            {'body': 'one', 'from': None, 'to': '39123', 'timestamp': 10},
-            {'body': 'two', 'from': '39123', 'to': None, 'timestamp': '20'},
-        ])
+        self.assertEqual(
+            history,
+            [
+                {'body': 'one', 'from': None, 'to': '39123', 'timestamp': 10},
+                {'body': 'two', 'from': '39123', 'to': None, 'timestamp': '20'},
+            ],
+        )
 
 
 if __name__ == '__main__':

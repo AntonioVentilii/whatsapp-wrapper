@@ -29,11 +29,11 @@ Things that are not obvious from the code:
   passes the one that fits. Firestore calls in `WhatsAppDB` go through `firestore-wrapper` and have no
   timeout of ours.
 - **The error handler decides what a failed call does.** `request()` hands every non-200 answer to
-  `error_handler(api, response, data)` ([`core.py:119`](./whatsapp_wrapper/core.py)); the default
+  `error_handler(api, response, data)` ([`core.py:138`](./whatsapp_wrapper/core.py)); the default
   raises. When the handler does not raise, `request()` returns Meta's answer as it came.
 - **Downloaded media lands in a cache folder** under the system temp dir, `cache_dir()`
   ([`configs.py:46`](./whatsapp_wrapper/configs.py)), made at first use, not on import; each save
-  deletes the files older than a week ([`media_utilities.py:36`](./whatsapp_wrapper/media_utilities.py)).
+  deletes the files older than a week ([`media_utilities.py:42`](./whatsapp_wrapper/media_utilities.py)).
   Callers delete what they are done with.
 - **Python 3.8 and later** (`python_requires` in `setup.py`): modules that use `X | Y` or `list[str]`
   in annotations start with `from __future__ import annotations`.
@@ -46,7 +46,7 @@ pip install -r requirements.txt                    # the library, editable, with
 python -m unittest discover -s tests -t .          # the unit tests, all mocked, no network
 python -c "import whatsapp_wrapper"                # the package imports
 python setup.py sdist bdist_wheel                  # what the publish workflow builds
-pip install -r requirements-dev.txt && ruff check . && npx --yes jscpd@5.4.2 . \
+pip install -r requirements-dev.txt && ruff check . && ruff format --check . && npx --yes jscpd@5.4.2 . \
   && bash .github/scripts/check-file-length.sh    # the quality gate
 ```
 

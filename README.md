@@ -68,7 +68,7 @@ from whatsapp_wrapper.whatsapp_db import DatabaseConfig
 
 db_config: DatabaseConfig = {
     'credential_path': 'path/to/your/firestore/credential.json',
-    'backup_folder': 'path/to/backup/folder'
+    'backup_folder': 'path/to/backup/folder',
 }
 
 api = WhatsAppAPI(mobile_id='your_mobile_id', api_token='your_api_token', database_config=db_config)

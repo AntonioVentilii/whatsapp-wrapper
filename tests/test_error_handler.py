@@ -25,8 +25,7 @@ class ErrorHandlerTest(unittest.TestCase):
 
     def test_the_default_handler_raises(self):
         api = client()
-        with mock.patch.object(core.requests, 'request', return_value=answer(400)), \
-                self.assertRaises(Exception):
+        with mock.patch.object(core.requests, 'request', return_value=answer(400)), self.assertRaises(Exception):
             api.get_request('media1')
 
 

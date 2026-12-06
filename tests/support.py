@@ -1,4 +1,5 @@
 """What several test modules build the same way."""
+
 from __future__ import annotations
 
 import shutil
