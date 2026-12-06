@@ -7,12 +7,12 @@ standard); add a line here when you add something others could use.
 
 | Name | Line | What |
 | ---- | ---- | ---- |
-| `BASE_URL` | [`configs.py:5`](../../whatsapp_wrapper/configs.py) | `https://graph.facebook.com` |
-| `LAST_API_VERSION` | [`configs.py:7`](../../whatsapp_wrapper/configs.py) | The Graph API version used unless the caller passes one |
-| `REQUEST_TIMEOUT_SECONDS` | [`configs.py:11`](../../whatsapp_wrapper/configs.py) | Timeout of every Graph call and media download |
-| `AUDIO_CONVERSION_TIMEOUT_SECONDS` | [`configs.py:16`](../../whatsapp_wrapper/configs.py) | Time limit of one ffmpeg conversion |
-| `CACHE_DIR` | [`configs.py:39`](../../whatsapp_wrapper/configs.py) | Where downloaded media and decoded credentials are written |
-| `open_private_for_writing(path)` | [`configs.py:42`](../../whatsapp_wrapper/configs.py) | Opens a file for writing that only this user can read (0600, never through a link) |
+| `BASE_URL` | [`configs.py:6`](../../whatsapp_wrapper/configs.py) | `https://graph.facebook.com` |
+| `LAST_API_VERSION` | [`configs.py:8`](../../whatsapp_wrapper/configs.py) | The Graph API version used unless the caller passes one |
+| `REQUEST_TIMEOUT_SECONDS` | [`configs.py:12`](../../whatsapp_wrapper/configs.py) | Timeout of every Graph call and media download |
+| `AUDIO_CONVERSION_TIMEOUT_SECONDS` | [`configs.py:17`](../../whatsapp_wrapper/configs.py) | Time limit of one ffmpeg conversion |
+| `CACHE_DIR` | [`configs.py:38`](../../whatsapp_wrapper/configs.py) | Where downloaded media and decoded credentials are written |
+| `open_private_for_writing(path)` | [`configs.py:41`](../../whatsapp_wrapper/configs.py) | Opens a file for writing that only this user can read (0600, never through a link) |
 
 ## Sending: `core.py`
 
