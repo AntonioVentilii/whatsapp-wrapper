@@ -86,9 +86,8 @@ deletes its line here.
    48, [`whatsapp_db.py:115`](../../whatsapp_wrapper/whatsapp_db.py)).
 8. **ffmpeg runs with no time limit** ([`audio_utilities.py:22`](../../whatsapp_wrapper/audio_utilities.py)):
    a stuck conversion holds its thread for good, and a failed one leaves a partial output file.
-11. **Commented-out code and TODOs** ([`whatsapp_db.py:334`](../../whatsapp_wrapper/whatsapp_db.py),
-    336, [`message_object.py:222`](../../whatsapp_wrapper/message_object.py)), and three stub builders
-    that only raise `NotImplementedError` ([`message_object.py:221`](../../whatsapp_wrapper/message_object.py)).
+11. **Three stub builders that only raise `NotImplementedError`**, one with a TODO
+    ([`message_object.py:221`](../../whatsapp_wrapper/message_object.py)).
 12. **`get_filtered_chat` is one deep loop** of type juggling and six operator branches
     ([`whatsapp_db.py:212`](../../whatsapp_wrapper/whatsapp_db.py)).
 13. **The banned list is read from the database on every access** of `banned_users`
