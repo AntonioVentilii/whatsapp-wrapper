@@ -1,3 +1,4 @@
+import contextlib
 import logging
 import os
 import uuid
@@ -34,40 +35,28 @@ def check_media_type_supported(mime_type: str, raise_error: bool = False) -> boo
 
 def delete_old_files_in_cache(cache_dir: str = None):
     cache_dir = cache_dir or CACHE_DIR
-
     if not os.path.exists(cache_dir):
         logger.warning('Cache directory does not exist.')
         return
-
     threshold_date = datetime.now() - timedelta(weeks=1)
-
     for filename in os.listdir(cache_dir):
         file_path = os.path.join(cache_dir, filename)
-
-        try:
-            file_date = datetime.fromtimestamp(os.path.getmtime(file_path))
-            if file_date < threshold_date:
+        # Another save, cleaning the cache at the same time, may get to this file first.
+        with contextlib.suppress(FileNotFoundError):
+            if datetime.fromtimestamp(os.path.getmtime(file_path)) < threshold_date:
                 os.remove(file_path)
                 logger.debug('Deleted old file: %s', filename)
-        except FileNotFoundError:
-            # Another save, cleaning the cache at the same time, got to this file first.
-            continue
 
 
 def save_media_to_temp_cache(mime_type: str, binary_data: bytes) -> str:
     delete_old_files_in_cache(CACHE_DIR)
-
     file_extension = type_to_extension.get(mime_type, guess_extension(mime_type) or '.bin')
     # A user's media is readable by this user only, and a new file never opens one that already exists.
     while True:
         file_path = os.path.join(CACHE_DIR, f'{uuid.uuid4()}{file_extension}')
-        try:
+        with contextlib.suppress(FileExistsError):
             fd = os.open(file_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
             break
-        except FileExistsError:
-            continue
-
     with os.fdopen(fd, 'wb') as file:
         file.write(binary_data)
-
     return file_path

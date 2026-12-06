@@ -54,7 +54,7 @@ passes `save_to_db=False`. Collection names are constants at the top of `whatsap
 - Something the caller should know but that is not an error is a `warnings.warn(..., WhatsAppAPIWarning)`
   ([`core.py:62`](../../whatsapp_wrapper/core.py)).
 - What the library does on its own, such as the cache cleanup, goes to its module's
-  `logger = logging.getLogger(__name__)` ([`media_utilities.py:9`](../../whatsapp_wrapper/media_utilities.py)),
+  `logger = logging.getLogger(__name__)` ([`media_utilities.py:10`](../../whatsapp_wrapper/media_utilities.py)),
   at `debug` for routine and `warning` for the unexpected. The app chooses what to show; new code never
   prints.
 
@@ -62,7 +62,7 @@ passes `save_to_db=False`. Collection names are constants at the top of `whatsap
 
 `get_media(media_id)` ([`core.py:143`](../../whatsapp_wrapper/core.py)) asks Graph for the URL and
 MIME type, refuses a type WhatsApp does not support, downloads, and saves to the cache with a random
-name and the type's extension ([`media_utilities.py:57`](../../whatsapp_wrapper/media_utilities.py)).
+name and the type's extension ([`media_utilities.py:51`](../../whatsapp_wrapper/media_utilities.py)).
 It returns the file path. ffmpeg runs as a list of arguments, never through a shell, with
 `check=True` and a time limit, `AUDIO_CONVERSION_TIMEOUT_SECONDS`
 ([`audio_utilities.py:32`](../../whatsapp_wrapper/audio_utilities.py)); a run over it is stopped
