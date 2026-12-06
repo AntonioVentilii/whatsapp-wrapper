@@ -67,9 +67,7 @@ class MessageObject:
         """
         data = self._recipient
         if self.reply_to_message_id:
-            data['context'] = {
-                'message_id': self.reply_to_message_id
-            }
+            data['context'] = {'message_id': self.reply_to_message_id}
         return data
 
     def text(self, text: str, preview_url: bool = True) -> dict:  # noqa: FBT001, FBT002
