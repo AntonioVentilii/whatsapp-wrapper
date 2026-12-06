@@ -100,9 +100,9 @@ class MessageObject:
             raise ValueError('reply_to_message_id is required for reaction message type.')
         return self._typed(self._recipient, 'reaction', {'message_id': self.reply_to_message_id, 'emoji': emoji})
 
-    def _media(self, media_type: str, media_id_or_url: str, caption: str = None, filename: str = None) -> dict:
+    def media(self, media_type: str, media_id_or_url: str, caption: str = None, filename: str = None) -> dict:
         """
-        Internal method to construct a payload for sending a media message.
+        Constructs a payload for sending a media message of any media type.
 
         Parameters:
             media_type (str): The type of media (audio, document, image, sticker, video).
@@ -131,7 +131,7 @@ class MessageObject:
         Returns:
             dict: The payload for an audio message.
         """
-        return self._media('audio', audio_id_or_url)
+        return self.media('audio', audio_id_or_url)
 
     def document(self, document_id_or_url: str, caption: str = None, filename: str = None) -> dict:
         """
@@ -145,7 +145,7 @@ class MessageObject:
         Returns:
             dict: The payload for a document message.
         """
-        return self._media('document', document_id_or_url, caption, filename)
+        return self.media('document', document_id_or_url, caption, filename)
 
     def image(self, image_id_or_url: str, caption: str = None) -> dict:
         """
@@ -158,7 +158,7 @@ class MessageObject:
         Returns:
             dict: The payload for an image message.
         """
-        return self._media('image', image_id_or_url, caption)
+        return self.media('image', image_id_or_url, caption)
 
     def sticker(self, sticker_id_or_url: str) -> dict:
         """
@@ -170,7 +170,7 @@ class MessageObject:
         Returns:
             dict: The payload for a sticker message.
         """
-        return self._media('sticker', sticker_id_or_url)
+        return self.media('sticker', sticker_id_or_url)
 
     def video(self, video_id_or_url: str, caption: str = None) -> dict:
         """
@@ -183,7 +183,7 @@ class MessageObject:
         Returns:
             dict: The payload for a video message.
         """
-        return self._media('video', video_id_or_url, caption)
+        return self.media('video', video_id_or_url, caption)
 
     def location(self, latitude: float, longitude: float, name: str, address: str) -> dict:
         """

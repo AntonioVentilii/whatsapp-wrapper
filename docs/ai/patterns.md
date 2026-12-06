@@ -19,7 +19,7 @@ It still passes the bearer token and the timeout.
 ## A message
 
 A `send_*` method builds the payload with `MessageObject`, sends it and returns Graph's answer with
-the payload under `data` ([`core.py:171`](../../whatsapp_wrapper/core.py)):
+the payload under `data` ([`core.py:177`](../../whatsapp_wrapper/core.py)):
 
 ```python
 message_obj = MessageObject(to, reply_to_message_id=reply_to_message_id)
@@ -31,8 +31,9 @@ return self._send_message(payload, save_to_db=save_to_db)
 the part every payload shares (`to`, `messaging_product`, `recipient_type`, the reply `context`);
 each builder hands it, its type and its block to `_typed`, which writes the block under the key named
 after the type. A reaction starts from `_recipient`, the same without the
-`context`, since its own block names the message it reacts to. Media builders share `_media`
-([`message_object.py:103`](../../whatsapp_wrapper/message_object.py)).
+`context`, since its own block names the message it reacts to. Media builders share `media`
+([`message_object.py:103`](../../whatsapp_wrapper/message_object.py)), and the media senders
+`_send_media`, which builds a media payload with it and sends it.
 
 ## Saving to the database
 
