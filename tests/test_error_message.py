@@ -10,9 +10,8 @@ class DefaultErrorMessageTest(unittest.TestCase):
         api = client()
         payload = {'to': '+15550001111', 'text': {'body': 'a private message'}}
         answer = mock.Mock(status_code=400)
-        with mock.patch.object(core.requests, 'request', return_value=answer):
-            with self.assertRaises(Exception) as raised:
-                api.post_request('messages', data=payload)
+        with mock.patch.object(core.requests, 'request', return_value=answer), self.assertRaises(Exception) as raised:
+            api.post_request('messages', data=payload)
         message = str(raised.exception)
         self.assertIn('400', message)
         self.assertNotIn('+15550001111', message)
