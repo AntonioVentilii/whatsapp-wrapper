@@ -55,8 +55,8 @@ Set at today's code; it only gets stricter.
 - **ruff** ([`ruff.toml`](../../ruff.toml), version pinned in
   [`requirements-dev.txt`](../../requirements-dev.txt)): pyflakes and pycodestyle, lines of 120,
   and for every function: complexity, branches, returns, statements, arguments, nesting depth, no
-  boolean flag parameters, no commented-out code; strings in single quotes. The limits are in
-  `ruff.toml`.
+  boolean flag parameters, no commented-out code; strings in single quotes; imports sorted and grouped
+  as isort does (`ruff check --select I --fix .` sorts them). The limits are in `ruff.toml`.
 - **ruff format**: the layout (line breaks, indents, blank lines, trailing commas) is the formatter's,
   set in `ruff.toml` under `[format]`. `ruff format .` writes it, `format.yml` commits it to a pull
   request's branch, and CI runs `ruff format --check .`. When it breaks a long signature one parameter

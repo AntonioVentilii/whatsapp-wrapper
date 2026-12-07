@@ -1,9 +1,9 @@
 import unittest
 from unittest import mock
 
+from tests.support import client
 from whatsapp_wrapper import core
 from whatsapp_wrapper.configs import REQUEST_TIMEOUT_SECONDS
-from tests.support import client
 
 
 def answer(status_code: int = 200) -> mock.Mock:

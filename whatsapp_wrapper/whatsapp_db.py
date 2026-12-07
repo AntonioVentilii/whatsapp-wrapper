@@ -8,11 +8,12 @@ from typing import Optional, TypedDict
 
 from firestore_wrapper import FirestoreDB
 
+from . import configs
+
 # The chat functions lived here before chat.py and apps may import them from here: COMPARISONS, unused here, is
 # re-exported through its alias.
 from .chat import COMPARISONS as COMPARISONS
 from .chat import clean_chat_data, find_message_chain, message_matches
-from . import configs
 from .configs import open_private_for_writing
 from .exceptions import WhatsAppAPIWarning
 

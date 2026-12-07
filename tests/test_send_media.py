@@ -1,8 +1,8 @@
 import unittest
 from unittest import mock
 
-from whatsapp_wrapper.message_object import MessageObject
 from tests.support import client
+from whatsapp_wrapper.message_object import MessageObject
 
 
 class SendMediaTest(unittest.TestCase):

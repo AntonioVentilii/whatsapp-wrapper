@@ -10,8 +10,8 @@ import time
 import unittest
 from unittest import mock
 
-from whatsapp_wrapper import configs, whatsapp_db
 from tests.support import cache_in_a_temporary_folder
+from whatsapp_wrapper import configs, whatsapp_db
 
 
 def mode(path: str) -> int:
