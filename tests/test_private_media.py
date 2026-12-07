@@ -4,8 +4,8 @@ import unittest
 import uuid
 from unittest import mock
 
-from whatsapp_wrapper import media_utilities
 from tests.support import cache_in_a_temporary_folder
+from whatsapp_wrapper import media_utilities
 
 
 @unittest.skipUnless(hasattr(os, 'getuid'), 'POSIX modes')

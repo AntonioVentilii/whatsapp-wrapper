@@ -1,9 +1,9 @@
 import unittest
 import warnings
 
+from tests.support import client
 from whatsapp_wrapper import core
 from whatsapp_wrapper.exceptions import WhatsAppAPIWarning
-from tests.support import client
 
 
 class UnsavedMessageWarningTest(unittest.TestCase):

@@ -3,8 +3,8 @@ from unittest import mock
 
 import requests
 
-from whatsapp_wrapper import core
 from tests.support import client
+from whatsapp_wrapper import core
 
 
 def prepared(call: mock.call) -> requests.PreparedRequest:

@@ -1,8 +1,8 @@
 import unittest
 from unittest import mock
 
-from whatsapp_wrapper import core
 from tests.support import client
+from whatsapp_wrapper import core
 
 
 def sent_payload(send, *args, **kwargs) -> dict:

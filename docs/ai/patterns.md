@@ -41,7 +41,7 @@ The database is optional. Without a `DatabaseConfig`, `WhatsAppAPI` warns once a
 every save warns, without the message, and does nothing ([`core.py:165`](../../whatsapp_wrapper/core.py)). With one,
 `_send_message` stores each sent message under its Graph id with a timestamp, unless the caller
 passes `save_to_db=False`. Collection names are constants at the top of `whatsapp_db.py`
-([`whatsapp_db.py:27`](../../whatsapp_wrapper/whatsapp_db.py)).
+([`whatsapp_db.py:28`](../../whatsapp_wrapper/whatsapp_db.py)).
 
 ## Errors and warnings
 

@@ -1,9 +1,9 @@
 import unittest
 from unittest import mock
 
+from tests.support import client
 from whatsapp_wrapper import core
 from whatsapp_wrapper.exceptions import WhatsAppAPIError
-from tests.support import client
 
 
 class LibraryErrorTest(unittest.TestCase):

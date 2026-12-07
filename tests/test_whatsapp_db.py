@@ -3,9 +3,9 @@ import tempfile
 import unittest
 from unittest import mock
 
+from tests.support import database
 from whatsapp_wrapper import chat, whatsapp_db
 from whatsapp_wrapper.exceptions import WhatsAppAPIWarning
-from tests.support import database
 
 
 class BannedUserTest(unittest.TestCase):

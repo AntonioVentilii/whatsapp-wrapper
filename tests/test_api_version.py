@@ -1,8 +1,8 @@
 import unittest
 
+from tests.support import client
 from whatsapp_wrapper import core
 from whatsapp_wrapper.configs import LAST_API_VERSION
-from tests.support import client
 
 
 class ApiVersionTest(unittest.TestCase):
