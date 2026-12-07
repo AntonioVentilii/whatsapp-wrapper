@@ -1,8 +1,8 @@
 name: Format
 
-# On a pull request from a branch of this repository, ruff format lays out the code and commits the result to the
-# branch, so nobody formats by hand. A pull request from a fork gets no bot token: there the job fails when the code
-# is not laid out, and the author runs `ruff format .`.
+# On a pull request from a branch of this repository, ruff sorts the imports and lays out the code, and the result is
+# committed to the branch, so nobody formats by hand. A pull request from a fork gets no bot token: there the job
+# fails when the code is not laid out, and the author runs the same two commands.
 on:
   pull_request:
 
@@ -36,6 +36,10 @@ jobs:
 
       - name: Install ruff
         run: pip install -r requirements-dev.txt
+
+      # Sorting first: the formatter then lays out the sorted imports.
+      - name: Sort the imports
+        run: ruff check --select I --fix .
 
       - name: Lay out the code
         run: ruff format .
