@@ -1,5 +1,5 @@
-from unittest import mock
 import unittest
+from unittest import mock
 
 from tests.support import client
 from whatsapp_wrapper import core
