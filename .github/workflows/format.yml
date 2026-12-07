@@ -98,5 +98,5 @@ jobs:
           git apply "$RUNNER_TEMP/layout.patch"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit --all --message 'style: lay out the code with ruff format'
+          git commit --all --message 'style: sort the imports and lay out the code with ruff'
           git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${BRANCH}"
