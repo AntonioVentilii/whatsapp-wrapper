@@ -59,7 +59,8 @@ Set at today's code; it only gets stricter.
   boolean flag parameters, no commented-out code; strings in single quotes; imports sorted and grouped
   as isort does (`ruff check --select I --fix .` sorts them); straight code (RET, C4, PIE, PERF, RSE:
   no `else` after a `return`, no needless `list()` or `dict()`, no useless `pass`, no slow loops, no
-  `raise Error()` for `raise Error`) and PEP 8 names (N). The limits are in `ruff.toml`.
+  `raise Error()` for `raise Error`), the simpler form (SIM: one `with` for several contexts, a file
+  opened in a `with`) and PEP 8 names (N). The limits are in `ruff.toml`.
 - **ruff format**: the layout (line breaks, indents, blank lines, trailing commas) is the formatter's,
   set in `ruff.toml` under `[format]`. `ruff format .` writes it, `format.yml` commits it to a pull
   request's branch, and CI runs `ruff format --check .`. When it breaks a long signature one parameter
