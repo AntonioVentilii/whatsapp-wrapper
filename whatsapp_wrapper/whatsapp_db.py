@@ -4,7 +4,7 @@ import base64
 import os
 import time
 import warnings
-from typing import Optional, TypedDict
+from typing import TypedDict
 
 from firestore_wrapper import FirestoreDB
 
@@ -19,10 +19,10 @@ from .exceptions import WhatsAppAPIWarning
 
 
 class DatabaseConfig(TypedDict, total=False):
-    credential_path: Optional[str]
-    credential_encoded_json: Optional[str]
-    database: Optional[str]
-    backup_folder: Optional[str]
+    credential_path: str | None
+    credential_encoded_json: str | None
+    database: str | None
+    backup_folder: str | None
 
 
 CHAT_COLLECTION = 'chats'
