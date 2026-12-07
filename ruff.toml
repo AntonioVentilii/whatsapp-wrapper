@@ -10,8 +10,10 @@ target-version = "py38"
 # PLR1702 (nesting depth) is a preview rule, enabled alone.
 # Q: quotes, as set in [lint.flake8-quotes] below.
 # I: imports sorted and grouped (standard library, third party, this package), as isort does.
+# RET, C4, PIE, PERF, RSE: straight code (no else after return, no needless list() or dict() calls, no useless pass,
+# no slow loops, no empty parentheses on a raised exception class). N: PEP 8 names.
 select = ["E", "W", "F", "C90", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR1702", "ERA", "FBT001", "FBT002",
-          "RUF100", "Q", "I"]
+          "RUF100", "Q", "I", "RET", "C4", "PIE", "PERF", "RSE", "N"]
 preview = true
 explicit-preview-rules = true
 
