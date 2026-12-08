@@ -19,17 +19,17 @@ standard); add a line here when you add something others could use.
 
 | Name | Line | What |
 | ---- | ---- | ---- |
-| `wrap_text(text, wrap)` | [`core.py:18`](../../whatsapp_wrapper/core.py) | Wraps each line of a text in a marker |
-| `to_bold`, `to_italic` | [`core.py:24`](../../whatsapp_wrapper/core.py) | WhatsApp's `*bold*` and `_italic_`, line by line |
-| `_format_text(text, *, bold, italic)` | [`core.py:32`](../../whatsapp_wrapper/core.py) | The `send_*` methods' `bold` and `italic`, private: bold first, then italic; a `None` caption stays `None` whatever the flags |
-| `WhatsAppAPI` | [`core.py:50`](../../whatsapp_wrapper/core.py) | The client: `mobile_id`, token, Graph version, optional database and error handler |
-| `.request`, `.get_request`, `.post_request` | [`core.py:110`](../../whatsapp_wrapper/core.py) | Any Graph call, with token, timeout and error handler |
-| `.base_url`, `.mobile_url`, `.headers` | [`core.py:99`](../../whatsapp_wrapper/core.py) | The Graph URL with version, the phone number's URL, the bearer header |
-| `.get_media`, `.get_media_details`, `.get_media_data`, `.get_media_file` | [`core.py:149`](../../whatsapp_wrapper/core.py) | Media by id: metadata, bytes, a file in the cache |
-| `.mark_as_read` | [`core.py:196`](../../whatsapp_wrapper/core.py) | Blue ticks on a received message |
-| `.send_text`, `.send_reaction`, `.send_audio`, `.send_document`, `.send_image`, `.send_sticker`, `.send_video` | [`core.py:204`](../../whatsapp_wrapper/core.py) | One per message type; each returns Graph's answer with the payload under `data` |
-| `.save_message_to_db` | [`core.py:166`](../../whatsapp_wrapper/core.py) | Stores a message, or warns without a database |
-| `.ban_users`, `.banned_users`, `.get_db_banned_users` | [`core.py:80`](../../whatsapp_wrapper/core.py) | Banned users, in memory or in the database |
+| `wrap_text(text, wrap, each_line=True)` | [`text_markup.py:1`](../../whatsapp_wrapper/text_markup.py) | Wraps each line of a text in a marker; with `each_line=False`, the whole text once |
+| `to_bold`, `to_italic` | [`text_markup.py:7`](../../whatsapp_wrapper/text_markup.py) | WhatsApp's `*bold*` and `_italic_`, line by line |
+| `_format_text(text, *, bold, italic)` | [`core.py:23`](../../whatsapp_wrapper/core.py) | The `send_*` methods' `bold` and `italic`, private: bold first, then italic; a `None` caption stays `None` whatever the flags |
+| `WhatsAppAPI` | [`core.py:41`](../../whatsapp_wrapper/core.py) | The client: `mobile_id`, token, Graph version, optional database and error handler |
+| `.request`, `.get_request`, `.post_request` | [`core.py:101`](../../whatsapp_wrapper/core.py) | Any Graph call, with token, timeout and error handler |
+| `.base_url`, `.mobile_url`, `.headers` | [`core.py:90`](../../whatsapp_wrapper/core.py) | The Graph URL with version, the phone number's URL, the bearer header |
+| `.get_media`, `.get_media_details`, `.get_media_data`, `.get_media_file` | [`core.py:140`](../../whatsapp_wrapper/core.py) | Media by id: metadata, bytes, a file in the cache |
+| `.mark_as_read` | [`core.py:187`](../../whatsapp_wrapper/core.py) | Blue ticks on a received message |
+| `.send_text`, `.send_reaction`, `.send_audio`, `.send_document`, `.send_image`, `.send_sticker`, `.send_video` | [`core.py:195`](../../whatsapp_wrapper/core.py) | One per message type; each returns Graph's answer with the payload under `data` |
+| `.save_message_to_db` | [`core.py:157`](../../whatsapp_wrapper/core.py) | Stores a message, or warns without a database |
+| `.ban_users`, `.banned_users`, `.get_db_banned_users` | [`core.py:71`](../../whatsapp_wrapper/core.py) | Banned users, in memory or in the database |
 
 ## Payloads: `message_object.py`
 
