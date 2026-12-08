@@ -4,7 +4,7 @@ import unittest
 from unittest import mock
 
 from tests.support import database
-from whatsapp_wrapper import chat, whatsapp_db
+from whatsapp_wrapper import chat, core, whatsapp_db
 from whatsapp_wrapper.exceptions import WhatsAppAPIWarning
 
 
@@ -22,9 +22,18 @@ class ConfigureDatabaseTest(unittest.TestCase):
         config = {'credential_path': 'key.json', 'credential_encoded_json': 'e30='}
         with mock.patch.object(whatsapp_db, 'WhatsAppDB') as database, self.assertWarnsRegex(
             WhatsAppAPIWarning, 'Using credential path'
-        ):
+        ) as warned:
             whatsapp_db.configure_database(config)
         database.assert_called_once_with(credentials_path='key.json', database=None, backup_folder=None)
+        self.assertEqual(warned.filename, __file__)
+
+    def test_both_credentials_given_to_the_client_warn_at_the_clients_construction(self):
+        config = {'credential_path': 'key.json', 'credential_encoded_json': 'e30='}
+        with mock.patch.object(whatsapp_db, 'WhatsAppDB'), self.assertWarnsRegex(
+            WhatsAppAPIWarning, 'Using credential path'
+        ) as warned:
+            core.WhatsAppAPI('mobile-id', 'token', database_config=config)
+        self.assertEqual(warned.filename, __file__)
 
     def test_the_database_and_backup_folder_are_passed_on(self):
         config = {'credential_path': 'key.json', 'database': 'chats-db', 'backup_folder': 'backups'}

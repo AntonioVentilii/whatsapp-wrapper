@@ -16,9 +16,11 @@ target-version = "py38"
 # annotations`).
 # PLR2004: no bare number in a comparison; a named constant, or the standard library's (`HTTPStatus.OK`), says
 # what it is.
+# B: likely bugs (a mutable default, a blind `assertRaises(Exception)`, a warning with no `stacklevel`, so it points
+# at the library instead of the caller).
 # SIM: the simpler form (one `with` for several contexts, a file opened in a `with`, no `if` that only returns a bool).
 select = ["E", "W", "F", "C90", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR1702", "ERA", "FBT001", "FBT002",
-          "RUF100", "Q", "I", "RET", "C4", "PIE", "PERF", "RSE", "N", "SIM", "UP", "PLR2004"]
+          "RUF100", "Q", "I", "RET", "C4", "PIE", "PERF", "RSE", "N", "SIM", "UP", "PLR2004", "B"]
 preview = true
 explicit-preview-rules = true
 
