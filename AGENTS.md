@@ -29,7 +29,7 @@ Things that are not obvious from the code:
   passes the one that fits. Firestore calls in `WhatsAppDB` go through `firestore-wrapper` and have no
   timeout of ours.
 - **The error handler decides what a failed call does.** `request()` hands every non-200 answer to
-  `error_handler(api, response, data)` ([`core.py:132`](./whatsapp_wrapper/core.py)); the default
+  `error_handler(api, response, data)` ([`core.py:129`](./whatsapp_wrapper/core.py)); the default
   raises. When the handler does not raise, `request()` returns Meta's answer as it came.
 - **Downloaded media lands in a cache folder** under the system temp dir, `cache_dir()`
   ([`configs.py:46`](./whatsapp_wrapper/configs.py)), made at first use, not on import; each save
@@ -64,7 +64,7 @@ Audio conversion needs ffmpeg, on `PATH` or installed with `ffdl install` (from 
 | [`whatsapp_wrapper/whatsapp_db.py`](./whatsapp_wrapper/whatsapp_db.py) | `WhatsAppDB` on Firestore: chats, banned users, conversations |
 | [`whatsapp_wrapper/chat.py`](./whatsapp_wrapper/chat.py) | A chat's messages without the database: text messages, reply chains, filters |
 | [`whatsapp_wrapper/configs.py`](./whatsapp_wrapper/configs.py) | Graph API URL and version, the timeouts, the cache folder |
-| [`whatsapp_wrapper/exceptions.py`](./whatsapp_wrapper/exceptions.py) | `WhatsAppAPIWarning`, `WhatsAppAPIError` |
+| [`whatsapp_wrapper/exceptions.py`](./whatsapp_wrapper/exceptions.py) | `WhatsAppAPIWarning`, `WhatsAppAPIError`, `warn_the_caller` |
 | [`tests/`](./tests/) | Unit tests, `unittest`, network mocked |
 | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) | The quality gate on every pull request |
 | [`.github/workflows/format.yml`](./.github/workflows/format.yml) | Sorts the imports and runs `ruff format` on every pull request, committed to its branch |

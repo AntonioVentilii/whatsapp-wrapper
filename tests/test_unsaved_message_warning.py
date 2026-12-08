@@ -1,5 +1,6 @@
 import unittest
 import warnings
+from unittest import mock
 
 from tests.support import client
 from whatsapp_wrapper import core
@@ -19,6 +20,15 @@ class UnsavedMessageWarningTest(unittest.TestCase):
         self.assertNotIn('+15550001111', message)
         self.assertNotIn('a private message', message)
         self.assertEqual(caught[0].filename, __file__)
+
+    def test_a_message_sent_without_a_database_is_warned_about_at_the_send_call(self):
+        api = client()
+        sent = mock.Mock(status_code=200, json=mock.Mock(return_value={'messages': [{'id': 'wamid.1'}]}))
+        with mock.patch.object(core.requests, 'request', return_value=sent), self.assertWarnsRegex(
+            WhatsAppAPIWarning, 'not be saved'
+        ) as warned:
+            api.send_text('+15550001111', 'hello')
+        self.assertEqual(warned.filename, __file__)
 
     def test_a_client_without_a_database_warns_that_chats_are_not_saved(self):
         with self.assertWarnsRegex(WhatsAppAPIWarning, 'Chats will not be saved') as warned:

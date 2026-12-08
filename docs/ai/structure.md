@@ -7,7 +7,7 @@ imported from its module (`from whatsapp_wrapper.audio_utilities import convert_
 | Module | Owns | Imports from the package |
 | ------ | ---- | ------------------------ |
 | `configs.py` | Graph API base URL and version, the request and conversion timeouts, the cache folder | nothing |
-| `exceptions.py` | The library's warning and exception types | nothing |
+| `exceptions.py` | The library's warning and exception types, and `warn_the_caller` that raises the warning | nothing |
 | `message_object.py` | The JSON payload of every message type | nothing |
 | `media_utilities.py` | Which MIME types WhatsApp accepts, saving media to the cache, cleaning it | `configs` |
 | `audio_utilities.py` | Finding ffmpeg, converting audio between formats | `configs` |
