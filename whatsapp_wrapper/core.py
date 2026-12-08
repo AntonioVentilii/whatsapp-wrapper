@@ -72,6 +72,7 @@ class WhatsAppAPI:
 
     @property
     def banned_users(self) -> list[str]:
+        # Read from the database each time, not cached: a ban stored by another instance of the app counts at once.
         return list(set(self._banned_users + self.get_db_banned_users()))
 
     def ban_users(self, user_ids: list[str] | str, reason: str = 'Manual ban'):
