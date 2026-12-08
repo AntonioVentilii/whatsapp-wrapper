@@ -1,14 +1,15 @@
 # Add a message type or a send method
 
-As `send_reaction` and the media senders were added ([`core.py:219`](../../../whatsapp_wrapper/core.py)).
+As `send_reaction` and the media senders were added ([`senders.py:58`](../../../whatsapp_wrapper/senders.py)).
 
 1. Read Meta's payload for the type in the
    [messages reference](https://developers.facebook.com/docs/whatsapp/cloud-api/reference/messages).
 2. Add a builder to `MessageObject` ([`message_object.py`](../../../whatsapp_wrapper/message_object.py)):
    return `self._typed(self.base_data, '<type>', block)` with the type's block; a media type goes
    through `media`. Docstring in the module's `Parameters:` style.
-3. Add `send_<type>` to `WhatsAppAPI` ([`core.py`](../../../whatsapp_wrapper/core.py)) with the same
-   shape as its neighbours: `to`, the content, `reply_to_message_id: str | None = None`,
+3. Add `send_<type>` to `MessageSenders` ([`senders.py`](../../../whatsapp_wrapper/senders.py)), which
+   `WhatsAppAPI` inherits, with the same shape as its neighbours: `to`, the content,
+   `reply_to_message_id: OptionalText = None`,
    `save_to_db: bool = True`; build with `MessageObject`, send with `_send_message`. A media type
    only passes its arguments to `_send_media`, which builds and sends every media message.
 4. A test in `tests/` for the builder's dict and one for the request the send makes
