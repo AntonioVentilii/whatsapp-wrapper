@@ -9,6 +9,9 @@ from unittest import mock
 from whatsapp_wrapper import media_utilities
 
 EIGHT_DAYS_SECONDS = 8 * 24 * 3600
+WEEK_SECONDS = 7 * 24 * 3600
+# 2026-03-29 01:30 UTC, half an hour after Italy moved its clocks forward: a week back is still on winter time.
+AFTER_ROME_SPRING_FORWARD = 1774747800
 
 
 class DeleteOldFilesTest(unittest.TestCase):
@@ -48,6 +51,23 @@ class DeleteOldFilesTest(unittest.TestCase):
         self.clean()
         self.assertFalse(os.path.exists(self.old))
         self.assertTrue(os.path.exists(self.new))
+
+    @unittest.skipUnless(hasattr(time, 'tzset'), 'needs time.tzset to set the time zone')
+    def test_a_week_is_counted_in_real_time_across_a_clock_change(self):
+        zone = mock.patch.dict(os.environ, {'TZ': 'Europe/Rome'})
+        self.addCleanup(time.tzset)
+        zone.start()
+        self.addCleanup(zone.stop)
+        time.tzset()
+        now = AFTER_ROME_SPRING_FORWARD
+        younger = self.file('younger.ogg', age_seconds=0)
+        older = self.file('older.ogg', age_seconds=0)
+        os.utime(younger, (now - WEEK_SECONDS + 1800,) * 2)
+        os.utime(older, (now - WEEK_SECONDS - 1800,) * 2)
+        with mock.patch.object(media_utilities.time, 'time', return_value=now):
+            self.clean()
+        self.assertTrue(os.path.exists(younger))
+        self.assertFalse(os.path.exists(older))
 
     def test_a_file_another_cleanup_removed_before_the_stat_is_skipped(self):
         real_getmtime = os.path.getmtime

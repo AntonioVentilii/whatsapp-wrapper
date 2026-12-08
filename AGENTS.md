@@ -33,7 +33,7 @@ Things that are not obvious from the code:
   raises. When the handler does not raise, `request()` returns Meta's answer as it came.
 - **Downloaded media lands in a cache folder** under the system temp dir, `cache_dir()`
   ([`configs.py:46`](./whatsapp_wrapper/configs.py)), made at first use, not on import; each save
-  deletes the files older than a week ([`media_utilities.py:42`](./whatsapp_wrapper/media_utilities.py)).
+  deletes the files older than a week ([`media_utilities.py:43`](./whatsapp_wrapper/media_utilities.py)).
   Callers delete what they are done with.
 - **Python 3.8 and later** (`python_requires` in `setup.py`): modules that use `X | Y` or `list[str]`
   in annotations start with `from __future__ import annotations`.

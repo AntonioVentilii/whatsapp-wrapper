@@ -1,8 +1,9 @@
 import contextlib
 import logging
 import os
+import time
 import uuid
-from datetime import datetime, timedelta
+from datetime import timedelta
 from mimetypes import guess_extension
 
 from . import configs
@@ -44,12 +45,13 @@ def delete_old_files_in_cache(cache_dir: str = None):
     if not os.path.exists(cache_dir):
         logger.warning('Cache directory does not exist.')
         return
-    threshold_date = datetime.now() - timedelta(weeks=1)
+    # Seconds since the epoch, not local wall-clock times: a clock change in the week does not move the cutoff.
+    cutoff = time.time() - timedelta(weeks=1).total_seconds()
     for filename in os.listdir(cache_dir):
         file_path = os.path.join(cache_dir, filename)
         # Another save, cleaning the cache at the same time, may get to this file first.
         with contextlib.suppress(FileNotFoundError):
-            if datetime.fromtimestamp(os.path.getmtime(file_path)) < threshold_date:
+            if os.path.getmtime(file_path) < cutoff:
                 os.remove(file_path)
                 logger.debug('Deleted old file: %s', filename)
 
