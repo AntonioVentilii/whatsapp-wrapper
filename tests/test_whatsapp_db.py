@@ -22,9 +22,10 @@ class ConfigureDatabaseTest(unittest.TestCase):
         config = {'credential_path': 'key.json', 'credential_encoded_json': 'e30='}
         with mock.patch.object(whatsapp_db, 'WhatsAppDB') as database, self.assertWarnsRegex(
             WhatsAppAPIWarning, 'Using credential path'
-        ):
+        ) as warned:
             whatsapp_db.configure_database(config)
         database.assert_called_once_with(credentials_path='key.json', database=None, backup_folder=None)
+        self.assertEqual(warned.filename, __file__)
 
     def test_the_database_and_backup_folder_are_passed_on(self):
         config = {'credential_path': 'key.json', 'database': 'chats-db', 'backup_folder': 'backups'}

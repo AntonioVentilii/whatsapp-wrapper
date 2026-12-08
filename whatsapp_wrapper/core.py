@@ -66,7 +66,9 @@ class WhatsAppAPI:
         self.version = version or self.DEFAULT_API_VERSION
         if database_config is None:
             self._db = None
-            warnings.warn('Database configuration is not provided. Chats will not be saved.', WhatsAppAPIWarning)
+            warnings.warn(
+                'Database configuration is not provided. Chats will not be saved.', WhatsAppAPIWarning, stacklevel=2
+            )
         else:
             self._db = configure_database(database_config)
         # A handler gets this client first: one of the caller's own may need it to act on the failure.
@@ -166,7 +168,11 @@ class WhatsAppAPI:
     def save_message_to_db(self, data: dict, wa_id: str):
         if self.db is None:
             # The message is the recipient's number and its text, and apps log warnings: it stays out.
-            warnings.warn('Database configuration is not provided. The message will not be saved.', WhatsAppAPIWarning)
+            warnings.warn(
+                'Database configuration is not provided. The message will not be saved.',
+                WhatsAppAPIWarning,
+                stacklevel=2,
+            )
         else:
             self.db.add_chat_message(data, wa_id)
 

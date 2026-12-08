@@ -66,7 +66,11 @@ def configure_database(config: DatabaseConfig) -> WhatsAppDB:
     if credential_path is None and credential_encoded_json is None:
         raise ValueError('Database configuration requires either a credential path or encoded JSON.')
     if credential_path and credential_encoded_json:
-        warnings.warn('Both credential path and encoded JSON are provided. Using credential path.', WhatsAppAPIWarning)
+        warnings.warn(
+            'Both credential path and encoded JSON are provided. Using credential path.',
+            WhatsAppAPIWarning,
+            stacklevel=2,
+        )
     credential_path = credential_path or encoded_credentials_to_json(credential_encoded_json)
     return WhatsAppDB(
         credentials_path=credential_path, database=config.get('database'), backup_folder=config.get('backup_folder')
