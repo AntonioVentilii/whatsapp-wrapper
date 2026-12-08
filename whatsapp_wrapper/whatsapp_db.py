@@ -80,7 +80,7 @@ class WhatsAppDB(FirestoreDB):
     and banned user data.
     """
 
-    def __init__(self, credentials_path: str, database: str = None, backup_folder: str = None):
+    def __init__(self, credentials_path: str, database: str | None = None, backup_folder: str | None = None):
         """
         Initializes a new instance of the WhatsAppDB class.
 
@@ -235,7 +235,7 @@ class WhatsAppDB(FirestoreDB):
             raise ValueError(f'Message ID {message_id} not found in chat history for {wa_id}')
         return find_message_chain(chat, message_id)
 
-    def get_conversation_history(self, wa_id: str, since_seconds_ago: int = None) -> list[dict]:
+    def get_conversation_history(self, wa_id: str, since_seconds_ago: int | None = None) -> list[dict]:
         """
         Retrieves the conversation history for a given WhatsApp ID, optionally filtering by messages since a certain
         time.
@@ -258,9 +258,9 @@ class WhatsAppDB(FirestoreDB):
     def get_conversation(
         self,
         wa_id: str,
-        since_seconds_ago: int = None,
+        since_seconds_ago: int | None = None,
         chain_mode: bool = False,  # noqa: FBT001, FBT002
-        message_id: str = None,
+        message_id: str | None = None,
     ) -> list[dict]:
         """
         Retrieves a conversation for a given WhatsApp ID. Can operate in two modes: retrieving all messages since a

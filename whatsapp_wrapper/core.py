@@ -3,6 +3,7 @@ from __future__ import annotations
 import functools
 import time
 from http import HTTPStatus
+from typing import Optional
 
 import requests
 from requests import Response
@@ -18,8 +19,12 @@ from .text_markup import to_bold, to_italic
 from .text_markup import wrap_text as wrap_text
 from .whatsapp_db import DatabaseConfig, WhatsAppDB, configure_database
 
+# Text a caller may leave out (a caption, a reply's message id): one name for it keeps the send_* signatures short.
+# Optional, not `str | None`: an alias is evaluated at import, and Python 3.8 has no `|` between types.
+OptionalText = Optional[str]
 
-def _format_text(text: str | None, *, bold: bool, italic: bool) -> str | None:
+
+def _format_text(text: OptionalText, *, bold: bool, italic: bool) -> OptionalText:
     # The send_* methods' own bold and italic flags, as markers in one place: bold first, so both give _*text*_;
     # a media sent without a caption has none. Private: the flags stay the public send_* methods' own.
     if text is None:
@@ -47,8 +52,8 @@ class WhatsAppAPI:
         self,
         mobile_id: str,
         api_token: str,
-        version: str = None,
-        database_config: DatabaseConfig = None,
+        version: OptionalText = None,
+        database_config: DatabaseConfig | None = None,
         error_handler=None,
     ):
         self.mobile_id = mobile_id
@@ -102,10 +107,10 @@ class WhatsAppAPI:
         self,
         method: str,
         uri: str,
-        params: dict = None,
-        data: dict = None,
-        base_url: str = None,
-        headers: dict = None,
+        params: dict | None = None,
+        data: dict | None = None,
+        base_url: OptionalText = None,
+        headers: dict | None = None,
     ) -> Response:
         method = method.upper()
         if method not in ('GET', 'POST'):
@@ -131,10 +136,14 @@ class WhatsAppAPI:
             self.error_handler(r, data)
         return r
 
-    def get_request(self, uri: str, params: dict = None, base_url: str = None, headers: dict = None):
+    def get_request(
+        self, uri: str, params: dict | None = None, base_url: OptionalText = None, headers: dict | None = None
+    ):
         return self.request('GET', uri=uri, params=params, base_url=base_url, headers=headers)
 
-    def post_request(self, uri: str, data: dict = None, base_url: str = None, headers: dict = None):
+    def post_request(
+        self, uri: str, data: dict | None = None, base_url: OptionalText = None, headers: dict | None = None
+    ):
         return self.request('POST', uri=uri, data=data, base_url=base_url, headers=headers)
 
     def get_media_details(self, media_id: str) -> dict:
@@ -175,7 +184,7 @@ class WhatsAppAPI:
         media_type: str,
         to: str,
         media_id_or_url: str,
-        reply_to_message_id: str | None,
+        reply_to_message_id: OptionalText,
         *,
         save_to_db: bool,
         **block,
@@ -197,7 +206,7 @@ class WhatsAppAPI:
         to: str,
         message: str,
         preview_url: bool = False,  # noqa: FBT001, FBT002
-        reply_to_message_id: str = None,
+        reply_to_message_id: OptionalText = None,
         save_to_db: bool = True,  # noqa: FBT001, FBT002
         bold: bool = False,  # noqa: FBT001, FBT002
         italic: bool = False,  # noqa: FBT001, FBT002
@@ -216,7 +225,7 @@ class WhatsAppAPI:
         self,
         to: str,
         audio_id_or_url: str,
-        reply_to_message_id: str = None,
+        reply_to_message_id: OptionalText = None,
         save_to_db: bool = True,  # noqa: FBT001, FBT002
     ) -> dict:
         return self._send_media('audio', to, audio_id_or_url, reply_to_message_id, save_to_db=save_to_db)
@@ -225,9 +234,9 @@ class WhatsAppAPI:
         self,
         to: str,
         document_id_or_url: str,
-        caption: str = None,
-        filename: str = None,
-        reply_to_message_id: str = None,
+        caption: OptionalText = None,
+        filename: OptionalText = None,
+        reply_to_message_id: OptionalText = None,
         save_to_db: bool = True,  # noqa: FBT001, FBT002
         bold: bool = False,  # noqa: FBT001, FBT002
         italic: bool = False,  # noqa: FBT001, FBT002
@@ -246,8 +255,8 @@ class WhatsAppAPI:
         self,
         to: str,
         image_id_or_url: str,
-        caption: str = None,
-        reply_to_message_id: str = None,
+        caption: OptionalText = None,
+        reply_to_message_id: OptionalText = None,
         save_to_db: bool = True,  # noqa: FBT001, FBT002
         bold: bool = False,  # noqa: FBT001, FBT002
         italic: bool = False,  # noqa: FBT001, FBT002
@@ -265,7 +274,7 @@ class WhatsAppAPI:
         self,
         to: str,
         sticker_id_or_url: str,
-        reply_to_message_id: str = None,
+        reply_to_message_id: OptionalText = None,
         save_to_db: bool = True,  # noqa: FBT001, FBT002
     ) -> dict:
         return self._send_media('sticker', to, sticker_id_or_url, reply_to_message_id, save_to_db=save_to_db)
@@ -274,8 +283,8 @@ class WhatsAppAPI:
         self,
         to: str,
         video_id_or_url: str,
-        caption: str = None,
-        reply_to_message_id: str = None,
+        caption: OptionalText = None,
+        reply_to_message_id: OptionalText = None,
         save_to_db: bool = True,  # noqa: FBT001, FBT002
         bold: bool = False,  # noqa: FBT001, FBT002
         italic: bool = False,  # noqa: FBT001, FBT002

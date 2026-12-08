@@ -62,7 +62,8 @@ Set at today's code; it only gets stricter.
   `raise Error()` for `raise Error`), the simpler form (SIM: one `with` for several contexts, a file
   opened in a `with`), the newer syntax Python 3.8 allows (UP: `X | None` in annotations) and PEP 8
   names (N); no bare number in a comparison (PLR2004: `HTTPStatus.OK`, not `200`);
-  likely bugs (B: a warning sets its `stacklevel`, as `warn_the_caller` does). The limits are in `ruff.toml`.
+  likely bugs (B: a warning sets its `stacklevel`, as `warn_the_caller` does); a parameter that
+  defaults to `None` typed `X | None` (RUF013). The limits are in `ruff.toml`.
 - **ruff format**: the layout (line breaks, indents, blank lines, trailing commas) is the formatter's,
   set in `ruff.toml` under `[format]`. `ruff format .` writes it, `format.yml` commits it to a pull
   request's branch, and CI runs `ruff format --check .`. When it breaks a long signature one parameter

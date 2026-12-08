@@ -1,9 +1,11 @@
+from __future__ import annotations
+
 import unittest
 
 from whatsapp_wrapper.chat import find_message_chain
 
 
-def text(body: str, timestamp: int, reply_to: dict = None) -> dict:
+def text(body: str, timestamp: int, reply_to: dict | None = None) -> dict:
     message = {'type': 'text', 'text': {'body': body}, 'from': '39123', 'timestamp': timestamp}
     if reply_to is not None:
         message['context'] = reply_to
