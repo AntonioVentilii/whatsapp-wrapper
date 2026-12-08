@@ -148,3 +148,10 @@ class MessageSenders:
     ) -> dict:
         message = MessageObject(to, reply_to_message_id=reply_to_message_id)
         return self._send_message(message.contacts(contacts), save_to_db=save_to_db)
+
+    def send_template(
+        self, to: str, name: str, language_code: str, components: list[dict] | None = None, *, save_to_db: bool = True
+    ) -> dict:
+        # A template opens a conversation, so it takes no reply_to_message_id; one that needs a reply context is
+        # built with MessageObject(to, reply_to_message_id=...).template(...) and sent with post_request.
+        return self._send_message(MessageObject(to).template(name, language_code, components), save_to_db=save_to_db)
