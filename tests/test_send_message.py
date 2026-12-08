@@ -36,6 +36,17 @@ class SendMessageTest(unittest.TestCase):
         self.api.post_request.assert_called_once_with('messages', data=payload, base_url=self.api.mobile_url)
         self.api.db.add_chat_message.assert_not_called()
 
+    def test_an_interactive_message_posts_its_block_and_is_saved(self):
+        block = {'type': 'button', 'body': {'text': 'Confirm?'}, 'action': {'buttons': []}}
+        answer = self.api.send_interactive('39123', block, reply_to_message_id='wamid.0')
+        payload = self.api.post_request.call_args.kwargs['data']
+        self.assertEqual(
+            (payload['to'], payload['type'], payload['interactive'], payload['context']),
+            ('39123', 'interactive', block, {'message_id': 'wamid.0'}),
+        )
+        self.assertIs(answer['data'], payload)
+        self.api.db.add_chat_message.assert_called_once_with(payload, '39123')
+
 
 if __name__ == '__main__':
     unittest.main()
