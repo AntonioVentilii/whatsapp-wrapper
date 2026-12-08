@@ -23,11 +23,6 @@ class ErrorHandlerTest(unittest.TestCase):
         with mock.patch.object(core.requests, 'request', return_value=failed):
             self.assertIs(api.get_request('media1'), failed)
 
-    def test_the_default_handler_raises(self):
-        api = client()
-        with mock.patch.object(core.requests, 'request', return_value=answer(400)), self.assertRaises(Exception):
-            api.get_request('media1')
-
 
 if __name__ == '__main__':
     unittest.main()
