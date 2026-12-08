@@ -28,7 +28,7 @@ class MessageObject:
         template: Constructs a template message payload (not implemented).
     """
 
-    def __init__(self, to: str, reply_to_message_id: str = None, messaging_product: str = MESSAGING_PRODUCT):
+    def __init__(self, to: str, reply_to_message_id: str | None = None, messaging_product: str = MESSAGING_PRODUCT):
         """
         Initializes the MessageObject with recipient information and optional reply context.
 
@@ -101,7 +101,9 @@ class MessageObject:
             raise ValueError('reply_to_message_id is required for reaction message type.')
         return self._typed(self._recipient, 'reaction', {'message_id': self.reply_to_message_id, 'emoji': emoji})
 
-    def media(self, media_type: str, media_id_or_url: str, caption: str = None, filename: str = None) -> dict:
+    def media(
+        self, media_type: str, media_id_or_url: str, caption: str | None = None, filename: str | None = None
+    ) -> dict:
         """
         Constructs a payload for sending a media message of any media type.
 
@@ -134,7 +136,7 @@ class MessageObject:
         """
         return self.media('audio', audio_id_or_url)
 
-    def document(self, document_id_or_url: str, caption: str = None, filename: str = None) -> dict:
+    def document(self, document_id_or_url: str, caption: str | None = None, filename: str | None = None) -> dict:
         """
         Constructs a payload for sending a document message.
 
@@ -148,7 +150,7 @@ class MessageObject:
         """
         return self.media('document', document_id_or_url, caption, filename)
 
-    def image(self, image_id_or_url: str, caption: str = None) -> dict:
+    def image(self, image_id_or_url: str, caption: str | None = None) -> dict:
         """
         Constructs a payload for sending an image message.
 
@@ -173,7 +175,7 @@ class MessageObject:
         """
         return self.media('sticker', sticker_id_or_url)
 
-    def video(self, video_id_or_url: str, caption: str = None) -> dict:
+    def video(self, video_id_or_url: str, caption: str | None = None) -> dict:
         """
         Constructs a payload for sending a video message.
 

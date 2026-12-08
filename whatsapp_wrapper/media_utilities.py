@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import contextlib
 import logging
 import os
@@ -39,7 +41,7 @@ def check_media_type_supported(mime_type: str, raise_error: bool = False) -> boo
     return supported
 
 
-def delete_old_files_in_cache(cache_dir: str = None):
+def delete_old_files_in_cache(cache_dir: str | None = None):
     cache_dir = cache_dir or configs.cache_dir()
     if not os.path.exists(cache_dir):
         logger.warning('Cache directory does not exist.')
