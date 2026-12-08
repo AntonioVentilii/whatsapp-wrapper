@@ -58,6 +58,15 @@ class SendMessageTest(unittest.TestCase):
         self.assertIs(answer['data'], payload)
         self.api.db.add_chat_message.assert_called_once_with(payload, '39123')
 
+    def test_a_template_posts_its_name_language_and_values_and_is_saved(self):
+        components = [{'type': 'body', 'parameters': [{'type': 'text', 'text': '42'}]}]
+        answer = self.api.send_template('39123', 'order_ready', 'it', components)
+        payload = self.api.post_request.call_args.kwargs['data']
+        block = {'name': 'order_ready', 'language': {'code': 'it'}, 'components': components}
+        self.assertEqual((payload['to'], payload['type'], payload['template']), ('39123', 'template', block))
+        self.assertIs(answer['data'], payload)
+        self.api.db.add_chat_message.assert_called_once_with(payload, '39123')
+
 
 if __name__ == '__main__':
     unittest.main()
