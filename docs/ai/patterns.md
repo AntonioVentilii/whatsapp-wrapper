@@ -92,4 +92,6 @@ deletes its line here.
 
 16. **Boolean flag parameters** switch what a function does (`bold`, `italic`, `save_to_db`,
     `each_line`, `raise_error`, `chain_mode`, ...). They are public API and stay; do not add new ones
-    (rule 9 of the standard).
+    (rule 9 of the standard). One exception, Antonio's choice: a new `send_*` method takes
+    `*, save_to_db: bool = True`, keyword-only, so it matches its neighbours
+    ([`workflows/add-message-type.md`](./workflows/add-message-type.md)).
