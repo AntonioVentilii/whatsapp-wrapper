@@ -47,6 +47,17 @@ class SendMessageTest(unittest.TestCase):
         self.assertIs(answer['data'], payload)
         self.api.db.add_chat_message.assert_called_once_with(payload, '39123')
 
+    def test_contact_cards_post_their_list_and_are_saved(self):
+        cards = [
+            {'name': {'formatted_name': 'Ada Lovelace', 'first_name': 'Ada'}, 'phones': [{'phone': '+15550001111'}]}
+        ]
+        answer = self.api.send_contacts('39123', cards)
+        payload = self.api.post_request.call_args.kwargs['data']
+        self.assertEqual((payload['to'], payload['type'], payload['contacts']), ('39123', 'contacts', cards))
+        self.assertNotIn('context', payload)
+        self.assertIs(answer['data'], payload)
+        self.api.db.add_chat_message.assert_called_once_with(payload, '39123')
+
 
 if __name__ == '__main__':
     unittest.main()
