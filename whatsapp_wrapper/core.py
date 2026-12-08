@@ -12,21 +12,12 @@ from .configs import BASE_URL, LAST_API_VERSION, MESSAGING_PRODUCT, REQUEST_TIME
 from .exceptions import WhatsAppAPIError, WhatsAppAPIWarning
 from .media_utilities import check_media_type_supported, save_media_to_temp_cache
 from .message_object import MessageObject
+
+# The markup helpers lived here before text_markup.py and apps import them from here: wrap_text, unused here, is
+# re-exported through its alias.
+from .text_markup import to_bold, to_italic
+from .text_markup import wrap_text as wrap_text
 from .whatsapp_db import DatabaseConfig, WhatsAppDB, configure_database
-
-
-def wrap_text(text: str, wrap: str, each_line: bool = True) -> str:  # noqa: FBT001, FBT002
-    if each_line:
-        return '\n'.join(f'{wrap}{part}{wrap}' for part in text.split('\n'))
-    return f'{wrap}{text}{wrap}'
-
-
-def to_bold(text: str) -> str:
-    return wrap_text(text, '*')
-
-
-def to_italic(text: str) -> str:
-    return wrap_text(text, '_')
 
 
 def _format_text(text: str | None, *, bold: bool, italic: bool) -> str | None:
