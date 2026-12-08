@@ -1,5 +1,60 @@
 # Changelog
 
+## [0.1.11](https://github.com/AntonioVentilii/whatsapp-wrapper/compare/v0.1.10...v0.1.11) (2026-12-08)
+
+
+### Bug Fixes
+
+* **core:** take the default API version from the class when none is given ([#58](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/58)) ([5cf0d2a](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/5cf0d2a342e03cc6069f0795efd95d14db38020c))
+* **media:** count a cached file's week in real time, not local clock time ([#78](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/78)) ([1b317ae](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/1b317aeeca7bebce1b739eb078a803e16de7e9b1))
+* point the library's warnings at the caller's line, checked by ruff's B rules ([#77](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/77)) ([94f36fc](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/94f36fcf09b330a1e5fb36b6510c388926c03b0c))
+
+
+### Code Refactoring
+
+* **configs:** create the cache folder at first use, not on import ([#65](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/65)) ([2120971](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/2120971f9f72709588f2808d2b05f7a97132d285))
+* **core:** ban in memory first and return, then store the bans ([#61](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/61)) ([8ca71c2](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/8ca71c2af32d0070acc8b26dd5c1f0a85f20b2d6))
+* **core:** build and send every media message in one private method ([#66](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/66)) ([785903d](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/785903daf95459b79f741e4ecc79fe4ea9926eca))
+* **core:** remove the unused _MEDIA_URI ([#52](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/52)) ([7f3f54f](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/7f3f54fb3cbd4c309e3a4137950f8329af1212f9))
+* **core:** write a sent message's id and time on it directly ([#51](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/51)) ([3d8257b](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/3d8257b4fdb019916e62b1047a429adffe49b005))
+* **db:** return a key file's encoding straight from where it is read ([#63](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/63)) ([5de0ee3](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/5de0ee3add12e5d4126f91e781575eaa1094140c))
+* **media:** ignore a file race with contextlib.suppress ([#59](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/59)) ([3906e32](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/3906e326de43c36676b85367d2968086570a7331))
+* move the text markup helpers to text_markup.py ([#76](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/76)) ([9b1f47b](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/9b1f47b7b0161b2e8f77cb29a0040c692d79ec48))
+* pass a ban's data and a chat straight where they are used ([#55](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/55)) ([25eb215](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/25eb215d598e0f1b90b12dacd6058d29ce193123))
+* write the messaging product once, in configs ([#54](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/54)) ([0df3f46](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/0df3f46b1b46139f5493eae0400a20ac4cacae91))
+
+
+### Documentation
+
+* **ai:** keep the banned list's fresh read, and say why ([#79](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/79)) ([b9040ef](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/b9040ef8f8d563e2d9175e67b864303a17a82ddd))
+
+
+### Continuous Integration
+
+* **format:** format every pull request with ruff, committed to its branch ([#68](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/68)) ([f69348a](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/f69348a93d2d974fd157d843c9543eb7b5ca93cb))
+* **format:** sort the imports before laying out the code ([#70](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/70)) ([fbef1b2](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/fbef1b2871e4b692e1a12dbe46fe6c5d456ea5ce))
+* **lint:** turn on the ruff families the code already meets ([#71](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/71)) ([7627079](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/7627079f1fec10a683bf6417cbd2e56b9df059a8))
+
+
+### Tests
+
+* build the client and the database of the tests in one shared module ([#60](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/60)) ([c0109ff](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/c0109ff9742b9ca9e419ce2dd13ffc89af69c126))
+* **errors:** build the error handler tests' clients with client() ([#64](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/64)) ([9fc07b7](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/9fc07b7805a7cfc3d820f9add186e178719593a3))
+* **errors:** drop the default handler test that a stricter one already covers ([#75](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/75)) ([198fc23](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/198fc230bd52a633a66e2194962e3c376155a737))
+
+
+### Styles
+
+* compare status codes with HTTPStatus.OK, checked by ruff's PLR2004 ([#74](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/74)) ([7ea4a3c](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/7ea4a3ce16f85b9fea237501b8827cfe05531aad))
+* **db:** indent add_chat_message's docstring like the others ([#56](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/56)) ([7fbd452](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/7fbd452cd6a7f073ce752671a8aa79d18acbd15d))
+* describe WhatsAppAPIWarning in a docstring instead of pass ([#57](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/57)) ([8ffaf02](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/8ffaf027b4c2222ad131611d23b0fd2ce40edd1e))
+* lay out the code with ruff format, checked in CI ([#67](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/67)) ([fe6f60e](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/fe6f60ef1989df01b2306c76e7d19f12a544d5c6))
+* **payload:** write the reply context on one line ([#62](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/62)) ([c0ad9cd](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/c0ad9cdf1460c48a95f6c629b402e118b37c54cf))
+* sort imports as isort does, checked by ruff ([#69](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/69)) ([4c4f137](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/4c4f1376577cd0f5b314f6db8bd6aa53bb4adc5c))
+* type every parameter that defaults to None as optional, checked by ruff's RUF013 ([#80](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/80)) ([492d690](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/492d69034f6eae4c86aecd485d3a53eefdec50ea))
+* write optional annotations as X | None, checked by ruff's UP rules ([#73](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/73)) ([b3c9923](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/b3c9923e89fe90391f6d031a4186d6d053347bed))
+* write the simpler form ruff's SIM rules ask for, checked by ruff ([#72](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/72)) ([df35a09](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/df35a09df1e9029f65e89d65e486027d4a207b6b))
+
 ## [0.1.10](https://github.com/AntonioVentilii/whatsapp-wrapper/compare/v0.1.9...v0.1.10) (2026-12-06)
 
 
