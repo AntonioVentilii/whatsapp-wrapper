@@ -56,7 +56,7 @@ Audio conversion needs ffmpeg, on `PATH` or installed with `ffdl install` (from 
 
 | Path | What it holds |
 | ---- | ------------- |
-| [`whatsapp_wrapper/core.py`](./whatsapp_wrapper/core.py) | `WhatsAppAPI`: requests, sends, media, bans; re-exports `to_bold`, `to_italic` |
+| [`whatsapp_wrapper/core.py`](./whatsapp_wrapper/core.py) | `WhatsAppAPI`: requests, sends, media, bans; re-exports `wrap_text`, `to_bold`, `to_italic` |
 | [`whatsapp_wrapper/text_markup.py`](./whatsapp_wrapper/text_markup.py) | `wrap_text`, `to_bold`, `to_italic`: WhatsApp's text markup |
 | [`whatsapp_wrapper/message_object.py`](./whatsapp_wrapper/message_object.py) | `MessageObject`: the JSON payload of each message type |
 | [`whatsapp_wrapper/media_utilities.py`](./whatsapp_wrapper/media_utilities.py) | Supported MIME types, the media cache |

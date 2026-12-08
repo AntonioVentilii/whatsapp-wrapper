@@ -19,7 +19,7 @@ standard); add a line here when you add something others could use.
 
 | Name | Line | What |
 | ---- | ---- | ---- |
-| `wrap_text(text, wrap)` | [`text_markup.py:1`](../../whatsapp_wrapper/text_markup.py) | Wraps each line of a text in a marker |
+| `wrap_text(text, wrap, each_line=True)` | [`text_markup.py:1`](../../whatsapp_wrapper/text_markup.py) | Wraps each line of a text in a marker; with `each_line=False`, the whole text once |
 | `to_bold`, `to_italic` | [`text_markup.py:7`](../../whatsapp_wrapper/text_markup.py) | WhatsApp's `*bold*` and `_italic_`, line by line |
 | `_format_text(text, *, bold, italic)` | [`core.py:23`](../../whatsapp_wrapper/core.py) | The `send_*` methods' `bold` and `italic`, private: bold first, then italic; a `None` caption stays `None` whatever the flags |
 | `WhatsAppAPI` | [`core.py:41`](../../whatsapp_wrapper/core.py) | The client: `mobile_id`, token, Graph version, optional database and error handler |
