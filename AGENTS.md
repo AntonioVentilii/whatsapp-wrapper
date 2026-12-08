@@ -7,8 +7,9 @@ Copilot and the rest). It is short on purpose: the detail lives under [`docs/ai/
 
 `whatsapp_wrapper` is a small Python library, published on PyPI under that name
 ([`setup.py`](./setup.py)), that wraps Meta's WhatsApp Cloud API: one class, `WhatsAppAPI`
-([`whatsapp_wrapper/core.py`](./whatsapp_wrapper/core.py)), sends texts, reactions and media, marks
-messages as read and downloads media; an optional Firestore database
+([`whatsapp_wrapper/core.py`](./whatsapp_wrapper/core.py)), sends texts, reactions, media, interactive
+messages, contact cards and templates ([`whatsapp_wrapper/senders.py`](./whatsapp_wrapper/senders.py)),
+marks messages as read and downloads media; an optional Firestore database
 ([`whatsapp_wrapper/whatsapp_db.py`](./whatsapp_wrapper/whatsapp_db.py), on top of `firestore-wrapper`)
 keeps chats and banned users; ffmpeg converts audio
 ([`whatsapp_wrapper/audio_utilities.py`](./whatsapp_wrapper/audio_utilities.py)).
