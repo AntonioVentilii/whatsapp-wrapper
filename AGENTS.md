@@ -29,7 +29,7 @@ Things that are not obvious from the code:
   passes the one that fits. Firestore calls in `WhatsAppDB` go through `firestore-wrapper` and have no
   timeout of ours.
 - **The error handler decides what a failed call does.** `request()` hands every non-200 answer to
-  `error_handler(api, response, data)` ([`core.py:135`](./whatsapp_wrapper/core.py)); the default
+  `error_handler(api, response, data)` ([`core.py:119`](./whatsapp_wrapper/core.py)); the default
   raises. When the handler does not raise, `request()` returns Meta's answer as it came.
 - **Downloaded media lands in a cache folder** under the system temp dir, `cache_dir()`
   ([`configs.py:46`](./whatsapp_wrapper/configs.py)), made at first use, not on import; each save
@@ -56,7 +56,8 @@ Audio conversion needs ffmpeg, on `PATH` or installed with `ffdl install` (from 
 
 | Path | What it holds |
 | ---- | ------------- |
-| [`whatsapp_wrapper/core.py`](./whatsapp_wrapper/core.py) | `WhatsAppAPI`: requests, sends, media, bans; re-exports `wrap_text`, `to_bold`, `to_italic` |
+| [`whatsapp_wrapper/core.py`](./whatsapp_wrapper/core.py) | `WhatsAppAPI`: requests, media, bans; re-exports `wrap_text`, `to_bold`, `to_italic` |
+| [`whatsapp_wrapper/senders.py`](./whatsapp_wrapper/senders.py) | `MessageSenders`: the `send_*` methods `WhatsAppAPI` inherits |
 | [`whatsapp_wrapper/text_markup.py`](./whatsapp_wrapper/text_markup.py) | `wrap_text`, `to_bold`, `to_italic`: WhatsApp's text markup |
 | [`whatsapp_wrapper/message_object.py`](./whatsapp_wrapper/message_object.py) | `MessageObject`: the JSON payload of each message type |
 | [`whatsapp_wrapper/media_utilities.py`](./whatsapp_wrapper/media_utilities.py) | Supported MIME types, the media cache |
@@ -84,7 +85,7 @@ Every change follows the code standard:
   version, the messaging product, the timeout. Never a bare `graph.facebook.com`, `v19.0`,
   `'whatsapp'` or `30` elsewhere.
 - **A payload is built by `MessageObject`**, a request is sent by `WhatsAppAPI`: a new message type
-  gets a builder in `message_object.py` and a `send_*` method in `core.py` that calls it.
+  gets a builder in `message_object.py` and a `send_*` method in `senders.py` that calls it.
 - **The public API only grows.** A rename or a changed signature keeps the old name working, since
   apps on PyPI call it.
 - **The repository is public.** A security problem goes to Antonio privately, never into a pull

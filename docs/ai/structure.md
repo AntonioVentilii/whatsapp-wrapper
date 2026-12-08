@@ -14,7 +14,8 @@ imported from its module (`from whatsapp_wrapper.audio_utilities import convert_
 | `chat.py` | Reading a chat's messages: its text messages, a reply chain, the filter comparisons | nothing |
 | `whatsapp_db.py` | `DatabaseConfig`, `WhatsAppDB` on Firestore | `chat`, `configs`, `exceptions` |
 | `text_markup.py` | WhatsApp's text markup: `*bold*`, `_italic_`, any marker around each line | nothing |
-| `core.py` | `WhatsAppAPI`: HTTP to the Graph API, sending, media, bans; re-exports the text markup helpers | `configs`, `exceptions`, `media_utilities`, `message_object`, `text_markup`, `whatsapp_db` |
+| `senders.py` | `MessageSenders`: the `send_*` methods, which `WhatsAppAPI` inherits; `OptionalText` | `message_object`, `text_markup` |
+| `core.py` | `WhatsAppAPI`: HTTP to the Graph API, media, bans, saving sent messages; re-exports the text markup helpers | `configs`, `exceptions`, `media_utilities`, `senders`, `text_markup`, `whatsapp_db` |
 
 ## Direction of imports
 
@@ -25,7 +26,7 @@ Use relative imports inside the package (`from . import configs`, `from .configs
 
 ## Where new code goes
 
-- A new message type: a builder in `message_object.py`, a `send_*` method in `core.py`
+- A new message type: a builder in `message_object.py`, a `send_*` method in `senders.py`
   ([`workflows/add-message-type.md`](./workflows/add-message-type.md)).
 - A new Graph API call: a method on `WhatsAppAPI` that goes through `request()`.
 - A constant about the Graph API or the cache: `configs.py`.
