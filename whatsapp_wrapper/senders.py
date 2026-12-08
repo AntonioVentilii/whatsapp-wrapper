@@ -142,3 +142,9 @@ class MessageSenders:
     ) -> dict:
         message = MessageObject(to, reply_to_message_id=reply_to_message_id)
         return self._send_message(message.interactive(interactive), save_to_db=save_to_db)
+
+    def send_contacts(
+        self, to: str, contacts: list[dict], reply_to_message_id: OptionalText = None, *, save_to_db: bool = True
+    ) -> dict:
+        message = MessageObject(to, reply_to_message_id=reply_to_message_id)
+        return self._send_message(message.contacts(contacts), save_to_db=save_to_db)

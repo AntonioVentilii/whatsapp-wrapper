@@ -11,7 +11,7 @@ covers a wide range of functionalities to enhance communication solutions.
 
 ## Some Features
 
-- **Send Messages**: Send text messages, images, videos, documents, audio, stickers and interactive messages.
+- **Send Messages**: Send text messages, images, videos, documents, audio, stickers, interactive messages and contact cards.
 - **Media Management**: Upload and retrieve media files with support for temporary file caching.
 - **Database Integration**: Optional [Firestore](https://firebase.google.com/docs/firestore) database integration to
   save chats and messages.
@@ -71,6 +71,17 @@ api.send_interactive(
         'body': {'text': 'Confirm the order?'},
         'action': {'buttons': [{'type': 'reply', 'reply': {'id': 'yes', 'title': 'Yes'}}]},
     },
+)
+```
+
+### Sending Contact Cards
+
+One or more contacts, each in [Meta's format](https://developers.facebook.com/docs/whatsapp/cloud-api/messages/contacts-messages):
+
+```python
+api.send_contacts(
+    to='recipient_number',
+    contacts=[{'name': {'formatted_name': 'Ada Lovelace', 'first_name': 'Ada'}, 'phones': [{'phone': '+15550001111'}]}],
 )
 ```
 
