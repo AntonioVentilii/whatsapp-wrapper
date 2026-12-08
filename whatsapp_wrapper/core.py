@@ -3,6 +3,7 @@ from __future__ import annotations
 import functools
 import time
 import warnings
+from http import HTTPStatus
 
 import requests
 from requests import Response
@@ -135,7 +136,7 @@ class WhatsAppAPI:
             json=data or None,
             timeout=REQUEST_TIMEOUT_SECONDS,
         )
-        if r.status_code != 200:
+        if r.status_code != HTTPStatus.OK:
             self.error_handler(r, data)
         return r
 
@@ -150,7 +151,7 @@ class WhatsAppAPI:
 
     def get_media_data(self, media_url: str) -> bytes:
         r = requests.get(media_url, headers=self.headers, timeout=REQUEST_TIMEOUT_SECONDS)
-        if r.status_code != 200:
+        if r.status_code != HTTPStatus.OK:
             raise WhatsAppAPIError(f'Failed to get media data! Status code: {r.status_code} - Reason: {r.reason}')
         return r.content
 
