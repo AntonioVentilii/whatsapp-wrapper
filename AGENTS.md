@@ -29,7 +29,7 @@ Things that are not obvious from the code:
   passes the one that fits. Firestore calls in `WhatsAppDB` go through `firestore-wrapper` and have no
   timeout of ours.
 - **The error handler decides what a failed call does.** `request()` hands every non-200 answer to
-  `error_handler(api, response, data)` ([`core.py:139`](./whatsapp_wrapper/core.py)); the default
+  `error_handler(api, response, data)` ([`core.py:130`](./whatsapp_wrapper/core.py)); the default
   raises. When the handler does not raise, `request()` returns Meta's answer as it came.
 - **Downloaded media lands in a cache folder** under the system temp dir, `cache_dir()`
   ([`configs.py:46`](./whatsapp_wrapper/configs.py)), made at first use, not on import; each save
@@ -56,7 +56,8 @@ Audio conversion needs ffmpeg, on `PATH` or installed with `ffdl install` (from 
 
 | Path | What it holds |
 | ---- | ------------- |
-| [`whatsapp_wrapper/core.py`](./whatsapp_wrapper/core.py) | `WhatsAppAPI`: requests, sends, media, bans; `to_bold`, `to_italic` |
+| [`whatsapp_wrapper/core.py`](./whatsapp_wrapper/core.py) | `WhatsAppAPI`: requests, sends, media, bans; re-exports `to_bold`, `to_italic` |
+| [`whatsapp_wrapper/text_markup.py`](./whatsapp_wrapper/text_markup.py) | `wrap_text`, `to_bold`, `to_italic`: WhatsApp's text markup |
 | [`whatsapp_wrapper/message_object.py`](./whatsapp_wrapper/message_object.py) | `MessageObject`: the JSON payload of each message type |
 | [`whatsapp_wrapper/media_utilities.py`](./whatsapp_wrapper/media_utilities.py) | Supported MIME types, the media cache |
 | [`whatsapp_wrapper/audio_utilities.py`](./whatsapp_wrapper/audio_utilities.py) | Finding ffmpeg, converting audio |

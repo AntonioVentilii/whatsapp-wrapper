@@ -13,12 +13,13 @@ imported from its module (`from whatsapp_wrapper.audio_utilities import convert_
 | `audio_utilities.py` | Finding ffmpeg, converting audio between formats | `configs` |
 | `chat.py` | Reading a chat's messages: its text messages, a reply chain, the filter comparisons | nothing |
 | `whatsapp_db.py` | `DatabaseConfig`, `WhatsAppDB` on Firestore | `chat`, `configs`, `exceptions` |
-| `core.py` | `WhatsAppAPI`: HTTP to the Graph API, sending, media, bans, text markup | `configs`, `exceptions`, `media_utilities`, `message_object`, `whatsapp_db` |
+| `text_markup.py` | WhatsApp's text markup: `*bold*`, `_italic_`, any marker around each line | nothing |
+| `core.py` | `WhatsAppAPI`: HTTP to the Graph API, sending, media, bans; re-exports the text markup helpers | `configs`, `exceptions`, `media_utilities`, `message_object`, `text_markup`, `whatsapp_db` |
 
 ## Direction of imports
 
 `core.py` sits on top and may import every other module; the others never import `core.py`.
-`configs.py`, `exceptions.py`, `message_object.py` and `chat.py` import nothing from the package, so anything
+`configs.py`, `exceptions.py`, `message_object.py`, `text_markup.py` and `chat.py` import nothing from the package, so anything
 can use them. `core.py` does not use `audio_utilities.py`: apps call it directly.
 Use relative imports inside the package (`from . import configs`, `from .configs import BASE_URL`).
 
