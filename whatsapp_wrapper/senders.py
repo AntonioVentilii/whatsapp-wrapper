@@ -136,3 +136,9 @@ class MessageSenders:
             save_to_db=save_to_db,
             caption=_format_text(caption, bold=bold, italic=italic),
         )
+
+    def send_interactive(
+        self, to: str, interactive: dict, reply_to_message_id: OptionalText = None, *, save_to_db: bool = True
+    ) -> dict:
+        message = MessageObject(to, reply_to_message_id=reply_to_message_id)
+        return self._send_message(message.interactive(interactive), save_to_db=save_to_db)
