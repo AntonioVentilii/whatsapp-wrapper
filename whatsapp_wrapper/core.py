@@ -10,6 +10,9 @@ from requests import Response
 from .configs import BASE_URL, LAST_API_VERSION, MESSAGING_PRODUCT, REQUEST_TIMEOUT_SECONDS
 from .exceptions import WhatsAppAPIError, warn_the_caller
 from .media_utilities import check_media_type_supported, save_media_to_temp_cache
+
+# MessageObject was imported here when the senders lived in this module, and apps may import it from here.
+from .message_object import MessageObject as MessageObject
 from .senders import MessageSenders, OptionalText
 
 # The markup helpers lived here before text_markup.py and apps import them from here: they are re-exported through

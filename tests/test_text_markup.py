@@ -1,6 +1,6 @@
 import unittest
 
-from whatsapp_wrapper import core, text_markup
+from whatsapp_wrapper import core, message_object, text_markup
 
 
 class TextMarkupTest(unittest.TestCase):
@@ -15,6 +15,9 @@ class TextMarkupTest(unittest.TestCase):
         self.assertIs(core.to_bold, text_markup.to_bold)
         self.assertIs(core.to_italic, text_markup.to_italic)
         self.assertIs(core.wrap_text, text_markup.wrap_text)
+
+    def test_apps_still_import_message_object_from_core(self):
+        self.assertIs(core.MessageObject, message_object.MessageObject)
 
 
 if __name__ == '__main__':
