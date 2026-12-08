@@ -52,8 +52,9 @@ passes `save_to_db=False`. Collection names are constants at the top of `whatsap
 - A failure of the library's own is a `WhatsAppAPIError` ([`exceptions.py`](../../whatsapp_wrapper/exceptions.py)),
   never a bare `Exception`; a new kind of failure subclasses it.
 - A wrong argument raises `ValueError` with what was wrong ([`core.py:114`](../../whatsapp_wrapper/core.py)).
-- Something the caller should know but that is not an error is a `warnings.warn(..., WhatsAppAPIWarning)`
-  ([`core.py:60`](../../whatsapp_wrapper/core.py)).
+- Something the caller should know but that is not an error is a
+  `warnings.warn(..., WhatsAppAPIWarning, stacklevel=2)` ([`core.py:60`](../../whatsapp_wrapper/core.py)):
+  `stacklevel=2` makes it point at the line that called the function, not at the library.
 - What the library does on its own, such as the cache cleanup, goes to its module's
   `logger = logging.getLogger(__name__)` ([`media_utilities.py:10`](../../whatsapp_wrapper/media_utilities.py)),
   at `debug` for routine and `warning` for the unexpected. The app chooses what to show; new code never
