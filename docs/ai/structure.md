@@ -21,7 +21,8 @@ imported from its module (`from whatsapp_wrapper.audio_utilities import convert_
 
 `core.py` sits on top and may import every other module; the others never import `core.py`.
 `configs.py`, `exceptions.py`, `text_markup.py` and `chat.py` import nothing from the package, and
-`message_object.py` only `configs.py`, so anything can use them. `core.py` does not use `audio_utilities.py`: apps call it directly.
+`message_object.py` only `configs.py`, so anything can use them. `core.py` does not use
+`audio_utilities.py`: apps call it directly.
 Use relative imports inside the package (`from . import configs`, `from .configs import BASE_URL`).
 
 ## Where new code goes
