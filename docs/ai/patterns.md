@@ -90,8 +90,6 @@ the error goes up.
 Found in the code today. Do not copy them; each one is removed in its own pull request, which
 deletes its line here.
 
-11. **Three stub builders that only raise `NotImplementedError`**, one with a TODO
-    ([`message_object.py:207`](../../whatsapp_wrapper/message_object.py)).
 16. **Boolean flag parameters** switch what a function does (`bold`, `italic`, `save_to_db`,
     `each_line`, `raise_error`, `chain_mode`, ...). They are public API and stay; do not add new ones
     (rule 9 of the standard).

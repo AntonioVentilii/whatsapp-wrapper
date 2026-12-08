@@ -23,9 +23,9 @@ class MessageObject:
         sticker: Constructs a sticker message payload.
         video: Constructs a video message payload.
         location: Constructs a location message payload.
-        contacts: Constructs a contacts message payload (not implemented).
-        interactive: Constructs an interactive message payload (not implemented).
-        template: Constructs a template message payload (not implemented).
+        contacts: Constructs a contacts message payload.
+        interactive: Constructs an interactive message payload.
+        template: Constructs a template message payload.
     """
 
     def __init__(self, to: str, reply_to_message_id: str | None = None, messaging_product: str = MESSAGING_PRODUCT):
@@ -52,7 +52,7 @@ class MessageObject:
         }
 
     @staticmethod
-    def _typed(data: dict, message_type: str, block: dict) -> dict:
+    def _typed(data: dict, message_type: str, block: dict | list) -> dict:
         # Graph reads a message's content from the block named after its type.
         data['type'] = message_type
         data[message_type] = block
@@ -205,11 +205,42 @@ class MessageObject:
         return self._typed(self.base_data, 'location', block)
 
     def contacts(self, contacts: list[dict]) -> dict:
-        # TODO: match the contacts format with schema
-        raise NotImplementedError('This method is not implemented yet!')
+        """
+        Constructs a payload for sending one or more contact cards.
 
-    def interactive(self) -> dict:
-        raise NotImplementedError('This method is not implemented yet!')
+        Parameters:
+            contacts (list[dict]): The contacts, each in Meta's contact format (`name`, `phones`, `emails`, ...).
 
-    def template(self) -> dict:
-        raise NotImplementedError('This method is not implemented yet!')
+        Returns:
+            dict: The payload for a contacts message.
+        """
+        return self._typed(self.base_data, 'contacts', contacts)
+
+    def interactive(self, interactive: dict) -> dict:
+        """
+        Constructs a payload for sending an interactive message (buttons, a list, a call to action).
+
+        Parameters:
+            interactive (dict): The interactive block in Meta's format (`type`, `body`, `action`, ...).
+
+        Returns:
+            dict: The payload for an interactive message.
+        """
+        return self._typed(self.base_data, 'interactive', interactive)
+
+    def template(self, name: str, language_code: str, components: list[dict] | None = None) -> dict:
+        """
+        Constructs a payload for sending a message template approved in WhatsApp Manager.
+
+        Parameters:
+            name (str): The template's name.
+            language_code (str): The code of the template's language, such as `en_US`.
+            components (list[dict], optional): The values for the template's parameters, in Meta's format.
+
+        Returns:
+            dict: The payload for a template message.
+        """
+        block = {'name': name, 'language': {'code': language_code}}
+        if components is not None:
+            block['components'] = components
+        return self._typed(self.base_data, 'template', block)

@@ -2,6 +2,14 @@ import unittest
 
 from whatsapp_wrapper.message_object import MessageObject
 
+CONTACTS = [{'name': {'formatted_name': 'Ada Lovelace', 'first_name': 'Ada'}, 'phones': [{'phone': '+15550001111'}]}]
+INTERACTIVE = {
+    'type': 'button',
+    'body': {'text': 'Confirm?'},
+    'action': {'buttons': [{'type': 'reply', 'reply': {'id': 'yes', 'title': 'Yes'}}]},
+}
+COMPONENTS = [{'type': 'body', 'parameters': [{'type': 'text', 'text': '42'}]}]
+
 
 class MediaPayloadTest(unittest.TestCase):
     def setUp(self):
@@ -41,10 +49,20 @@ class PayloadShapeTest(unittest.TestCase):
                 message.location(1.5, 2.5, 'Home', 'Via Roma 1'),
                 {'latitude': 1.5, 'longitude': 2.5, 'name': 'Home', 'address': 'Via Roma 1'},
             ),
+            'contacts': (message.contacts(CONTACTS), CONTACTS),
+            'interactive': (message.interactive(INTERACTIVE), INTERACTIVE),
+            'template': (
+                message.template('order_ready', 'it', components=COMPONENTS),
+                {'name': 'order_ready', 'language': {'code': 'it'}, 'components': COMPONENTS},
+            ),
         }
         for message_type, (payload, block) in cases.items():
             with self.subTest(message_type=message_type):
                 self.assertEqual(list(payload.items()), [*head, ('type', message_type), (message_type, block)])
+
+    def test_a_template_without_components_carries_none(self):
+        payload = MessageObject('39123').template('hello_world', 'en_US')
+        self.assertEqual(payload['template'], {'name': 'hello_world', 'language': {'code': 'en_US'}})
 
 
 class ReactionPayloadTest(unittest.TestCase):
