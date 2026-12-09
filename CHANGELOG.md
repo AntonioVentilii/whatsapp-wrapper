@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.1.12](https://github.com/AntonioVentilii/whatsapp-wrapper/compare/v0.1.11...v0.1.12) (2026-12-09)
+
+
+### Features
+
+* **core:** send interactive messages ([#84](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/84)) ([9d9513f](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/9d9513f08a94b3291f2c17b36d0f735ecd6d3ede))
+* **payload:** build contacts, interactive and template messages ([#81](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/81)) ([ff0e262](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/ff0e262c6134b91e59511e0b9dcef1183bdc676b))
+
+
+### Code Refactoring
+
+* move the send_* methods to senders.py, inherited by WhatsAppAPI ([#82](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/82)) ([5f05dac](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/5f05dacb7761fa0564afe91b8f5cee794ad6ac79))
+
+
+### Documentation
+
+* **ai:** allow a keyword-only save_to_db on new senders, as the workflow says ([#88](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/88)) ([6cabbb5](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/6cabbb5ee11f990e364814adf5538404ba7c06fb))
+* **ai:** list the package imports as they are ([#89](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/89)) ([3feef97](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/3feef97b055de03c9696c3a1a21dadbcdca378a0))
+* say in AGENTS.md what WhatsAppAPI sends now, and where ([#87](https://github.com/AntonioVentilii/whatsapp-wrapper/issues/87)) ([f836cbb](https://github.com/AntonioVentilii/whatsapp-wrapper/commit/f836cbbd0b68972315e04711458e34ef4ec6b7ad))
+
 ## [0.1.11](https://github.com/AntonioVentilii/whatsapp-wrapper/compare/v0.1.10...v0.1.11) (2026-12-08)
 
 
